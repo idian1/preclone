@@ -23,6 +23,7 @@ from .detector import Detector, FORMATO_MODELO, fragmentos_markdown
 VERSION = "base-escenarios-v1"
 SEMILLA = 42
 ESTADOS = ("No seguro", "Sin indicios detectados", "No identificado")
+RUTA_ESCENARIOS_INICIALES = Path("escenarios_iniciales/escenarios.csv")
 
 
 def leer_csv(ruta):
@@ -166,17 +167,17 @@ def pruebas_externas(datos):
 
 
 def entrenar(datos, salida, evaluar_adicionales):
-    ruta_profesor = datos / "profesor" / "escenarios_profesor.csv"
-    huella_profesor = hashlib.sha256(ruta_profesor.read_bytes()).hexdigest()
-    procedencia = json.loads(ruta_profesor.with_name("procedencia.json").read_text(encoding="utf-8-sig"))
-    if huella_profesor != procedencia["sha256"]:
-        raise ValueError("El CSV del profesor difiere de la huella de procedencia.")
-    filas = leer_csv(ruta_profesor)
+    ruta_escenarios = datos / RUTA_ESCENARIOS_INICIALES
+    huella_escenarios = hashlib.sha256(ruta_escenarios.read_bytes()).hexdigest()
+    procedencia = json.loads(ruta_escenarios.with_name("procedencia.json").read_text(encoding="utf-8-sig"))
+    if huella_escenarios != procedencia["sha256"]:
+        raise ValueError("El CSV de escenarios iniciales difiere de la huella de procedencia.")
+    filas = leer_csv(ruta_escenarios)
     conjuntos = particionar(filas)
     externas = pruebas_externas(datos) if evaluar_adicionales else {}
-    huellas_profesor = {huella_normalizada(fila["text"]) for fila in filas}
-    if any(huella_normalizada(fila["text"]) in huellas_profesor for grupo in externas.values() for fila in grupo):
-        raise ValueError("Hay textos repetidos entre el corpus del profesor y la prueba externa.")
+    huellas_escenarios = {huella_normalizada(fila["text"]) for fila in filas}
+    if any(huella_normalizada(fila["text"]) in huellas_escenarios for grupo in externas.values() for fila in grupo):
+        raise ValueError("Hay textos repetidos entre los escenarios iniciales y la prueba externa.")
 
     modelo = ajustar_modelo(conjuntos["entrenamiento"])
     inferior, superior = calibrar(modelo, conjuntos["validacion"])
@@ -186,12 +187,12 @@ def entrenar(datos, salida, evaluar_adicionales):
         "umbral_inferior": inferior, "umbral_superior": superior,
     }
     informe = {
-        "version": VERSION, "semilla": SEMILLA, "sha256_corpus_profesor": huella_profesor,
+        "version": VERSION, "semilla": SEMILLA, "sha256_escenarios_iniciales": huella_escenarios,
         "scikit_learn": sklearn.__version__, "joblib": joblib.__version__,
         "umbrales": {"inferior": inferior, "superior": superior},
-        "particiones_profesor": {nombre: len(grupo) for nombre, grupo in conjuntos.items()},
-        "validacion_profesor": evaluar(detector, conjuntos["validacion"]),
-        "prueba_profesor": evaluar(detector, conjuntos["prueba"]),
+        "particiones_escenarios_iniciales": {nombre: len(grupo) for nombre, grupo in conjuntos.items()},
+        "validacion_escenarios_iniciales": evaluar(detector, conjuntos["validacion"]),
+        "prueba_escenarios_iniciales": evaluar(detector, conjuntos["prueba"]),
         "pruebas_externas": {nombre: evaluar(detector, grupo) for nombre, grupo in externas.items()},
     }
     salida.mkdir(parents=True, exist_ok=True)
@@ -209,7 +210,7 @@ def entrenar(datos, salida, evaluar_adicionales):
             escritor.writerow(("id", "particion", "escenario", "etiqueta"))
             for nombre, grupo in conjuntos.items():
                 for fila in grupo:
-                    escritor.writerow((f"profesor:{fila['sample_id']}", nombre, fila["scenario_id"], fila["label"]))
+                    escritor.writerow((f"escenario_inicial:{fila['sample_id']}", nombre, fila["scenario_id"], fila["label"]))
             for nombre, grupo in externas.items():
                 for fila in grupo:
                     escritor.writerow((fila["id"], f"prueba_externa/{nombre}", "", fila["label"]))

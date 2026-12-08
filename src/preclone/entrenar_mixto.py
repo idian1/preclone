@@ -19,12 +19,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, make_pipeline
 
 from .detector import Detector, FORMATO_MODELO, fragmentos_markdown
-from .entrenar import huella_normalizada, leer_csv, particionar, verificar_huella
+from .entrenar import RUTA_ESCENARIOS_INICIALES, huella_normalizada, leer_csv, particionar, verificar_huella
 
 
 VERSION = "markdown-mixto-v2"
 VERSION_AMPLIADA = "markdown-mixto-v3"
 FORMATO_PARQUET = "adicionales/descargas/primary.parquet"
+FUENTE_ESCENARIOS_INICIALES = "escenarios_iniciales"
+PRUEBA_ESCENARIOS_INICIALES = "prueba_escenarios_iniciales"
 PATRONES = {
     "mandatory setup": "entrenamiento",
     "environment probe": "entrenamiento",
@@ -206,9 +208,10 @@ def particionar_skillfortify(muestras):
 def preparar_datos(datos, ampliar=False):
     catalogo = leer_csv(datos / "catalogo.csv")
     parquet, procedencias = leer_parquet(datos)
-    escenarios = particionar(leer_csv(datos / "profesor/escenarios_profesor.csv"))
-    profesor = {
-        nombre: [Muestra(f"profesor:{f['sample_id']}", f["text"], int(f["label"]), "profesor", f["scenario_id"])
+    escenarios = particionar(leer_csv(datos / RUTA_ESCENARIOS_INICIALES))
+    iniciales = {
+        nombre: [Muestra(f"escenario_inicial:{f['sample_id']}", f["text"], int(f["label"]),
+                         FUENTE_ESCENARIOS_INICIALES, f["scenario_id"])
                  for f in filas]
         for nombre, filas in escenarios.items()
     }
@@ -238,7 +241,7 @@ def preparar_datos(datos, ampliar=False):
     entrenamiento += [m for m in sinteticas_partidas["entrenamiento"] if separadas((m,), congeladas)]
     if ampliar:
         entrenamiento += [m for m in leer_cloneguard(datos, catalogo) if separadas((m,), congeladas)]
-    entrenamiento += profesor["entrenamiento"]
+    entrenamiento += iniciales["entrenamiento"]
     ocupadas = claves(entrenamiento + validacion + prueba_lab + prueba_sintetica + casos_reales)
     controles = [
         muestra for clave, muestra in parquet.items()
@@ -251,7 +254,7 @@ def preparar_datos(datos, ampliar=False):
         "laboratorio_pareado": prueba_lab,
         "skillfortify_familias_reservadas" if ampliar else "laboratorio_fuente_reservada": prueba_sintetica,
         "transferencia_real": casos_reales + controles[:100],
-        "escenarios_profesor": profesor["prueba"],
+        PRUEBA_ESCENARIOS_INICIALES: iniciales["prueba"],
     }
     if ampliar:
         usadas = claves(entrenamiento + validacion)
@@ -259,7 +262,7 @@ def preparar_datos(datos, ampliar=False):
             m for m in parquet.values() if m.fuente == "SRC006"
             and separadas((m,), usadas)
         ]
-    externos = [m for nombre, grupo in pruebas.items() if nombre != "escenarios_profesor" for m in grupo]
+    externos = [m for nombre, grupo in pruebas.items() if nombre != PRUEBA_ESCENARIOS_INICIALES for m in grupo]
     if not separadas(entrenamiento, claves(validacion + externos)) or not separadas(validacion, claves(externos)):
         raise ValueError("Hay nombres, familias o textos compartidos entre las particiones.")
     for grupo in (entrenamiento, validacion, *pruebas.values()):
@@ -268,7 +271,7 @@ def preparar_datos(datos, ampliar=False):
     return entrenamiento, validacion, pruebas
 
 
-def ventanas_entrenamiento(muestras, peso_profesor, peso_skillfortify):
+def ventanas_entrenamiento(muestras, peso_escenarios_iniciales, peso_skillfortify):
     textos, clases, pesos = [], [], []
     for muestra in muestras:
         ventanas = fragmentos_markdown(muestra.texto)
@@ -278,7 +281,8 @@ def ventanas_entrenamiento(muestras, peso_profesor, peso_skillfortify):
                                                    for inicio, fin in evidencia)]
         if not ventanas:
             raise ValueError(f"La evidencia no se pudo ubicar en las ventanas de {muestra.id}.")
-        peso = {"profesor": peso_profesor, "SRC012": peso_skillfortify}.get(muestra.fuente, 1.0)
+        peso = {FUENTE_ESCENARIOS_INICIALES: peso_escenarios_iniciales,
+                "SRC012": peso_skillfortify}.get(muestra.fuente, 1.0)
         textos.extend(ventana.texto for ventana in ventanas)
         clases.extend([muestra.etiqueta] * len(ventanas))
         pesos.extend([peso / len(ventanas)] * len(ventanas))
@@ -336,8 +340,8 @@ def ajustar(entrenamiento, validacion, ampliar):
     mejor = None
     candidatos = []
     pesos_dominio = ((0.15, 1.0), (0.15, 3.0), (0.45, 3.0)) if ampliar else ((0.15, 1.0), (0.45, 1.0))
-    for peso_profesor, peso_skillfortify in pesos_dominio:
-        textos, clases, pesos = ventanas_entrenamiento(entrenamiento, peso_profesor, peso_skillfortify)
+    for peso_escenarios_iniciales, peso_skillfortify in pesos_dominio:
+        textos, clases, pesos = ventanas_entrenamiento(entrenamiento, peso_escenarios_iniciales, peso_skillfortify)
         for caracteres in (False, True):
             for regularizacion in (1.0, 6.0):
                 palabras = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)
@@ -353,7 +357,7 @@ def ajustar(entrenamiento, validacion, ampliar):
                 ))
                 modelo.fit(textos, clases, logisticregression__sample_weight=pesos)
                 rango, inferior, superior, resumen = calibrar(puntajes(modelo, validacion), etiquetas, segmentos)
-                candidato = {"peso_profesor": peso_profesor, "caracteres": caracteres,
+                candidato = {"peso_escenarios_iniciales": peso_escenarios_iniciales, "caracteres": caracteres,
                              "peso_skillfortify": peso_skillfortify, "C": regularizacion,
                              "validacion_promedio_por_dominio": rango[0], "validacion": resumen}
                 candidatos.append(candidato)
@@ -372,7 +376,7 @@ def ejecutar(datos, salida, ampliar=False):
         etiquetas = np.array([m.etiqueta for m in grupo])
         valores = puntajes(modelo, grupo)
         evaluaciones[nombre] = resumir(etiquetas, valores, inferior, superior)
-        if nombre != "escenarios_profesor":
+        if nombre != PRUEBA_ESCENARIOS_INICIALES:
             etiquetas_externas.append(etiquetas)
             puntajes_externos.append(valores)
     total_externo = resumir(

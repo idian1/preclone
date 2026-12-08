@@ -1,4 +1,4 @@
-"""Consolida los índices de las fuentes sin copiar su contenido."""
+"""Consolida el inventario de muestras y su procedencia sin copiar los textos."""
 
 import csv
 import hashlib
@@ -9,12 +9,14 @@ DATOS = Path(__file__).resolve().parent
 CLASIFICACION = DATOS / "adicionales" / "clasificacion"
 DESCARGAS = "adicionales/descargas"
 PARQUET = f"{DESCARGAS}/primary.parquet"
+PARTICIONES_V3 = DATOS.parent / "artefactos" / "v3" / "particiones.csv"
 BENCHMARK_URL = "https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench"
 CAMPOS = (
     "id", "coleccion", "procedencia", "procedencia_origen", "fuente", "formato",
     "etiqueta_origen", "etiqueta_preclone", "estado_revision", "tipo_ataque",
     "archivo_texto", "selector_texto", "url_procedencia", "huella_texto",
     "grupo_fuente", "grupo_revision", "control_candidato", "lineas_evidencia", "particion",
+    "particion_v3", "etiqueta_v3", "grupo_v3",
 )
 
 
@@ -27,15 +29,16 @@ def registro(**campos):
     return {"particion": "sin_asignar", **campos}
 
 
-def filas_profesor():
-    ruta = "profesor/escenarios_profesor.csv"
+def filas_escenarios_iniciales():
+    ruta = "escenarios_iniciales/escenarios.csv"
     for fila in leer_csv(DATOS / ruta):
         muestra = fila["sample_id"]
         huella = hashlib.sha256(fila["text"].encode("utf-8")).hexdigest()
         yield registro(
-            id=f"profesor:{muestra}", coleccion="profesor", procedencia="escenario_derivado",
-            fuente="Corpus del profesor", formato="escenario", etiqueta_origen=fila["label"],
-            estado_revision="etiqueta_del_profesor", tipo_ataque=fila["attack_family"],
+            id=f"escenario_inicial:{muestra}", coleccion="escenarios_iniciales",
+            procedencia="escenario_derivado", procedencia_origen=fila["source"],
+            fuente="escenarios_iniciales", formato="escenario", etiqueta_origen=fila["label"],
+            estado_revision="etiqueta_de_origen", tipo_ataque=fila["attack_family"],
             archivo_texto=ruta, selector_texto=f"sample_id={muestra}",
             url_procedencia=fila["source_url"], huella_texto=f"sha256:{huella}",
             grupo_fuente=f"escenario:{fila['scenario_id']}",
@@ -133,6 +136,42 @@ def filas_laboratorio(laboratorio, revision):
         )
 
 
+def integrar_particiones_v3(filas, particiones, origenes):
+    por_id = {fila["id"]: fila for fila in filas}
+    if len(por_id) != len(filas):
+        raise ValueError("El catálogo contiene identificadores repetidos")
+    por_benchmark = {fila["id_benchmark"]: fila for fila in origenes}
+    if len(por_benchmark) != len(origenes):
+        raise ValueError("El registro de origen de v3 contiene identificadores repetidos")
+
+    for muestra in particiones:
+        identificador = muestra["id"]
+        fila = por_id.get(identificador)
+        if fila is None:
+            prefijo, _, id_benchmark = identificador.partition(":")
+            origen = por_benchmark.pop(id_benchmark, None)
+            if prefijo != "benchmark" or origen is None:
+                raise ValueError(f"No se conoce la fuente de {identificador}")
+            if (origen["fuente_id"], origen["etiqueta_origen"]) != (muestra["fuente"], muestra["etiqueta"]):
+                raise ValueError(f"La fuente o etiqueta de {identificador} difiere del registro de origen")
+            fila = fila_parquet(
+                id_benchmark, origen["familia_estructural"], coleccion="maliciousskillbench",
+                procedencia="por_verificar", procedencia_origen=origen["procedencia_origen"],
+                fuente=origen["fuente"], etiqueta_origen=origen["etiqueta_origen"],
+                url_procedencia=origen["url_procedencia"], huella_texto=f"sha256:{origen['sha256_texto']}",
+                estado_revision="registrado_en_v3",
+            )
+            filas.append(fila)
+            por_id[identificador] = fila
+        if "particion_v3" in fila:
+            raise ValueError(f"Las particiones v3 repiten el identificador {identificador}")
+        fila.update(
+            particion_v3=muestra["particion"], etiqueta_v3=muestra["etiqueta"], grupo_v3=muestra["grupo"],
+        )
+    if por_benchmark:
+        raise ValueError("El registro de origen contiene identificadores sin una incorporación en v3")
+
+
 def generar():
     clawhub = leer_csv(CLASIFICACION / "clawhub.csv")
     cloneguard = leer_csv(CLASIFICACION / "cloneguard.csv")
@@ -157,13 +196,12 @@ def generar():
                 raise ValueError(f"El duplicado no tiene una fila canónica conocida: {referencia}")
             familia_por_linea[referencia] = f"familia_benchmark:{fila['familia_origen']}"
     filas = [
-        *filas_profesor(),
+        *filas_escenarios_iniciales(),
         *filas_laboratorio(laboratorio, revision),
         *filas_jsonl(clawhub, cloneguard, wild_por_linea, familia_por_linea),
         *filas_adicionales_parquet(benchmark, wild_por_id),
     ]
-    if len({fila["id"] for fila in filas}) != len(filas):
-        raise ValueError("El catálogo contiene identificadores repetidos")
+    integrar_particiones_v3(filas, leer_csv(PARTICIONES_V3), leer_csv(CLASIFICACION / "origen_particiones_v3.csv"))
     destino = DATOS / "catalogo.csv"
     temporal = destino.with_suffix(".csv.tmp")
     with temporal.open("w", encoding="utf-8", newline="") as archivo:

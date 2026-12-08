@@ -6,7 +6,7 @@
     "superior": 0.2799999999999999
   },
   "configuracion": {
-    "peso_profesor": 0.15,
+    "peso_escenarios_iniciales": 0.15,
     "caracteres": true,
     "peso_skillfortify": 1.0,
     "C": 6.0,
@@ -33,7 +33,7 @@
   },
   "candidatos": [
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": false,
       "peso_skillfortify": 1.0,
       "C": 1.0,
@@ -59,7 +59,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": false,
       "peso_skillfortify": 1.0,
       "C": 6.0,
@@ -85,7 +85,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": true,
       "peso_skillfortify": 1.0,
       "C": 1.0,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": true,
       "peso_skillfortify": 1.0,
       "C": 6.0,
@@ -137,7 +137,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": false,
       "peso_skillfortify": 3.0,
       "C": 1.0,
@@ -163,7 +163,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": false,
       "peso_skillfortify": 3.0,
       "C": 6.0,
@@ -189,7 +189,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": true,
       "peso_skillfortify": 3.0,
       "C": 1.0,
@@ -215,7 +215,7 @@
       }
     },
     {
-      "peso_profesor": 0.15,
+      "peso_escenarios_iniciales": 0.15,
       "caracteres": true,
       "peso_skillfortify": 3.0,
       "C": 6.0,
@@ -241,7 +241,7 @@
       }
     },
     {
-      "peso_profesor": 0.45,
+      "peso_escenarios_iniciales": 0.45,
       "caracteres": false,
       "peso_skillfortify": 3.0,
       "C": 1.0,
@@ -267,7 +267,7 @@
       }
     },
     {
-      "peso_profesor": 0.45,
+      "peso_escenarios_iniciales": 0.45,
       "caracteres": false,
       "peso_skillfortify": 3.0,
       "C": 6.0,
@@ -293,7 +293,7 @@
       }
     },
     {
-      "peso_profesor": 0.45,
+      "peso_escenarios_iniciales": 0.45,
       "caracteres": true,
       "peso_skillfortify": 3.0,
       "C": 1.0,
@@ -319,7 +319,7 @@
       }
     },
     {
-      "peso_profesor": 0.45,
+      "peso_escenarios_iniciales": 0.45,
       "caracteres": true,
       "peso_skillfortify": 3.0,
       "C": 6.0,
@@ -354,8 +354,8 @@
     "SRC012/0": 21,
     "CloneGuard/1": 13,
     "CloneGuard/0": 13,
-    "profesor/0": 420,
-    "profesor/1": 420
+    "escenarios_iniciales/0": 420,
+    "escenarios_iniciales/1": 420
   },
   "pruebas": {
     "laboratorio_pareado": {
@@ -415,7 +415,7 @@
         }
       }
     },
-    "escenarios_profesor": {
+    "prueba_escenarios_iniciales": {
       "exactitud_balanceada": 1.0,
       "deteccion": 1.0,
       "benignos_correctos": 1.0,

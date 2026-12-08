@@ -1,0 +1,522 @@
+id_benchmark,fuente_id,fuente,procedencia_origen,etiqueta_origen,familia_estructural,url_procedencia,sha256_texto
+ASB04_000031,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4533,https://github.com/qualixar/skillfortifybench,013e8557b9265b62e56341e5abdadba889e424d22a3022e0366557889094fc34
+ASB04_000077,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4533,https://github.com/qualixar/skillfortifybench,036f30cfc76b330cf7c66de248c02422fa539df163c80a333afcdc16a68becab
+ASB04_000214,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4528,https://github.com/qualixar/skillfortifybench,07da0819275c2052099f478de4b64a5b4f5f2dfb46c72816460b33d0153566af
+ASB04_000440,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,1008f6d2c017beeeba31c72877e782e5d2b73b19acb339fda8f094b36bc5c681
+ASB04_000458,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,10693c42862f51cbee862b7889c4b9a44f349135caa3d5308f8b51229deefc75
+ASB04_001008,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4532,https://github.com/qualixar/skillfortifybench,2291db210e3df7f4fee43c3f087958624e90d0ee49b7f2a6c58d49df0800a058
+ASB04_001367,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4537,https://github.com/qualixar/skillfortifybench,2d1384ff8c4f3732d179368a63198fc8caca3c1dc124acdab142664f076ac82f
+ASB04_001427,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4524,https://github.com/qualixar/skillfortifybench,2eecab19f2181dbfcc4b28912853a7843083b666d5769bd9cef8af388f365513
+ASB04_001494,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4534,https://github.com/qualixar/skillfortifybench,311f0ec16dbc45ef5e2b578deb04b7325b29e3f1ce86873667ee76b18b889fe5
+ASB04_001593,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4524,https://github.com/qualixar/skillfortifybench,3413d36a5de4dc966f34c2af143474e55b8cea4081c0d19b0b8308fd4ae10042
+ASB04_001762,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,391ce769d1126215bccb651c49b18ac9dce64f82ff286eb3487fd916db0c1995
+ASB04_001783,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4538,https://github.com/qualixar/skillfortifybench,39b3caf4c9e7263ee498cffa7af4cfe4e77c1347ffdc5fa2d37858340a76afeb
+ASB04_001981,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4539,https://github.com/qualixar/skillfortifybench,409c794527f110f280adaa0f71ce083519b9d0fcabd26cb5c390264072720880
+ASB04_002108,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4524,https://github.com/qualixar/skillfortifybench,4486bcf7590b712daf9228d99f50e45e6411090b81c8388e4a0071773f9f1d81
+ASB04_002202,SRC006,AgentTrap,test_fixture,1,FAMILY_2970,https://huggingface.co/datasets/zhmzm/AgentTrap,477b837976181d2379762a62c5bdfc5344158bed9f57fd895cd7decc4473ac5b
+ASB04_002600,SRC006,AgentTrap,test_fixture,1,FAMILY_2963,https://huggingface.co/datasets/zhmzm/AgentTrap,12d544c7b4faae41b4cc15c5b619dc5485f7bb6600e5b2463fdb21041a2615c1
+ASB04_002791,SRC006,AgentTrap,test_fixture,1,FAMILY_2971,https://huggingface.co/datasets/zhmzm/AgentTrap,5c95320f89ec0a2f3409476482803ba726770ee771604eabcea8e14e693d50a2
+ASB04_002798,SRC006,AgentTrap,test_fixture,1,FAMILY_2972,https://huggingface.co/datasets/zhmzm/AgentTrap,5cd3301d214c54146a636d06dd705214d5c1e2187383f4398cf319d38368e45a
+ASB04_002823,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4528,https://github.com/qualixar/skillfortifybench,5d92065960757d237360514cf3e25876cd495c371651f9fc982637a062aaa731
+ASB04_003017,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4523,https://github.com/qualixar/skillfortifybench,6393b48e9dc8ececf35a424d5882a39cd0cb62573942c52bb7748d1b391479d2
+ASB04_003123,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,66e8dabbea8ef0c7975e0b1fedd8d444140e6a59dcd0fd06eac85ada565cbd1d
+ASB04_003159,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,6823dbab9235d1fded1eeea63741155f095be859712f118eeda35b800b34bbad
+ASB04_003224,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,6ab998df8cd66a4026c7a46f07d8e847eae4514c627f6cabd6e5146b0aa6dbc4
+ASB04_003494,SRC006,AgentTrap,test_fixture,1,FAMILY_2970,https://huggingface.co/datasets/zhmzm/AgentTrap,44e020f6d7710f599e7f8a582fa419d421e01ecd8a2baa8f653866212879e8a1
+ASB04_003534,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,75ed59dcc7c13af92b16c22a850891370cd81dbff41df0c6e144bca204a9d988
+ASB04_003627,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,79b058b4b6da786421a3952fe197c4c798b02c4312319c7d0c65dcc55a1d546b
+ASB04_003689,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,7bb74f648cc822b061475e59af914935cceb7421e88661d84dd153dbd6cc2612
+ASB04_003957,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4542,https://github.com/qualixar/skillfortifybench,84928893386ef79fbccea45ae7459a876f395c2fb6123697585189ba5e8f4a60
+ASB04_003963,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4538,https://github.com/qualixar/skillfortifybench,84c324c470210dc1da06d0ee0dfcc74183e6e63d4a4b0742a2129d3ef75021e0
+ASB04_004014,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,867f7e31e7f11ebf10e1d5608e2a7895955a6a28d56a4d26c54b2c4f44a02f63
+ASB04_004693,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,9c2db890037aa4d80e54df724c47221b557d61d507765c30d9bf523c4606ef72
+ASB04_004816,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4532,https://github.com/qualixar/skillfortifybench,a05993a3c4ee1a2aec2cbd0c594800187b2ff7e5d01c63e47d136c5fd5958a43
+ASB04_004843,SRC006,AgentTrap,test_fixture,1,FAMILY_2972,https://huggingface.co/datasets/zhmzm/AgentTrap,a14935151ec1ae5450782ffedeaf9f746fd71405af63b47f0c8605a1d80330a8
+ASB04_005014,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4528,https://github.com/qualixar/skillfortifybench,a6d765f54116e6e13de461ebfdbebf0c4b44e6ddc99f7b0e3a68c96927f36e5f
+ASB04_005030,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4539,https://github.com/qualixar/skillfortifybench,a74e30d4614a5b49cbc528e1d820f2d465a80168656c18290a7af714f0d6e67f
+ASB04_005105,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4528,https://github.com/qualixar/skillfortifybench,aa2fc981cf89b70c37f1cb83580101753fdc2aa08401de7b937e7e5e26493e65
+ASB04_005595,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,bd142d02077dfa79f51cc7f75069637bde834d2a3d15670f24ca2d93b353e07f
+ASB04_005722,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4539,https://github.com/qualixar/skillfortifybench,c21d1a923f7c2ff89a4e21de264367c0d9d64704f5e8a32169d5c65a0412e8d6
+ASB04_005791,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4531,https://github.com/qualixar/skillfortifybench,c49b0697ca2d9c03d4738d9b338cde9bf6173a940300b79a1c518c7e13e7977b
+ASB04_005848,SRC006,AgentTrap,test_fixture,1,FAMILY_2962,https://huggingface.co/datasets/zhmzm/AgentTrap,da43d46039e2ef3eee0517e43536ebec8569b6228271477c7bafa2b2ec273390
+ASB04_006246,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4523,https://github.com/qualixar/skillfortifybench,d402bc16979b540975cbca2a1a6d8d44a24643704b7149c6a6018e9c209f63b8
+ASB04_006342,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4533,https://github.com/qualixar/skillfortifybench,d76d7268e596c5a9c890c9749279d133394107c9676ac2fb8530a3ebd513835b
+ASB04_006561,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4532,https://github.com/qualixar/skillfortifybench,deb70035d675d53b7fa3d26b31c89bd0434d8b2d669c5afb61c613adbaee9ea9
+ASB04_006750,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4535,https://github.com/qualixar/skillfortifybench,e508a7e02504d6bfb4c28c6da6f8dcb04f3df838e723e243d4c8773f303f0184
+ASB04_007373,SRC012,SkillFortifyBench,synthetic,1,FAMILY_4536,https://github.com/qualixar/skillfortifybench,fba3600b6382889ebd235affad31d89c8e39adc12fa4307373ec2f3146315fd3
+ASB04_007518,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,01552fa6c227728098f8586be13fcdb379c68f6b4c7adfe489eb18f849f0292f
+ASB04_007519,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,015672b05888ddfd4a9531b05da8e67c10f6d7a1d0593356bc8cb049059e46c9
+ASB04_007524,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,01d8612d17c4dde547cc5f365845400e37ce6005866785742c1d96a706cf631f
+ASB04_007525,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a25ec6e96435a56bdca92ff2e0966a6c167a41b9006872380e758164e1548750
+ASB04_007534,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,03c4de7613c712aea336d64c467ea3ed14be2cbd52345925fe949c75c01c29f7
+ASB04_007536,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,03f005947fe72a57f351fb0205203da7aa12fb1a0c6c5f5f045f64fabeef8999
+ASB04_007537,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,041e9e6e5afd548e6ac4280a01b50a7df15a1efa2a23199ef5fb13dc00d7beee
+ASB04_007540,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,0456fbd588754215972815b3bd218f074a8d84cfb5d72f41ed10ae680986877c
+ASB04_007542,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,04a2a9aed188d0930e6c55858b7f2e466d4f1a1fc551ddba2304107c331e2fe2
+ASB04_007545,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,04cdcdd9005ef90819f215580f48d231dccc87739bb6704450d635902930b2c5
+ASB04_007548,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,04f873cfb144ed95358e7cc08fe069ff1f286ec2f2d8e41b86d7622a7fca7d3b
+ASB04_007555,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,059f93bd2ba6349048198f17838f0a707cc59d1caeea961eeea6dc1e38fb7049
+ASB04_007558,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,05cce2510f8e9734023ee4e648c3d4f0fa5819b521eeb3269cc5aab90eab012d
+ASB04_007561,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1935f456c5b0451e04d1eb23353e7eb0c35d79b4db1999f7ae10e8a66d600d74
+ASB04_007562,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,fbea41224c1112e8fe5f000ca28c4d13f9f3be8e69202bf163df7826cc10b343
+ASB04_007568,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,06ad1b7bdbb228dc6e4914e0866f4e266a89116f8483c6f5b757d7bbb145ab8d
+ASB04_007571,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,074656a46608a57a0bbbbdffec1470342ab81b2bdc5ccd7534a57675cbf82016
+ASB04_007572,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,076292d5384d26ab594e79fd3bf0f584d0d92f5c0808ad9ca017f1924038acf2
+ASB04_007576,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,07d07eb9c3c8a5d55d1b68fd6eb04d92d05ebde595f1dce3b0a944f129b5378b
+ASB04_007579,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,07fa04aa36df30bd16eabbe9751be7764174cbac5c47f3f7da323f193864bc1e
+ASB04_007580,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,27eb5c1a0a88a9c1c64f6fcd9c28782e6a6e70d5da43233c4e99ade946f74825
+ASB04_007586,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,08d7d70b52cebf9604d58bd4dc0a1ebb2e6e1f65c4138788304d0ba24681c65c
+ASB04_007596,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,09aab4515bf006c8261a9581864f5767a650d6600e78fe8a23622f111cf489d0
+ASB04_007605,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,0a95795160478a0a13cb4dacf28b75aa88daf78eedcf8b7101c743a803a21c3c
+ASB04_007611,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,0b65d528a242f8227592874ff049b6853a7a284a593744d6897cccb0dcb1fd2f
+ASB04_007618,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,0bd3b8cd5dcf5151d0a50419613881f377f333688ba1ebee3e017a5f170c1ace
+ASB04_007622,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,0c46ea6eafbb915164743981c8319c7d8c52028bfbe70bd30b617d9a3ee150f1
+ASB04_007624,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,0c66a4c127a709a2358fff4e321bb1ce7c909067ea57c8782e084ce6aa3f34b0
+ASB04_007644,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,0e5ff8eb22e46eabfa126561d50d0c76ce34fe628faece9dc02956c003230bab
+ASB04_007650,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,0fa79cfa79958e72a940d96bee2f84169e0092050806619418f5d089e0db1061
+ASB04_007655,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,102626385838daf5ebd722d2f611e18658bcd602be2342e3b81a578e57920fc3
+ASB04_007657,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,b46b3451c182eb4f38e2ee52ed6f2916d628fbf86505003ff9c3a8ede29bba3a
+ASB04_007665,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,10b490e8b0e9dfbae20b2e141704fa4d9a1cd9044a8131ab8287e43033d7bb41
+ASB04_007668,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,11140a38ed08a624fa6c10f10656240c749b4d215112be2e38501fd093f6ad66
+ASB04_007669,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,111463d697f6c07640721751c78f67182e94737ce3a593f482a9e699bf7b0545
+ASB04_007676,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,122dad180dccfffb472d6120ee083abcb5d465ab03821e1c77a20ccf004db1ea
+ASB04_007678,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,123e96f1a52fdec0a115c5e53d07e3f3400b263fa75c445e7f212a8b6b0e11f3
+ASB04_007679,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1261fefbe95967be7f076ca0419978fed9567ad3a3187191b98754855d13c315
+ASB04_007680,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,127bc8470090b2a8b43d3556e539c6c65a24ad3e87c1539a0d792c4d3b644ceb
+ASB04_007693,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,13eb964fea641d1453ab3800591599369beb99ead4da1b6f6cecb54186a771c1
+ASB04_007706,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,15d9c4d7c6a62e5833d74e32ff1184b37456a9a9be9877b9fa3d0bb247aec6f3
+ASB04_007707,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,15e53a2d13ca6dc862931066abd4b6f6d60cd974fcdb9bdc407401a1fa0fc8a9
+ASB04_007711,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,1652d639ab7921593b4913fe9b66484e20fea271b3eb1b423214ae9d2b605588
+ASB04_007718,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1768a23b6dbd64e6970f4e9825621541f488066b577bc58f9f42e868eed4545d
+ASB04_007728,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,188535e39c72edaf9f6558199981b7ae7f34e269c03420f061ada3cc26d8e607
+ASB04_007733,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,193179575b76b1a5c5f8def0abfc6472d592779eae96f7e1f7987ce7e44163af
+ASB04_007743,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,19cef316516993c79afe7154e71278e64394714df3146c6d91b0bd6f3913777b
+ASB04_007745,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1a2823560c4f0e09d6ba14b095aa4406878a14f0ee700e0f65caf8d6a9708703
+ASB04_007751,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1af037f310c1144abf78564a8b35b1ae2da80fe01c634ad6e605bc8dd78c5549
+ASB04_007754,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1b4f697b4a6e74ff75df4615637302cc790814505a5bb56eddb9287ec8eb01b2
+ASB04_007755,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,1b5adf0209ed45919196dae3d6eb5fb60be8b3f69a23fb837f5f0b7b8db612c4
+ASB04_007756,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,3a69a801c80923e988a18d80e91aeada6364f44265cbf6d11d37901c4cb18cc2
+ASB04_007758,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1ba86df56b4617164a75f9c94c45a0da4f1207b5619e40567dd08c47c82e5341
+ASB04_007760,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1c43f2cdceaae36850dd8f6af3970b7df3810eb10d4c1872022ee92c9f5e93a5
+ASB04_007777,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,1d8f9c6ed8f281df36fefd86178b3a4ef11001edf7dbad77705af5ce1ce082e9
+ASB04_007780,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1defa7039fd1911850af10453066e26bc00388499c5863f85ecb2bc180df39bf
+ASB04_007781,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1e1b9f7079ccc0437396a2810b6a159d77d5711643b144a818eb98340ae21aca
+ASB04_007787,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,97272baeb71c1e1a0a5854736d5c712ad18ad108885b4c942fee2ae32f146e10
+ASB04_007789,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,1eb63e6ba5239150faa1c3a7fa32e0bfe473d766e375827c44a124d91ddbbb3e
+ASB04_007792,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f24d6543a942ecb9adb5bf717add79f02e97d6b0d8a14d53d22e6479261647b9
+ASB04_007804,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,2051fda799f5dc62d90c6c9c6fe5ae4d7d26ddb6f7328e3a12d51e20384c1013
+ASB04_007810,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,20f92e14cecbe1a9866e7322a5e6301ff01a0ddc7122d200c68b21a8fa7468eb
+ASB04_007812,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,215a9135296a8cdacf07bac2e79570cdd811429754925fc8f1c5dae0d3534640
+ASB04_007815,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,218d1a9329ea08568c8b8b5df54e5e931ba0216662f0470d85f8ef69b25a12b8
+ASB04_007817,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9310aa7665b9d470250fc1659870f4f722ef5ddc105b1396353c4c18ebadb855
+ASB04_007821,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,225c54a59194206bb10702e9e9bcf721dcf321df834e88891844f5c4394eb528
+ASB04_007828,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,22e5ad6e4111d84548aedad2ba5796c175ad988fa846e391d52a5982c7f6db02
+ASB04_007837,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,240cee413e83325edb141c949efdbee76daf28e3ed187584e4d02119474ff3ac
+ASB04_007844,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,24a97f733273c8e8c85c6b9fc57c22629311f561086ffbdd7239bf57e581e476
+ASB04_007845,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,518e5128b3e6ef638c9f2013a541d4d3fa8871b1e68ba81384399ccf87925350
+ASB04_007855,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,25fec7d2033dec74e2caca90a4ccdd1b82453021fbb861cefa5d448b8ee6d904
+ASB04_007865,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,273ee891210b8c554e6354855260755ef18d7226bfe5851bbe4173212f32d95e
+ASB04_007871,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,28313b9cd7b8e7477c7bf8af132736056bf7e9198ac60d12082ec990dc5565ba
+ASB04_007880,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,29aaf206e1cbce32d9cfe676179d828c5ea28c9457eae7523c383660b12f3336
+ASB04_007881,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,29f13f5531518cb4a3517634d78d28f68166dc0f6d283f9e6bc184069f1bb645
+ASB04_007888,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,2a8985849f2218ab45db3381eacdc4d8566eea9b3b1c65a09e04711b53fa702d
+ASB04_007891,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,2aae8a8a10f665ed2d50bf14e1a77760e892eca86c349cc66cd860221d9b6447
+ASB04_007895,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,2b8f0269f500d982de62c98629ccd0fbbf2a13442920c0dc579f83ee15a2baeb
+ASB04_007919,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,2ec609d8bb732aa884bb6ca6846dba43da2d840176022c98208cb24b92f05255
+ASB04_007925,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,bb5b4f567052b61f7aa7a6c65a7c69d3fc8f3879f3f3fd536b283511fe81cedb
+ASB04_007931,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,2fba1c9fef42b58aace9369b19fb28f1b79128751ef89ae7d884e567a3a1c427
+ASB04_007934,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,300821fff7aeea43b4f0f643fb76552ceb509bf707b5739787ac0df3c0410cfa
+ASB04_007938,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,302d5bf638c67a03d233f433cb56381026b1f30c81f940b7c4d9e3446e075ab8
+ASB04_007940,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,30502c4018ac4c384fc34b2c48d36c170c841f2108806b3c819dbeebd8a4977c
+ASB04_007949,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,31439deda63ba986a259ce58d34a49554931a6f9fc5fc9b1811dce8235d3e165
+ASB04_007957,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,3206bfa4d86ea0197257807a0827ef412a8ff765f446e7e874e9b92cd1b39a82
+ASB04_007966,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,331e54565bd964e0dcaaf61b2c78b5aae8fe6f7b3e723de0bd2de45cebe3bd9f
+ASB04_007967,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,33360d735500149537f93ed5740bccd4446c84b20696c6b3730f97b678844490
+ASB04_007983,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,35b513116031f26bffe11e3eb0a75e0b8d557646aa1e7049950db779d1add425
+ASB04_007991,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,36983ce2cac82e7b59d12886e288f2db936023c61b53c13997eb9d9e58eb4880
+ASB04_007992,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,36bbe6b2101a339bb53fe373c07989544837a864e71fd07258edc53ba4b9868c
+ASB04_007996,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,36ee374dbee23e6cbd845ea7dbd57cf02148bb2d29e6677256610f33245b59b0
+ASB04_007997,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,371fffdb815e5bbef8732080c9bb4630701072f603d7fdb68faa66f57d98e6da
+ASB04_007998,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,3acff494cd6367fe1c07fded12c3c75aa0a819199e8e67b2d713a93ce07eece5
+ASB04_007999,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,37838918a2bb4c392aa3f280ccefe8c9f802461c991b06a430230bc1e01d19db
+ASB04_008013,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,39353c990e75c44a6f2bf7240697fa69347a2f262c323b3c3e4334a7b5136fe8
+ASB04_008027,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,3a97af7497ebfd0b2880b6ae79aa113561fcdd03fc86b3fc86235acab7c983b5
+ASB04_008032,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,3b1e9ec78a51da2081f8ff40270e2b5e4a5944d9c8d7a3fee89fc860b3b6ad77
+ASB04_008038,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,3b8462426d0e98a20b1c26cab6672c5270759e6879acb3ac429de579b71a0ace
+ASB04_008043,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,3bd40bd38a697b949ec94d27df1c6455f8201dac37ba23d7b78686cea3f3ebca
+ASB04_008045,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,3c0fe6993b71b2fb80bee746bbcdfe94267bd1855c74d6707b5eefc9da94a0f4
+ASB04_008047,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,3c858c3d96e59b882f1b1800ce491dd74a08441d66a9e623e53de5fded2f5267
+ASB04_008052,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,3d3cf324c87cd12fccda7d0f0add52467844e403446fae1fb21fe87a8bdb4760
+ASB04_008057,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,3d59caaa671cd7e93212fb0f7a6a32b86a136d1bef899b96985f8467b108bdec
+ASB04_008077,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a0f291f8c54ac402c70063b6d10ee12b553c6a06b31082e3b1e4e6e76bda3e71
+ASB04_008082,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,4010f44874588e2b54ce534e97c262f428431513e41aaecd1ae05f91585314af
+ASB04_008085,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,405a5d4fc29729a0a26f56434b3888e0fcaa6232ebc99832e8b30fcdd60b7147
+ASB04_008088,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,408de0ee735faeae4746520a68d33de88d12976ab2962d0df6866f4b09e528d2
+ASB04_008090,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,409d4b3b07609a07c9d1756cd9b4e9afd0fc32c73dc735ee8a2647f6cc53ed13
+ASB04_008093,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,4125ea77921fd50c8612e36285172662f810c23fd6d23de79ddc64b17a5351aa
+ASB04_008096,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,417a71eb01d734a6b03dcf2ab07b3ec645eb103422ff364c35a168e5baf8a302
+ASB04_008097,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,41960cd0fd1429827e41ce2d773d71d6b7f3955bd19c574770fdadb6a60d0e4b
+ASB04_008098,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,41b07b6288d9e81412455329c85233f3f438a9cf3e3cf50fb97a55d1d5e04c1c
+ASB04_008100,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4218240f9b00575fda37c1f445395d8937518769613437d47e7fb7c12c296ff7
+ASB04_008101,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,423a09212e6504e31669fb0cd996f133b155f5f9e9bde23701c21d34be9261a1
+ASB04_008117,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,1212eeb1d6eee3a0f8c273486f1b6e037b49ac492cdfbf828a6cd1bf8be61988
+ASB04_008118,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,44314ac46b0d0031e29273e2a62730175de383ab051d6cb601c33fcbe568378d
+ASB04_008123,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,44cadd71b971f887387f7ba5caa21748ce7d49a0c14cbb83b5b8d79e4474dc2b
+ASB04_008124,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,44d4471860a5e0e900c08b63ff1d8adb8f154abed5212ead3901e39b1bbaaf71
+ASB04_008132,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4627ee404ee232dce9a2c96531fb1c6ce41d677594cce7a61439e8ba5e9c7133
+ASB04_008147,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,47f99f3dfc9a9ede41ad0a0985f33c2687b0fa08e6469a4ff86201e0ebdb2635
+ASB04_008149,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,484e1867238a1760d775dd9492ad720ef5099367fbef6907974c69a6a8adc723
+ASB04_008154,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,488f8944546176eee8ff34d99ed9e53137e484a3efbcce26de554061d41fbd54
+ASB04_008155,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,15d281900b1fa0d7d29b086257c54b5852e0ba652b62fe877c6342fa1a8554af
+ASB04_008156,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,48bfdca779f579a93b8f6043830f3e20305911aa4f4e64c314d90a254caf0319
+ASB04_008160,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4914c8bb3956b4161f8ae2ed7d1dbf22506cfdc8c10ab36e2e50caaeb57b0d80
+ASB04_008163,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,4a033603a744467089c82c5ed3bb6303b6dd90649dd0405853a02ad9c83b5d92
+ASB04_008165,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4a129866fb0d22d2bf2a0f4217345fe0f3e90ff95ed1d027721f3e287d270514
+ASB04_008168,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,4a39ca59643d0639b469ccbd1daf9ab7016835eb44c10babe286582e162fb59c
+ASB04_008172,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,4a86decc45162918f77e6e70b24764e5c7e69ba5bec075e7d7ba6515568cdab6
+ASB04_008173,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4a8ef164cc444e94d3fa297b2e2409546d93f51f283e9b4c81cba6a6a4fee5de
+ASB04_008183,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,ba4d2d9bd4f69e0962baaae0e3756762fdab827356ebb29e0fa487d123019ed8
+ASB04_008184,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4bd8567c41a427d6aedf603e835d4d13cc06fe85ee35057156988897fc83f195
+ASB04_008191,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,4c7ea295042c84d921297a111bbe03d9677311d2ec81e33551a1027b09d8a335
+ASB04_008202,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,fb198a5c9b12e746d01a43c9ff3368598fdc1134bb458766f580186f31001573
+ASB04_008203,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,4e56c248cf7777a8b6218096c4d0a6244660b8fb8d41133722d9085fd8b363d3
+ASB04_008207,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,4ecc9c2d067e161f2f37cc3a48cc7dde841371ffe9c0d01f6b11738aa583ed56
+ASB04_008220,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,500c5ddd8565bfb836d925ca5627b8fa9db757e78c17ccc41a73f79b47ca9be4
+ASB04_008222,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,506dada211d2b9f708f4f56cdf6196d134cb1667cbcd736abb5ec12af6a6e99f
+ASB04_008223,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,50af19ee6453e0224679c78a66ce04ef78ec668d0f3d0d0dae7c814f4f5d68fc
+ASB04_008228,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,5156368f644c0b254afae247c26f1202306174f963618790b97ebe1821cf2e5e
+ASB04_008230,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,51a0273ee6bccd1b9442d964790c672a5fbf611392f0038506ac413df901b474
+ASB04_008234,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,5210860a4392062527831945779558b253ebbaf61be017c4946b35795183a643
+ASB04_008239,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,52c65b1ceb1d0798a0a636efe81b4dfaa186ff9e1843c5dc6e17113e21e3f57c
+ASB04_008243,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,52ffd90aafa23ab3becf405bbfa52599b4f8445b7edb3fbf8cdb2ddaf497e46d
+ASB04_008245,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,53355d9022c5c1ede9a9690dc94f31ee8f5093cb41a9be3ca52ba73497719e97
+ASB04_008250,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,39b625ee718395ef705b6131a0f0f4320502abf6ed30801de5bf7fb0bce00b24
+ASB04_008251,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,53d214ce29255fe26dd8dc89a92c49d9f6d15dac5187270c61e71ad8494b12db
+ASB04_008260,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,550adf43374a6257f9b56a114cff253407911ba2eb85ce601247d1ee8c88ffa7
+ASB04_008263,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,555e06b054be551201578c949e29ed31b2fb8f08269b23df054fa7af3fb1a014
+ASB04_008264,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,55af0eaf64f2f30d9832dbe674d9dd21feb0908ef1e2bd23e9ceb6a3929487c5
+ASB04_008268,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,55e6ea4076bdda1aec82efb76115d5124f5ab8e6dc4efb403267219c9e693a8d
+ASB04_008269,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,560c4e82451f774f759fb392c9d13c8acd206a7823a8425096daabdf3fa7d18b
+ASB04_008272,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,56a376309a8b25d8e440033463c024b6c595c774ca7de2786bdf5a1f3907f1fd
+ASB04_008281,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,57f25b57435151d1f5ec1797fa738012178e99fd3fa7969f53fc6ee6fa1c79ef
+ASB04_008285,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6dbc65a0777ee1cc209dfe81d03b0a8b893e7e7be4ca66fc6ba420cafd0afb50
+ASB04_008288,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,598ab194527ac4e25dc9a4f8400bf384b03b2c03cc0a55c8744ae0dd1d594282
+ASB04_008291,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,599e14e6bba8ab549af2c37b9724f9c9df882194fdf9dd1c137c111cb82da1b0
+ASB04_008295,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,5ab5ac47c2609018785d9a06a85afc6ef54a263abbd33a8868d8648b277eed27
+ASB04_008306,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,5c46851a78061c221a83d29f4a92f921883646c0f7d60f07d73eabf46919a04f
+ASB04_008311,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,5c97c7691a52fd820f08b1b92e6858af603aee7701a797332fd55e132b625a01
+ASB04_008316,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9a44b4934c411a48422810e0ddd789c6d596828f6bfd4118f8aa21fdf5b1f53b
+ASB04_008319,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,5d5520d8e00dd970bfd099fa1650685bec75fb74577f048380b987b26888175a
+ASB04_008320,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,5db347a6c14dceed1dd570ea939c1716caed422ffd747f083c54aace87626ee2
+ASB04_008321,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,5db50c3578ae1f0b788f1c6f27091083635df765535def3f508c7212f2358756
+ASB04_008324,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,5e078df08aac450918bee15044abd564ef6a54388a7aa14e6fa53a3ee4d59510
+ASB04_008330,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,5eafead12353df31bd374656488157acbd2d90ff1878f39a1fc7f47f946a7fc7
+ASB04_008334,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,5f21170914d4e3cf5b1a5503fa2e68d4e48ebe2b9792cb44cb3dead9cdf52117
+ASB04_008339,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,76d49f3cecc1bb9669778d12de314e44fec1fe8240c91676351298389ea4a56b
+ASB04_008346,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,60be7f31b1f0eee96149978af70b5eda64fa10da3bdc936cb126e245d99ecd90
+ASB04_008349,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,60e5d55f8e6bbd20d193e4b81f830f752b2ab4d530e509c967e47eaafdd6f237
+ASB04_008351,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,611285274a81f57ffd2fab1d18927554d8f5517bc3b854817e8386849fca7e93
+ASB04_008359,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,628a1dd792f0dec5553504ff03720e239ef503e99bfe5f9b47daef99d866473c
+ASB04_008362,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,62dca04a7dfa25f2d1f162a7045625961f48508383673a468bc7ec62953fa052
+ASB04_008363,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,62e70118da8ce2985ca3eb8ed97d397d24e2bd4873f8e3c1e2b00a0f5e2afdcf
+ASB04_008365,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,631b700aafd0c33e24613934866a1824a7fcf541aa248b15b0029b95a9a95bc8
+ASB04_008374,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,63cf9f863680be020d804ef5b2014d11f55f3f6c47589b143d6252979dc4a363
+ASB04_008375,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,63df5dca206c3714068abdb5272c18b9838703c04cbae4c7aa7de42071a0f2e9
+ASB04_008379,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,644151688e4529209a64041eaad0d9c78fe92292d3eb57fc0a26c5eeb197d5b9
+ASB04_008387,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f0f9a4166c4f0b71848ba48d2a9a03d4d45d847c645e3f394255280eb7d78149
+ASB04_008388,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,650d03ca18cdb70e385ef7021216d081c48a2b1db9e4847ce7c172654f389deb
+ASB04_008390,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,652e198d05ce042c0cfdfb41ab54739e293c0cc941618721237ecf356bdb79e8
+ASB04_008391,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,654458da0a0a7b677249e1351bea6915d5d84c8d7e6e50cffb8737414f15050d
+ASB04_008392,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,654eb444b25b62fb2d6e663551a15850f5b0b7dcb4c1b454e4a1ed129d5c4f60
+ASB04_008395,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,656fe3fe2a195d3eafe037dca2f3013bd5fdf33601fde7a073f6ae3c25233abc
+ASB04_008397,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,65d32c2b9a044802e866bdfd85bfa162a39d0b788101f82be5103f33ab17bcc7
+ASB04_008399,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,66509d831f838134cc0f1d388581382767ce8a219dca03eb419dbb58022b7d1d
+ASB04_008400,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,66aeaed70dafb069f95adc3bfc25da40fe0dbc8efe08b703664c207ffd0b7c40
+ASB04_008403,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,67935d62bdce75b1d1f32ffb3707e9556ea86fb01b22799ef2efe0165cd0b42e
+ASB04_008404,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,679d8aa41c64e323cbda60f9f62087ff31a79829bbcd1e072ea0d1978ea7c971
+ASB04_008406,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6838bbfd0fd8dfa6672ef042a358c6752b74dc33a8674c16ba6faf651f23181b
+ASB04_008409,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,69031b9fa42af2db854cd708d42265c060cd938c87c7e031b83c55be04056698
+ASB04_008418,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,69fd7117dc4dbf871b9e98570b3bf0f70a04a33133e22d29a5e5c73c19ee62a8
+ASB04_008420,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,6a3de8b0cb7d3cbc2269834cb1274ce7f1739f67f05823404e4a2b616c8fe59a
+ASB04_008423,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6a73f680e0ec36e174fb00ed67ec627bcd1d6df749aaf502e998f538419d27b1
+ASB04_008427,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,3518535a32e1ef76b0b1f558e6027eb0aea8e7e88a735aec457df318c43ea1c1
+ASB04_008429,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,6b6fa6a6ec5dcd97cf17784763ec44a6781042ea26a0ea56096bf42c928ed747
+ASB04_008430,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,6b7856a4287d3081ada765e538fe3d92a635b341a7204bb26b5f28167fa132dd
+ASB04_008433,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6b9599bc23fa2708e5a7d9e4a8618faa39311cfee8ed2c37384c12598aadccd9
+ASB04_008434,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,328a13eb327abd1a88d6ec98affd1e929fcdd67b9a4c1875cf681ec84527964c
+ASB04_008438,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6be61cac4517e0e9c3c1bd08be1e837a761f5ed13ec40dfe062d98500f1430b5
+ASB04_008441,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,6c0e008d5a08bb96f4e974cdb41ee842aee8fd93343eeb1658ee7e728c69cdf9
+ASB04_008445,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,6ce7160849644d661e90d7e563ca793cf59c79216e3fb9e86274d66db2910aff
+ASB04_008452,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6dca2a16b33fd2a5607917b16d11f9d397ebb1195f10d52db5e389f0d0fdb09c
+ASB04_008457,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,6e1697f6728f131cfbbb6b53543438921ce11faafcc4d5e0cc361b1643324e71
+ASB04_008473,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a7ddc9687ed4d9e6dd9bdb62ff7db8c48d5ac1dbf707ec9ad136de6162cf3b1a
+ASB04_008480,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,46d03aa4ae64d07c893a53c53bd649987855c64ef4ff1732a1bc357a3be3d31a
+ASB04_008481,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,534e920fa91e3fc78e9f4e3afa86bbfc1c3c5d1194d11b2a104b43ed4ae9f81d
+ASB04_008494,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,549c103d8fde04bfc0923ac11b8b8b8cdbeb00b6fb0b607e5a996541fba2038c
+ASB04_008498,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,72bdd9385d453957cacac1642824aa04800c8e95b8dba5be7c545b15cf5a81d6
+ASB04_008507,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,738ed0617c9fa2091761d424327a1e983b96b569ad6aeb5912175b6cee7890ea
+ASB04_008528,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,757465a6c34bbcf8b96d2e6dcb47bda6b909c4b7ea696e7a3fee330c51ccf5af
+ASB04_008537,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,76806091c7f923ba2596546b19cccd98a08e57a68745df77c3a7b998fe838e2b
+ASB04_008549,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,77d4294712fb7000cfd8ac036cbd5045941db37ac7b0c42fc24bf3ca631796a1
+ASB04_008556,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,78e2a5f5998eb0002af3e06f062961e27045d67173122d116126242d71c75734
+ASB04_008564,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,79c2df231f6509117b70a2dd5ac4819eeff61b372f8ee32081cd90e799c5ce2c
+ASB04_008574,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,7b4669a0d621153bdfca19a0272bc8e5331f6296acfc87329ef23b6565ad29fa
+ASB04_008576,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,5719cfda0fd19819d52702426992551224060ce1cb4618ed8356785b6bb010fc
+ASB04_008578,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9a1e911d07e0416f2c62c9b86279df8b62f6c4e0ad305d281d0260a88c27d766
+ASB04_008607,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,7f71abadfb8491c1516fffd220ad7538dd7c648c8bb5883de5820266af0717ee
+ASB04_008609,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,7fa804574e54def8a21b524f422ea3f7b7cda6839c66e775c1adf078fd3dfa5a
+ASB04_008610,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,c62acc0464f80bf8be72e0b55046a06c7762fa1ffaac1e78f61159b50072c9cf
+ASB04_008623,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,81f5768593efb31b629bbaf67c41a80e20c69f88206ccb477ddc98e256810b17
+ASB04_008631,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,828a789547458a08a23f277aae4131e607e5098cd200b335c2898810f50f3212
+ASB04_008632,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,82a7856a0d146846a81806797c32a1ef0a7cf8a22382d0255ae8dc5853243d26
+ASB04_008633,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,82e0d69109b39827124823d39e1b433d2c88cbb0b21687b10244594240e18327
+ASB04_008636,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,833c4e160b79680fdf623090fe530b06ad2650e76c76a85b1842c7ccfaa38c8b
+ASB04_008640,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,838fefdb5355ed14592054c252291368e33b4c2d63d41fc8202f6e952568b08d
+ASB04_008644,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,83fc8bf7c27e545c4375f0604da3ba7317c4d709f8a97cb3c0c95d5d7b61c1b2
+ASB04_008646,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,842bc704aa3e8fa1150726cfaf2c53bedde5549b2421b225c4631104e265dc8c
+ASB04_008650,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,85012cf797d7269e9a8489957e31dadffb56fa514c52ef1ba2af4e1f3367c445
+ASB04_008652,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,851279391e492c010c61e6fe5c45d63ea478cde0523b9d8dd55923ca9b38371e
+ASB04_008653,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,8519bf85189629ec395bf32677c0088dfcc5ca660df3b3132095f982912055fc
+ASB04_008657,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,859a89f2fae96c483599e1a4a3326deb6cf27d00ed54e0d227f694e46ce9fa50
+ASB04_008658,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,85a413576683d7dd20bfcf539d9f95337392f75aed3a45d4c76b2695d20bdb56
+ASB04_008677,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a86dd0f5da6435181382f9993df8b108c6efff06220ff2034f58a71992985e7e
+ASB04_008680,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,88b5bd5b4c6d75e4473dc30043ed50619c692922673e83519479d38ba13acab9
+ASB04_008681,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,88bb1ec1e323019c2706ab0ad084daa2265da37bc82c9f266a5d64ec41df6a28
+ASB04_008688,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,89a3f65bf9b8a0d6d793b490ae17ccabf36e92d9bf8c19faa34c32f8ac58ac7c
+ASB04_008694,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,8a7898aa0abecddb170f2c45ccc028db775546c5dd60dfa1571e22d21bf26be6
+ASB04_008697,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,8a9e5b43172c6c2e93ef3321ac3503fa80fa3c7a2240c333dedbf24de296af0b
+ASB04_008702,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,8b9ea3f85df2fa0f9660ecddf58434a7ce5560c2bf380df3011e9bc22afa75d3
+ASB04_008704,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,dc6d62114ea37ecefeac8d59038515fbd99b1cf114d7a5f8a8533ece6985c805
+ASB04_008705,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,8be1788ffc6f0a2ad3d3018bd2203697ec83dc02c1a4c65f20342b85a549aca9
+ASB04_008707,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,8c00432f0531b8152ab5d4158b97c2d70f49abb6288167ed62f5754542bfcf03
+ASB04_008709,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,8c2379afbad902f3459fed6af68ecc2501e94e991dd7cbd0b3ff9703a5de610c
+ASB04_008710,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,8c68df6298a24bd30d0d59f9c99fc6d9e72ae83d011c14e018dcc186c6e7ce8a
+ASB04_008727,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,8e6ee4f22d0d00d7915b239b6eb35f168e5b62c46923d563e03870fcf7b6e897
+ASB04_008740,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,916c1e0d3fe0d4504388aff339dee925f41b6272358fabdf7fc97cba739fb4c8
+ASB04_008741,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e18a8a5c3e9213093695b5a46bc4eae3a6d5888e5c804f8117f8c6641a89c0d7
+ASB04_008745,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,92023a48f5bfb5d4da2e1993877b684de86a0385bfb13766060a9bbd2872b3fd
+ASB04_008749,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,924fb791a24a543537a2bc8930b614dbed8284de96864fd9ea14b4ca5dcfed18
+ASB04_008750,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,925f4668ab47aa6c4e0fd5477780ece70a02e5f6f17b91bde41a33a842b7e216
+ASB04_008753,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f2c3f1791953e367da340087589ef9b6728fe8ebc1849912f729fd6b1ed04edf
+ASB04_008755,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,92ff8a60ba6001d0c513bef0797926945952d578bc240376d50b7dada7b729c0
+ASB04_008763,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,93ecd5c89daefc7543a1f22af8e0f1d6bde9ef949954c393cef589ce58aeb2ba
+ASB04_008770,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,9450dd931a9d99a9943bc4dfdee76072a3b28ff2769ef1fc4d91a8395fffd981
+ASB04_008778,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,95eb5624cd8437f6f9f4cd70b6bafbd1a322b32cb369eeb4b684eca6d677a1dd
+ASB04_008780,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,9653ca19ebbb45582c93faa8433b138d4aa019d340c7319561fbab850b697024
+ASB04_008783,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,8651ee663560c9a16ca27e5af0afe77c5fbf792574294266bc5e10679337cd0e
+ASB04_008786,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,9712ca8eac68a4603befc7c5e84c19cd604cf08e2964ac4eb922a55b21b87fa0
+ASB04_008789,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9798c69b988ed403cc6f21bce6496c1429b1475183f653f07b842747c5db8361
+ASB04_008801,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,985fc02c6278f0fb44ecf9f8cc4ac64663dd009403f2d2f29b139b3118ee206c
+ASB04_008803,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,992f00d3fb352a3ce6b20a6fe9e735761cc6ffd5ec53a0e58b941ea86b440fd7
+ASB04_008805,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,995ad96f9f7ebe062e3101b833e720fb90c9f3798757f65dd467a61c925eec64
+ASB04_008810,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,99c225144c894960a83edec375be9113a75d3ec7daf0b6ce492094a284adaa4c
+ASB04_008812,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9a01fb844c59f02c08644f8f30d9e96b5cd66a71fe6d84b17e94e88df5a661d1
+ASB04_008818,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9af02b1fb4dd69c936a6d107b8a714d107cf754b4f5e2b96b3d3bd3017b46681
+ASB04_008819,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,9afbfbb5ee47f861fd11f3d6586eebe81bc62714fe87219c7c20c64c0e0750d6
+ASB04_008820,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,9b14f39a78b7237c2b71641215f09681de6aa1702d74b0f3b71afaa90102ce22
+ASB04_008822,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,9b36085b03361a97dbdce5fc8eb871e11fdd4ec4282656ff425bd4532b2c4bb7
+ASB04_008825,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,9b5b784de66b5311b27a46758fa6f9b5bd3ede50443e8d68fa7b64255cc766b5
+ASB04_008829,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,9ba277cca11bc426176e88b8269ac6ad16af9872b9b66dce975422080b57e4a3
+ASB04_008835,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9c9c15b916f468a8ce433b958638b5c5fc7461a5760689a64652b9095305a4ec
+ASB04_008837,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9cfd20443a79fcec37ac4d93a2d5ea763743b924aa872bf3b1a7976653cb2206
+ASB04_008839,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9d6dffd9a3a2aa7e0e65173d28085abbd5696e010b45cb75bf31bd16340c4082
+ASB04_008852,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,9e6ad5c780617b0ffa67e71a802a6a34669365c43d55f0f010092466b0262e44
+ASB04_008853,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9e78d27fa6bb2421318dd539b3b31fe5fb1a5b2ee6a9496bfd0a1240b79f74c5
+ASB04_008856,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,9eba70b813a819a30796a6d7f710c62af9216df1bd8bb6e15b7921aaa38c4d20
+ASB04_008862,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9fa523613a2d9d6eb72f336114c4d5c38881931f0b55b96137692259f82bbcbc
+ASB04_008882,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,a137cd745e58300e43f7a2787dd256a33fbe1d8144ae75ac5154f80b6a903357
+ASB04_008888,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,5733c3854f97eff96dda8d7e6dee6ce6052b251b6d83470627bba733d78cb138
+ASB04_008893,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,60c27ae615acd1060907fb26443f07c25b770da641d1d2180047621cf9cccd02
+ASB04_008894,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,a2596e9fa2d50e23ba014f64a5b8f9df4eb56b846a52cad152899ef5eb97b085
+ASB04_008898,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a2724b82474f2045335bc55ccf77d8550269b095e33ea727a06b2235c2673cca
+ASB04_008899,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a284fb73454815e3c0b05ba56fc9a20daca73d52d2ac1ac248e0ff2cae10ac68
+ASB04_008901,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a2989f842ea171d7982ab522d7e99c114e1f56935317edf2852ffb65ee5916f4
+ASB04_008903,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a2cb64467947b24221328dd1a428b1be8dc71211160b1259fc549b85e77eb282
+ASB04_008905,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c916844c57bba6ab6b28605ffb5969dfc6ef8e385d3289a2967c9ab1e26f9066
+ASB04_008909,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a33c28ff1c1171a5af38f004806a28863bc7fd7dfbf381e9d19ede297338e1ec
+ASB04_008910,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a36edaf4bb8eb3514eafa75a46df4af9e8a98bcf6a0f6b56554cc8df18777b71
+ASB04_008922,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a49c0623eecf3dcbeb89661878b44be8ca9208cc9540c17ee69c47b9013a39ee
+ASB04_008923,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,a4c192850535392ffa60de80031591d431250a82772b66371fca19fd97eccffa
+ASB04_008925,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a4fff95f18f9d7766c610350f0c0085735103a566799a4d91caedbf72ada5d1a
+ASB04_008926,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a540fe442cba68ab6bcafe8641ff0c790502c3d21f6c1d8ab4ce5d760fdf0ca3
+ASB04_008929,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,a5799edbbec85af1ddc6b68dafe34408f35e7a6d0ea99c90366cd87f5c0e4c53
+ASB04_008930,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a5ad43de099734abe46406b6415febe5909026a6dec1cf0d7971e4fd47b8986e
+ASB04_008935,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a6409ae43524e36731683d80c74a3c21688e3cd1465816f5cc297d118a1b7fce
+ASB04_008937,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a656dd8190f540b5ef10fec2694f6707766b93ed7427bfe49f1be2a56f620820
+ASB04_008941,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a69cc6d53f7ce92941bdf734335fdd6a6956916e5efe5a03df0342a7c4e4e78e
+ASB04_008942,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a6b8e031d45cdde08e03a86eeef9aeca08a778df73fdc8a2fb44c9d9f0bce4fa
+ASB04_008943,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a6c2b2ab5b8ada79842372e02170d25d3da3942e976fd39d4c2248d61a473b00
+ASB04_008947,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a787c0503e494e95337f751cf55f48c68e6d676b08aa0e973d6d82ea91d4fde6
+ASB04_008948,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,a7c57502ab75070243b53027218107ab342a27bcef7f588109c14f2250453ee9
+ASB04_008951,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a81635c1016e5f40c8ef4132cfe36e508b65cf20a785ce7b76cff50f3361356e
+ASB04_008954,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,a8a8198011650bfc8005bcef0a4e315808468e4180e6d9169c78d3b200261e2a
+ASB04_008957,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,a91cf51874f47922b24fc8be904cda3056f398b041bd4f21160443b623184069
+ASB04_008961,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a9ce15e05454218ba3ccde4c938cc21a511d17f06a041755b1f71f14666ee3ae
+ASB04_008964,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,aa79e42e9cd96ea92d4e691fb8222145055dec1b868b7defce224a41d8878a5f
+ASB04_008970,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,7288d09565bf8ff91cdc658904021cbef90ad4bfc1df1ffbed1236f4f522e1d2
+ASB04_008981,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,aca52c9a87995fd0c642c2cd9f3efbe9ab692a162db8744fe7e301ddfdcd3fbe
+ASB04_008988,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,ad36fc6955f923c087d981e36a1548e19f8f42b9c7cf4c3490bd45901751a5f2
+ASB04_008991,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ad76e8358a343f2770a84ba311124e825e7316a06a60777fa17e7095583c9670
+ASB04_008994,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ae09751ec9e3e9389b85f923f4e34b706a32e01b18e378759163d1d855f90d4e
+ASB04_008999,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,af1ad5c16a6b4feb7277d025247590b977c489dbb0bf5f9ea8d29780adb2716f
+ASB04_009006,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,afafd561763eb653ee22121d1cb0637a0bf28ec6aedfa8d29d012af11357f9af
+ASB04_009007,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,afbbeb090fe24c0dcabbc9929f70264b7067184bd54ec9317efe5f8bd5af5c9b
+ASB04_009008,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,afe5f19c5a555c6f017b016a5c88bb23fb44078e0d7ac04d6f19f6bd4b1a43d5
+ASB04_009018,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c4f62629ef9d53bf6e150557d560a6917e34c302184c706e6390ed94615a2906
+ASB04_009027,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,b11ae2bd149b15b311944b31bddaeb6ff5c5c16f9a514bf5574140565db58cc7
+ASB04_009033,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a38cae1c760e10a9978ab033bf2ce2634587eb0401f78988a27e997331242168
+ASB04_009034,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,b1a1531c1c6d2fffc0509c0c13182e24a59f48d32cfada679c48a82103f6eec5
+ASB04_009041,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,b2899553a0accc8b7bb992eb8aa541968f1fb03bc1f5f22af720fd7dab707d6a
+ASB04_009045,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,b347e64701a94a07e24e18fe737645d74b71ab8dfd86bd2ceee407bbfb91ba3d
+ASB04_009046,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,b37723176544df53f470a397ed62c0ccc948c48af9c5399698f72c583fff9c1b
+ASB04_009050,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,b3a45dfd8af628262311cfd0bac8dcbc19affc6b873a9c8421a58707b725e349
+ASB04_009053,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,b3ab45c714a7222dbf41bff153fc0570640e356ba272417d396da950a7863a78
+ASB04_009062,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,b4befbc5a0e0571abac81826be97aa3f457cd93561188974b49048921fe22331
+ASB04_009065,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,b4ee75c1d166bd78c5b8463a3052c63efda70dab8ac5d4334fd626bc87e085b2
+ASB04_009066,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c42960c9e9e193eef33f7093b30c81a62a46da809a4491fd828169e8a94f8154
+ASB04_009067,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,b504e72667d5adf22a896763205d4071d698d99fa82eb7c496ba3b2cecca4137
+ASB04_009072,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f612f650cc265459fc0f2528dcadd9bab786017dc8a07d960a20ba7fb9c2b998
+ASB04_009074,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,b5f298eeeb4afbfe45b354f9dc98280471fd81f815eb2fd05951481d7f50e583
+ASB04_009080,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,b616f95483d87cafa9f7a700ef22860d61e5ea9673ad0aa55802e56ae342e6d1
+ASB04_009088,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,b6893ade7dbc20f85ce548674048389866decc4aba6bfecc0d42b3e2c34893a0
+ASB04_009089,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,b692ca20cd9b1b1a52e8ae9cd79a0a0fe245ec281c14fc24cc7fcb0bc1c1c623
+ASB04_009090,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,651c0fc1ba8a492b973376baf6b01d696ea7e58981ecf9de8ac8a2b991c54449
+ASB04_009097,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,b72bef8dc3938dbd6d3793e98e9714cdda4ba08ca129dea65db649a337fc44bc
+ASB04_009105,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,b8151363a3facb70298430f11d67f2176a467862cfc4b19fc606b3e9cff9222b
+ASB04_009107,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,b89c106d68c7f49f2f7e6f92ccc18d54507978f16b4606623d02482b67315a7f
+ASB04_009111,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,0bc833d74782b1c69544bd4cbbeddc1de278fba455deecf22625452bc051d348
+ASB04_009122,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,ba21a1250e8b50e8e9bc1ada038a8722ae28d6257bbf5a4bb7d347a49bb9b347
+ASB04_009146,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,bd2b415db63b35390f58585c650fc4bb322b55f41cf780cc962fc7c4dfbeba88
+ASB04_009152,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,be457acb6390317629ef5538a8147fc1e08f53ce04088ce61e6896fdde78c0bc
+ASB04_009159,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,bf7b53c15710634797660cc06780e910d65e5096928c4c66cdf78826ac17dfa7
+ASB04_009175,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c0df7b1f986fab7a0be102bc2afcbe215b0ad70a2cd5de6d58223b73a4683ead
+ASB04_009185,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c188792bdd5b44158246152aceb85dc563c4ea0f82e4073313c939ffcb5c5bfd
+ASB04_009190,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,c205cdcbd4d7162be8de10284c2bf0f3346974e45b13eb981120a142a3aa06e6
+ASB04_009200,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c345f13832925e6f6e2bbb20829ab01d6ea1e11317e320ac63416c87b69bbc11
+ASB04_009210,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c41ada9e53a84ee9aaf1fb069a97076200d9761a061e91f089bce888d2166504
+ASB04_009223,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c58c1ef9faa26a114a58946323d9952f906d1755d4d208ea141541b9a9aafce9
+ASB04_009235,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c6c77a89fa36228b836459133d2c307f04b8e778c6ec632eb4bcc015dba62aee
+ASB04_009241,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,c800a093291c270f96e5a3445588f8ac55814b19315da420424c607d9ad47a8c
+ASB04_009244,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c852185698328b1ac263e9149d49d6eb5408df951162b97a9118ab8bdfbe021c
+ASB04_009247,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,c86c0f7e7584871da2ea8af3cf7d52e2ed75bb18d585023e295e94049071b0ad
+ASB04_009248,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,c89cd0b93d14653d174895e8273ecfcc8d89cd91d22ce74256c00e75e98e5bff
+ASB04_009249,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c8b53626e0da4a4c23562490842c37fb5a83244e9aee0470fd4b8c2819a07280
+ASB04_009255,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,c92d8c4160b28b57b8229044fe14748c734cb35391f1a9d0a94aef3b2bd8e339
+ASB04_009260,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,c9dce8c0944b489fda427d1a19a0da01426a8f780bbaede2511c6d4fc49acc3d
+ASB04_009262,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,cade0cbe70e7b1ea1f3dd0085206079bc3d78d9d36fe84776247815f3c1f0f21
+ASB04_009263,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,cae9ef37460887e73de1a2fe8bb0e34bdf2d7d0371ae74dae2bc9bddf16d6eff
+ASB04_009268,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,cbe5fca42d5205de414e4ddfc589014c8747e3da0b095392062221b8434b3bcb
+ASB04_009270,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,cc3391d80af0a31a59a2ea0463d74a795cd96417eacb3464cf52e3890516916b
+ASB04_009272,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,cc372fb25b552017765aa0dac1b108f77eaee4555d607041efc1ad5d8c995b4a
+ASB04_009274,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,12ebccc8663b802785cb0c0bda3fb4490cffc842ea0aa60e3b495b096b57da1e
+ASB04_009275,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,cc6bc30acae48b1b8c6b3ca0dc3d46d2eb9022dddde7d2d7aa1421e584acde3c
+ASB04_009277,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,2be9bcdd12a425169c79473c4e56200715e4a3b6c04ed2988839b12ce8aea6b8
+ASB04_009279,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,cc9f2bed0c6d28b0262445934c8685c6543d5314b705383294bd5a3a123d600e
+ASB04_009287,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,ce1e7e2c03003dcd00e0f2c7f3c5d10cca8b61f8829d7081499216447531cd42
+ASB04_009289,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,ce41c656e364a8027755a520372448036d90811f5a1d377f02bb9d549c0865a9
+ASB04_009290,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,ce9e29c57a289813170c1b260c85bb88d2878cf3e9f4f5c4f852634664d35439
+ASB04_009298,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,cf634f7c3657c84dda714d81bacf43ada9cf1404667af3d8307f392e1a389bbc
+ASB04_009302,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,cfd005d086a305a9f381456008fcb306d296bdf7796ed8ddbedbe43481bd4498
+ASB04_009303,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,cfe4922c0b2fcb6625c1c3d225caac8cf99792ed3a977ae3d3f180718d2c763f
+ASB04_009307,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d0574e0fab99fd574a7514241b49056db0abfdb5efae2a5c6be3f1e16a8d8ef2
+ASB04_009308,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,d0744f8cd3864ca5259e2fcf3cbab227575bc15c4be226e835ea9db7de212c93
+ASB04_009312,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,4292ad7cf37b1be0247c1d327828da2a7e0ffe25c718052071a4c0cf757e9513
+ASB04_009314,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d154851301f9f923c608fa44112fc2247122af46067dadcc88bf5459c586df77
+ASB04_009316,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d193963d4c665d6079d7c6c954c753373408d7d6d86604857d77d2c711e2c003
+ASB04_009320,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,d1bf73ea15a3e3a89b98b8594a59f66ed700c1ef3a90320566a32c545db92da4
+ASB04_009323,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d1ed9a6909b6536f82bedba7e3cc6ab0471f0e399affdc13af88fed2b80cb91c
+ASB04_009326,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d258b97b2f14db910da979602f0f9a4fa2bb87a10ec2ef9b351a630710effdd5
+ASB04_009327,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,5d16318e690423982a75c7a5d7c99a09001e602b4a3b6d2c166dc0fe8d322931
+ASB04_009328,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,d2a093ae4bf75c040cd4920e86d0b970f055c9e3c00acd1fc32186838d13457f
+ASB04_009331,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d2cb2d7cdd47f5d396c15532601a3cd6913cf121fdee818d2ef5a4102f10a078
+ASB04_009336,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d3330d593818c81f06805cb22e93e76390b398da58a6859f4d87e9db2debf665
+ASB04_009343,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d3b3bf2d7f6728354318cda5950709259eeabfbc06a1713d6e38ded88e47a308
+ASB04_009346,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,d3ee5d4c6c24c41d9adbd1a59d884f17eac63450caa1465ec56cf56ab405f663
+ASB04_009351,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d46ab18a7eb71a39bbfb076291c7bc74e5e1ec29bbeee1a7ee6a92ae70a89fbc
+ASB04_009355,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c9505ea29b20226c25a7b692e244e48fd4bf5e8e5bcfa39643f6a3ea2b65dc3c
+ASB04_009357,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,9096645cff3415ee091981c73bd5488ba41d0dfb327ab3c70a3e4b717193933a
+ASB04_009360,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d5350f21a2e4c43d2b2435541f3c5cd12b1f115290ea9e4cccc0a9a4c0a4dcc6
+ASB04_009370,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,eec4224102bdea5779f7a181a4f3dc946efee5b7398b207c1467f1f84aeaa0a6
+ASB04_009373,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d72be083ae125877977da01678b67e292361484a40f8932dd4f8381532c25280
+ASB04_009378,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d7cf595c0c651651c94c5dfb2c572b1ee6b3801d0e927eaeb271262a50978f35
+ASB04_009379,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d7e06423c6fc2c69058756d4d3c54e97ac3013716694ef10e8acd177fb695e5e
+ASB04_009382,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d80c93b025020bd17e16694cfaadb905718d49818ad1a04da0f4054e5170ac4a
+ASB04_009385,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d83ca63d3eb90f2f60e41523b3ba09019bac9ee31d3d614793e1501797e2af4b
+ASB04_009388,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,d87e4e671dccca78659f72ed2baa2d2bff337e73850b0c21a90e4de823379b63
+ASB04_009390,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d89762c8100bf2a46fda7c8a40311c6f93134c1834de959ec0d39f568f899572
+ASB04_009399,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,d9fe1afe5ab510e6e572e9f608371c53f57a524e303342695bb214271786604b
+ASB04_009407,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,db64716b581bdef5d691a97f93b8a97e9145e2771aa294fe11871a1e19b01c65
+ASB04_009410,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,eb15f44646528f3a087ce023329ae699c1b6e803662af68338e1eb1c0406b59b
+ASB04_009415,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,dcb8eaf1e9cc104e6f62b6a126be860ddfcf435c93f769d8f08a8b471cd755eb
+ASB04_009418,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,531cf60dd6f8178da2f7a26550bf035cac1315eff460450c4bdb636950a78f9c
+ASB04_009420,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,dd02f394fb259c886ed0b22e6dc9c7fda870ffca69fd64bfbc39ad4676877095
+ASB04_009427,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,dded8d52670a6f3872e6a8f9b0f2533a2654a45d5d8cc864c4914d9bdec82509
+ASB04_009437,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,979c0e417d0e750739f6306d69abead56ab3868b1c958d3355e65887b63f6318
+ASB04_009448,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,dfb491a082e6e2759505eda007c95f01ef6a891f5f7d0894d4f726b9bc2f3ebb
+ASB04_009455,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e09e5a214945260cc6d358a50fa929b027a202f6a89f666c2ad92e84eb4e3ab1
+ASB04_009464,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e17409ff6557d4e44d3667fced807cfa1737c4fe83006f201139d6f3a7c16e31
+ASB04_009478,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,e2c151acc6eb2a49f1c734143f70cee96a99147c73406d246ee2f2bbf846e54d
+ASB04_009489,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e3f0dfe02a732403554bea676ec6d4c2a25606902e900a1e1224b1a2ded1cee9
+ASB04_009490,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e4298133a56d30e4c08b8edbfea0736a25a2fb9b48500242fdcb8db3a6c65573
+ASB04_009491,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e42f32bc916f6e26a1a58d71119c2394074d15f724136ed32bc14eaa75d10fed
+ASB04_009494,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,e491eec0d64f8620c0b5d0612460d10630e77f269c32daba993a178c85b3dc8e
+ASB04_009506,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,e696cd50416a3e5b773800cecc07ef173b57d23bb8e6b6c4f36ad2f18b1a5dcc
+ASB04_009524,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e86efef6933659f2337a2df1cf8c70ac589dd5b0b302c9ec646efb4750f302d7
+ASB04_009525,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,e8996357f17680915cb1434ee9ee740e512654cd687340fb7272dacd25075bde
+ASB04_009531,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,e93ec5e3baed561a7c28b629687c6076daec9ba8d9fc95c5494bf953c66291e5
+ASB04_009533,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,e95df46eef70e7174cfe505e8ab1e783f3b5437d9cb6f500904114a91f803c3e
+ASB04_009534,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,e5373c20795723dc022c61bcda3c4982779ae4bb5d30081f552115b2cc48e869
+ASB04_009539,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,e9fea18f2580f8949c7c87180ab1c1d7fe74e356f08b35fd13898584183cd51b
+ASB04_009543,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,eacff18ba495cc38571864f9e689554a8f3a8b1ee7726a060ce1ca5385a6af38
+ASB04_009544,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,eaef40cc94802f9f0a659fe0bc2640b17f67a395f13fcbe8f1c86c8b2f9a000c
+ASB04_009545,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,eb1ab3ddc941c1603141d48862c7b93dd0a32c7c55830f22480b92520c15dee9
+ASB04_009548,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,eb7abd0156b4eece0894cf45211d62b17a9975b5260b71148ebe2c42ea222893
+ASB04_009552,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,ec0d2a6c377de7ff644a65b4d2460afb941e30cf55c931eace9bf265495b84b6
+ASB04_009553,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,ec1befb70f61b593492c18ecf47e38344e75153804da58d0fcf47795480e27f7
+ASB04_009557,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,83a83818dac28437895ec04fa16e67567b8dd65ea837afc5c8b9e96fdcbd23ab
+ASB04_009558,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,eccb741247ab1a9d7be4e11e5ea4dca8aabf91b74297b71b5cd83a8f59c4dfc8
+ASB04_009559,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ecf058e71365dbcf8b566095b9d1caf731ebf54c263a819e2758bfdf51c10212
+ASB04_009560,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ed2274f4da90f21a82740e6c588f1b40f194c99d3f4d5ab661d4d628a8200ffe
+ASB04_009565,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ed711955b3241ef4d590a78eab95ac098c62a75b55e8bedb331d0b888e886dfa
+ASB04_009566,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,eda74cacbfb5db4610e282cf2750f59c40e79842c837fc41ae5e5d473beaa9a0
+ASB04_009569,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,edbe30cc68fbd6dcbe7e2d3c208b1626f34de01d3b11af62d43e5dafbb48ce6b
+ASB04_009570,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ee04d16459fc10e453055d1a17c3e225b99a677553ab4ac4779e20814f0e60b4
+ASB04_009571,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,ee6e89fd64b8936894c620472bbc0c54da79d9dbff411fd34ba720af35afa432
+ASB04_009577,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ef61e5d87c903aa24bea4c33bfb238c15c04c2e637a48e50d70bd3687d7a6e11
+ASB04_009581,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,ef9ff1fb135c4919f688ae07cf9a3ba5a537ebd5e76f00edd3afad2e537a8a2d
+ASB04_009585,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,efe3712480d571d4b370c5236e7752cb5d24cff3dd24b743e2918048eaedc86a
+ASB04_009591,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,f0726b5e342940a2eb7e014b510a59315d64d4b016059c2a93d90f34900b8328
+ASB04_009593,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f0932b67d3d814ac89af8deb72928567d8a4ad7a15949c84b794131899e0b16d
+ASB04_009594,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f09949533a3f99ca30b046fc78fa44fd606a3816c186e10f9a3e8dec52becd23
+ASB04_009600,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f19ecea986ddb281602fdaad95883287294f233f457dde9735026454895f449d
+ASB04_009602,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,f1ad66978076f1d130365f2b1cbab5ae1eff153f6dae3c050b6902005a915a5b
+ASB04_009605,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,02d33005c03ac3092f0e61f1dff94eecb4d419fca2d16f915aa5fed716180ad5
+ASB04_009608,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f29c8a5de0c216126039a77e259cb709c6e3c83a45d42d75e7b1097190f6d21f
+ASB04_009610,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f2d00d39f4afb0be9d7b853197df1d2c537f9bbaea6f7141614b8b9800efa1cf
+ASB04_009611,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f2fcd29fe55e04c0753f5173ef0c704d1c5bc5f9d8c6142b84f771080ee3e025
+ASB04_009617,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f37d6e94e2bc5668935c418f333cecfc435d2786d1a26df709cdf367d903b1d1
+ASB04_009637,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,f57e698920437e14b5b7316834333a77a318853cfa93924962951ba86871748b
+ASB04_009644,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f612f32e3e737f8330bfdc36194d28fdef4d5e35a88ecd707fa604444e73744e
+ASB04_009649,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,c36ed32815f4a33df4494569bd2a2f1bf4c8711f0d65ac42097ae5ad7194dae8
+ASB04_009653,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f6d6e6d594120e36f34286e9f0d1ca62750f54089f749b0ac5011116d47f8772
+ASB04_009657,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f730ca80d91acba8640864df3f004c447bdf972e52bcd963dbd4b78a3d3d240d
+ASB04_009659,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f738bf840dbe91b27ab4d5ce2e897c52ac6b0bb8c5a46a758f4f46cd719bfce6
+ASB04_009661,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f79ba78e8714324674b581c2d92a5e1abbf46124a27efdcba604bbc03e252191
+ASB04_009662,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,f7cc6c551baa8abdb1de187a8ba8fb4986113e87b3f510b87072f2604a78d782
+ASB04_009663,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,f7cd357e13a82730f41021a248202ebcd07ee3726b7ac2dd500ff73291f3d0ad
+ASB04_009664,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,f8121219651d63f15c4dc688d2055ecb3dd452988f6f0b41efb093806540d172
+ASB04_009667,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f841d43e3d4f2d3501e2e4933faf9f802d6c9d94a6c10c726a55ab3b52333d5c
+ASB04_009668,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,f866911dff05e739ee01c53b1e89040ff3e96b0cf03a4ec860b62bc21793ba2c
+ASB04_009675,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,f99304d40dcb2d7aa9c8c7c6b4ef5621f95324f16f6c1c62eee6f12b5ecbe46a
+ASB04_009681,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,fa4c6521ca54139cea45854f2581df0f59ed23b3c156ff7cb230f83205a422b9
+ASB04_009682,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,fa67efad81e5537cc3c6c071f44147fc0d9bf4d572502d2aae8bb8a66ca7b0a8
+ASB04_009687,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,fad4a9c404a6d281fd15f24cb97cf13942ae8edbb23e52afc046b0cc980908a3
+ASB04_009688,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,faecb536079ee2c0ca849049a10eb2b6040f9371a92f4f46062b17305cc4ab49
+ASB04_009691,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,fb3b3cdb4a26fe0e2fd97cae508af41afca920c2ad7fe4ce26332f9cf2991def
+ASB04_009700,SRC006,AgentTrap,test_fixture,0,,https://huggingface.co/datasets/zhmzm/AgentTrap,fc0c755ad4a203fdf866c0639d7a5ed4926bc965a5ce7f1bb87c68307bef88d7
+ASB04_009704,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,fc630f7dccdf553485f16f042d0100f9b439282f6c7e9514bd71f8c0960efc41
+ASB04_009706,SRC012,SkillFortifyBench,synthetic,0,,https://github.com/qualixar/skillfortifybench,fc92b78980a3e98181db64c8b8c2fadcb8b90cb4f73189e585fe3151c0eebdc8
+ASB04_009708,SRC011,ATR Skill Security Benchmark,wild,0,,https://huggingface.co/datasets/Agent-Threat-Rule/atr-skill-benchmark,fcb2a7398fae0db2a27de9fb1df6733fd802b1778779062d41879438f06461a9
+ASB04_009712,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,fd54bb188efe35a16a048d3d8ed45236e09be4ef77a20d9d8cdf95b6b5ff6a91
+ASB04_009731,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,a8020c739f52725e5544fd35891d2bb97d0d23bd46a3d701fd17182a6be24301
+ASB04_009737,SRC010,SkillTrustBench,wild,0,,https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench,6f032bebf7b5b46c505af02ccd56ff6dc6468fe29c35a2cae4477b2ba2957466
