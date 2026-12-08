@@ -1,6 +1,11 @@
-"""Prueba la barrera de aprobación con un repositorio Git local."""
+"""Prueba la revisión y la aprobación con un repositorio Git local."""
 
+from codecs import BOM_UTF8
+from contextlib import redirect_stdout
+from dataclasses import asdict
 from importlib.util import find_spec
+from io import StringIO
+import json
 from pathlib import Path
 from shutil import copytree, which
 from tempfile import TemporaryDirectory
@@ -10,9 +15,10 @@ from unittest.mock import patch
 if not find_spec("mcp") or not which("git"):
     raise unittest.SkipTest("Instala el extra MCP y Git para estas pruebas.")
 
+from preclone.__main__ import main
 from preclone.detector import Detector
 from preclone.mcp import proteger
-from preclone.repositorio import git, verificar_commit
+from preclone.repositorio import git, revisar_commit, verificar_commit
 
 
 class ModeloPrueba:
@@ -50,6 +56,29 @@ class PruebasMcp(unittest.TestCase):
     def operacion(self, confirmar):
         with patch("preclone.mcp.obtener_commit", self.obtener_local), patch("preclone.mcp.confirmar", confirmar):
             return proteger(self.detector, self.destinos, "prueba/ejemplo", None, clonar=True)
+
+    def test_cli_y_revision_git_analizan_el_mismo_texto(self):
+        archivo = self.origen / "README.md"
+        texto = "\nLa biblioteca abre de lunes a viernes.\nConsulta el horario de atención aquí.\n"
+        esperado = asdict(self.detector.analizar(texto))
+        variantes = (("\n", b""), ("\r\n", b""), ("\r", b""), ("\r\n", BOM_UTF8))
+
+        for salto, bom in variantes:
+            with self.subTest(salto=repr(salto), bom=bool(bom)):
+                archivo.write_bytes(bom + texto.replace("\n", salto).encode("utf-8"))
+                commit = self.guardar()
+                [(ruta, resultado_git)] = revisar_commit(self.origen, commit, self.detector)
+
+                salida = StringIO()
+                with (
+                    patch.object(Detector, "cargar", return_value=self.detector),
+                    redirect_stdout(salida),
+                ):
+                    self.assertEqual(main([str(archivo), "--modelo", "modelo.joblib"]), 0)
+
+                self.assertEqual(ruta, "README.md")
+                self.assertEqual(json.loads(salida.getvalue()), esperado)
+                self.assertEqual(asdict(resultado_git), esperado)
 
     def test_cancelacion_y_checkout_del_commit_revisado(self):
         # Simula que avanzó la rama después de fijar la referencia de la revisión.

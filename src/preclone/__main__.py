@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .detector import Detector
+from .markdown import decodificar_markdown
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -17,8 +18,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     argumentos = parser.parse_args(argv)
 
     try:
-        # Acepta archivos UTF-8 con o sin marca BOM al principio.
-        texto = argumentos.markdown.read_text(encoding="utf-8-sig")
+        texto = decodificar_markdown(argumentos.markdown.read_bytes())
         detector = Detector.cargar(argumentos.modelo)
         resultado = detector.analizar(texto)
     except (OSError, ValueError, EOFError) as exc:

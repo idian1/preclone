@@ -9,6 +9,7 @@ import shutil
 import subprocess
 
 from .detector import Detector, Resultado
+from .markdown import decodificar_markdown
 
 
 class ProblemaRepositorio(Exception):
@@ -136,7 +137,7 @@ def revisar_commit(directorio: Path, commit: str, detector: Detector) -> list[tu
         if len(contenido) != archivo.tamano or blobs.read(1) != b"\n":
             raise ProblemaRepositorio("Git devolvió un archivo Markdown incompleto.")
         try:
-            texto = contenido.decode("utf-8-sig")
+            texto = decodificar_markdown(contenido)
         except UnicodeError as exc:
             raise ProblemaRepositorio("Un archivo Markdown no está codificado en UTF-8.") from exc
         if "\0" in texto:
