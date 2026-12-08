@@ -14,3 +14,7 @@ __pycache__/
 !/artefactos/v3/modelo.joblib
 !/artefactos/v3/evaluacion.json
 !/artefactos/v3/particiones.csv
+!/artefactos/v4/
+/artefactos/v4/*
+!/artefactos/v4/evaluacion.json
+!/artefactos/v4/particiones.csv

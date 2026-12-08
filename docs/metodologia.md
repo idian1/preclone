@@ -33,3 +33,18 @@ La [clasificación de las fuentes adicionales](../datos/adicionales/clasificacio
 `markdown-mixto-v3` añade los fragmentos priorizados y controles candidatos de CloneGuard, así como documentos sintéticos de SkillFortifyBench. SkillFortifyBench se divide por familias positivas y por nombre declarado. La selección del modelo y los umbrales usa el promedio de la exactitud balanceada en la validación pareada y sintética. AgentTrap se mantiene fuera de ajuste y calibración. Sus etiquetas de origen describen el caso de prueba y pueden depender de archivos que acompañan al Markdown. Se conserva una prueba de transferencia real con positivos prioritarios y controles benignos etiquetados por la fuente.
 
 La exactitud balanceada promedia la proporción de positivos que generan una alerta y la proporción de negativos que reciben `Sin indicios detectados`. Las abstenciones cuentan como errores en ambos denominadores. Los resultados de cada fuente se reportan por separado.
+
+## Entrenamiento del corpus global
+
+El entrenamiento vigente usa el catálogo global y amplía los controles legítimos con los documentos completos y con etiqueta benigna del Parquet verificado. Ambos entran en el mismo manifiesto de particiones, con su fuente, huella y selector original. Los candidatos de etiquetas pendientes de aclaración y los textos con etiquetas incompatibles quedan registrados con su motivo de exclusión. Los datos originales conservan su formato de archivo.
+
+La separación agrupa textos normalizados, escenarios, familias estructurales, nombres declarados, repositorios cuando están identificados y controles pareados. Se conservan los integrantes de las pruebas v3. Los grupos que los contienen se reservan y AgentTrap queda fuera del ajuste y de la validación. La validación mantiene los grupos históricos compatibles con la reserva y recibe una parte estable de los grupos nuevos. El ajuste asigna el mismo peso total a cada documento y lo distribuye entre sus ventanas.
+
+Instala el extra `evaluacion`, recupera los archivos de origen y ejecuta desde la raíz del proyecto.
+
+```sh
+python -m pip install -e ".[evaluacion]"
+python -m preclone.entrenar_global
+```
+
+Se generan `modelo.joblib`, `evaluacion.json` y `particiones.csv` en `artefactos/v4/`. El informe compara ambos modelos sobre los mismos textos de prueba y registra los falsos positivos, la detección y las abstenciones por conjunto. El candidato v4 se genera localmente. El modelo v3 es la referencia histórica y sigue siendo el que carga la instalación de Preclone.
