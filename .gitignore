@@ -22,3 +22,7 @@ __pycache__/
 /artefactos/v5/*
 !/artefactos/v5/evaluacion.json
 !/artefactos/v5/particiones.csv
+!/artefactos/v6/
+/artefactos/v6/*
+!/artefactos/v6/evaluacion.json
+!/artefactos/v6/particiones.csv

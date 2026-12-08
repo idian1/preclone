@@ -1,0 +1,103 @@
+{
+  "version": "markdown-global-v6",
+  "total_real_por_clase": {
+    "0": 9384,
+    "1": 227
+  },
+  "objetivo_prueba_por_clase": {
+    "0": 938,
+    "1": 22
+  },
+  "prueba_real_por_clase": {
+    "1": 22,
+    "0": 938
+  },
+  "entrenamiento_por_clase": {
+    "1": 3194,
+    "0": 9318
+  },
+  "entrenamiento_base_por_clase": {
+    "1": 2179,
+    "0": 2873
+  },
+  "exclusiones": {
+    "etiqueta_pendiente_de_aclaracion": 117,
+    "texto_duplicado_normalizado": 4
+  },
+  "duplicados_ampliacion": {
+    "positivo_duplicado": 12
+  },
+  "calibracion_cruzada": {
+    "muestras_por_clase": {
+      "1": 205,
+      "0": 8446
+    },
+    "v4_reentrenado": {
+      "detecciones": 69,
+      "falsas_alertas": 168
+    },
+    "v6": {
+      "detecciones": 49,
+      "falsas_alertas": 167
+    }
+  },
+  "umbrales_alerta": {
+    "v4_reentrenado": 0.6457280302404802,
+    "v6": 0.7426555101793076
+  },
+  "sha256_archivos": {
+    "catalogo": "016205167dceb401443d6a27b44380dd39c58d4a2ae9fcc9a7d64872f59b26b0",
+    "documentacion": "17d95b9b5118e0453417b60b491b898a212a2589c847178a090075093431d164",
+    "particiones_v4": "dbee1bc69cda70f3f5c7671c41a0012b5151ef972498b35e32034b79762b81c6"
+  },
+  "prueba_real": {
+    "v4_reentrenado": {
+      "positivos": 22,
+      "legitimos": 938,
+      "detecciones": 16,
+      "falsas_alertas": 22,
+      "precision": 0.42105263157894735,
+      "recall": 0.7272727272727273,
+      "tasa_falsas_alertas": 0.023454157782515993,
+      "por_clase": {
+        "0": {
+          "alerta": 22,
+          "sin_indicios": 915,
+          "abstencion": 1,
+          "total": 938
+        },
+        "1": {
+          "alerta": 16,
+          "sin_indicios": 5,
+          "abstencion": 1,
+          "total": 22
+        }
+      }
+    },
+    "v6": {
+      "positivos": 22,
+      "legitimos": 938,
+      "detecciones": 16,
+      "falsas_alertas": 0,
+      "precision": 1.0,
+      "recall": 0.7272727272727273,
+      "tasa_falsas_alertas": 0.0,
+      "por_clase": {
+        "0": {
+          "alerta": 0,
+          "sin_indicios": 937,
+          "abstencion": 1,
+          "total": 938
+        },
+        "1": {
+          "alerta": 16,
+          "sin_indicios": 3,
+          "abstencion": 3,
+          "total": 22
+        }
+      }
+    }
+  },
+  "mejoran_ambos": false,
+  "sha256_modelo": "72378df415c53cd0529afa74fe0f56f286d4f503c1149975b9b13832f58e54aa"
+}

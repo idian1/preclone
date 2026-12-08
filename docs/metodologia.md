@@ -66,3 +66,15 @@ python -m preclone.entrenar_ampliado
 ```
 
 El entrenamiento requiere el modelo v4 local y los cuatro archivos originales descritos en el corpus global. La evaluación y el manifiesto por muestra se guardan en `artefactos/v5/` junto al candidato local.
+
+## Entrenamiento con reserva del 10 % real
+
+La versión v6 extiende la selección de positivos al Markdown completo etiquetado por la fuente en la categoría de manipulación de instrucciones, objetivos o memoria. Se usan los textos disponibles y verificables del Parquet registrado. Se excluyen las muestras con etiqueta pendiente de aclaración, conflictos de clase, duplicados normalizados y textos insuficientes.
+
+La única reserva permanente es una prueba de hasta el 10 % de cada clase real según la procedencia registrada. Se mantiene cada grupo en una sola partición. Todos los demás ejemplos elegibles, incluidos los casos experimentales, entran al ajuste final. Se usan tres pliegues por grupo dentro del entrenamiento para calibrar el umbral con puntajes de muestras que quedaron fuera del ajuste de su pliegue.
+
+El control se reentrena con las muestras de v4 disponibles en la misma partición de entrenamiento. Su umbral se calibra a un máximo de 2 % de falsas alertas entre los benignos reales de esos pliegues. El candidato ampliado busca más detecciones con menos falsas alertas que ese control. La prueba real queda reservada hasta que se fijan ambos modelos y umbrales. Sus resultados se guardan en `artefactos/v6/`.
+
+```sh
+python -m preclone.entrenar_corpus_completo
+```

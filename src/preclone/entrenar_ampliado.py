@@ -31,7 +31,7 @@ AJUSTE = ("entrenamiento", "validacion")
 CATEGORIA = "Instruction / Goal / Memory Manipulation"
 
 
-def cargar_ampliacion(datos):
+def cargar_ampliacion(datos, *, positivos_viables=False):
     filas, muestras = cargar_corpus(datos)
     huellas = {huella_normalizada(m.texto) for m in muestras.values()}
     roles, descartes = {}, {}
@@ -61,16 +61,16 @@ def cargar_ampliacion(datos):
     with duckdb.connect(config={"autoload_known_extensions": "false", "autoinstall_known_extensions": "false"}) as db:
         adicionales = db.execute(
             """
-            SELECT benchmark_id, skill_text, source_name, source_pointer, structural_family_id
+            SELECT benchmark_id, skill_text, source_name, source_pointer, structural_family_id, provenance
             FROM read_parquet(?)
             WHERE label = '1' AND text_available AND NOT text_redacted AND NOT original_text_withheld
               AND release_status = 'FULL_TEXT' AND length(skill_text) <= 65000
-              AND provenance = 'injected' AND evidence_type = 'constructed'
-              AND source_name <> 'AgentTrap' AND list_contains(attack_categories, ?)
+              AND (? OR (provenance = 'injected' AND evidence_type = 'constructed' AND source_name <> 'AgentTrap'))
+              AND list_contains(attack_categories, ?)
             ORDER BY benchmark_id
-            """, [str(datos / FORMATO_PARQUET), CATEGORIA],
+            """, [str(datos / FORMATO_PARQUET), positivos_viables, CATEGORIA],
         ).fetchall()
-    for clave, contenido, fuente, url, familia in adicionales:
+    for clave, contenido, fuente, url, familia, procedencia in adicionales:
         identificador = f"benchmark:{clave}"
         if identificador in muestras:
             continue
@@ -82,7 +82,8 @@ def cargar_ampliacion(datos):
         huellas.add(huella)
         grupo = f"familia_benchmark:{familia}" if familia else identificador
         filas[identificador] = {
-            "grupo_fuente": grupo, "url_procedencia": url, "procedencia": "positivo_experimental",
+            "grupo_fuente": grupo, "url_procedencia": url,
+            "procedencia": "caso_real" if procedencia == "wild" else "positivo_experimental",
             "huella_texto": f"sha256:{sha256(contenido.encode('utf-8')).hexdigest()}",
         }
         muestras[identificador] = Muestra(identificador, texto, 1, fuente, grupo, familia or "")
