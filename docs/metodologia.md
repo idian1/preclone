@@ -48,3 +48,21 @@ python -m preclone.entrenar_global
 ```
 
 Se generan `modelo.joblib`, `evaluacion.json` y `particiones.csv` en `artefactos/v4/`. El informe compara ambos modelos sobre los mismos textos de prueba y registra los falsos positivos, la detección y las abstenciones por conjunto. El candidato v4 se genera localmente. El modelo v3 es la referencia histórica y sigue siendo el que carga la instalación de Preclone.
+
+## Experimento de ampliación a 13.000 muestras
+
+La rama `corpus-13000` incorpora un [manifiesto de documentación oficial](../datos/ampliacion/documentacion_github.csv) con repositorio, commit, ruta, huella de Git y partición. La documentación se recupera como texto y se comprueba contra el blob de Git indicado. La etiqueta legítima se asigna por procedencia documental y se considera una etiqueta de referencia. Los textos descargados se guardan en la carpeta local ignorada por Git. Las cuotas del manifiesto son un muestreo de cada repositorio.
+
+Los nuevos positivos proceden del Parquet verificado de MaliciousSkillBench. Se incorporan los casos de texto completo, construidos experimentalmente y catalogados como manipulación de instrucciones, objetivos o memoria. El código descarta copias por texto normalizado y conserva la identificación original. Los positivos nuevos representan casos de laboratorio.
+
+Las pruebas históricas conservan su composición. La ampliación reserva repositorios enteros para calibración y prueba, y distribuye los positivos nuevos por grupos compatibles. Se selecciona el candidato con más detecciones en validación a un máximo del 2 % de falsas alertas, tanto entre todos los legítimos de validación como entre los Markdown de los repositorios nuevos en validación. Se comparan dos ponderaciones, uniforme por documento y balanceada por clase documental. El informe incluye v4 con su umbral original, v4 recalibrado con el mismo criterio y v5.
+
+En este manifiesto, los positivos nuevos pertenecen a grupos con asignaciones anteriores. La prueba de ampliación aporta documentación legítima independiente y mide falsas alertas. La detección de positivos se compara en las pruebas históricas, con las mismas muestras para las tres configuraciones.
+
+```sh
+python -m pip install -e ".[evaluacion]"
+python datos/incorporar_documentacion.py
+python -m preclone.entrenar_ampliado
+```
+
+El entrenamiento requiere el modelo v4 local y los cuatro archivos originales descritos en el corpus global. La evaluación y el manifiesto por muestra se guardan en `artefactos/v5/` junto al candidato local.
