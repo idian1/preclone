@@ -153,8 +153,10 @@ def mostrar_dialogo(raiz, detalle: dict) -> bool:
             arriba = evento.num == 4 or evento.delta > 0
             lienzo.yview_scroll(-1 if arriba else 1, "units")
 
-    for evento in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
-        raiz.bind(evento, desplazar)
+    raiz.bind("<MouseWheel>", desplazar)
+    if raiz.tk.call("tk", "windowingsystem") == "x11" and tk.TkVersion < 8.7:
+        raiz.bind("<Button-4>", desplazar)
+        raiz.bind("<Button-5>", desplazar)
 
     etiqueta(contenido, "Revisión previa a la clonación", fuente=(familia, 20, "bold"), ancho=ancho - 90).pack(anchor="w")
     etiqueta(contenido, detalle["repositorio"], color=SECUNDARIO, fuente="TkFixedFont", ancho=ancho - 90).pack(
