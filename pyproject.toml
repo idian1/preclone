@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["scikit-learn==1.6.1", "joblib==1.4.2"]
 
 [project.optional-dependencies]
-api = ["fastapi==0.141.1", "mcp==1.26.0", "uvicorn==0.52.1"]
+api = ["fastapi==0.141.1", "mcp==1.26.0", "psycopg[binary]==3.3.10", "uvicorn==0.52.1"]
 evaluacion = ["duckdb==1.5.6"]
 mcp = ["mcp==1.26.0"]
 
@@ -19,3 +19,6 @@ preclone = "preclone.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+preclone = ["panel/*.html", "panel/*.js"]

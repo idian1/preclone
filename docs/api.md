@@ -1,4 +1,4 @@
-# API local de Preclone
+# API de Preclone
 
 El servidor usa el modelo oficial de Preclone para revisar el Markdown de un commit de un repositorio público de GitHub. Ofrece dos conexiones para la misma operación.
 
@@ -6,6 +6,7 @@ El servidor usa el modelo oficial de Preclone para revisar el Markdown de un com
 | --- | --- |
 | `POST /v1/revisiones` | API REST con petición y respuesta JSON. |
 | `/mcp` | MCP por Streamable HTTP para clientes como Codex. Expone la herramienta `revisar_markdown`. |
+| `GET /admin` | Panel para crear y revocar tokens de revisión cuando se configura PostgreSQL. |
 
 ## Iniciar el servidor
 
@@ -42,9 +43,16 @@ Crea un **Web Service** desde el repositorio `idian1/preclone`, rama `api-rest`.
 | Variable de ejecución | Valor |
 | --- | --- |
 | `PRECLONE_API_DOMINIO` | `${APP_DOMAIN}` para usar el dominio asignado por DigitalOcean. |
-| `PRECLONE_API_TOKEN` | Un token generado con `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Activa **Encrypt** para esta variable. |
+| `PRECLONE_DATABASE_URL` | URL de conexión `postgresql://…`. Activa **Encrypt**. |
+| `PRECLONE_API_ADMIN_TOKEN` | Clave del panel. Genérala con `python -c "import secrets; print(secrets.token_urlsafe(32))"` y activa **Encrypt**. |
 
-El contenedor inicia `preclone.api --publicar` y requiere ambas variables. Usa la comprobación TCP en el puerto del servicio. En Postman, elige **Bearer Token** y envía la revisión a `https://TU-DOMINIO/v1/revisiones`. [Variables de entorno en App Platform](https://docs.digitalocean.com/products/app-platform/how-to/use-environment-variables/)
+El contenedor inicia `preclone.api --publicar`. Usa la comprobación TCP en el puerto del servicio. Configura `PRECLONE_DATABASE_URL` y `PRECLONE_API_ADMIN_TOKEN` juntas para habilitar el panel. Para publicar con un token fijo, configura el dominio y `PRECLONE_API_TOKEN`. [Variables de entorno en App Platform](https://docs.digitalocean.com/products/app-platform/how-to/use-environment-variables/)
+
+### Administrar los accesos de la demo
+
+Abre `https://TU-DOMINIO/admin` e introduce la clave de administración. Crea un token con un nombre que te permita identificar al invitado, como `Profesor`. La validez inicial es de 60 minutos. Copia el valor al crearlo y compártelo con el invitado. **Revocar** invalida el token desde la siguiente solicitud. El registro de PostgreSQL conserva la huella del token y sus fechas de vencimiento y revocación.
+
+En Postman, elige **Bearer Token**, pega el token de revisión y envía la solicitud a `https://TU-DOMINIO/v1/revisiones`.
 
 Para conectar Codex, guarda el token en la variable de entorno `PRECLONE_API_TOKEN` del equipo cliente y referencia su nombre en la configuración. Sustituye `TU-DOMINIO` por el dominio asignado. [Configuración de MCP en Codex](https://learn.chatgpt.com/docs/extend/mcp)
 

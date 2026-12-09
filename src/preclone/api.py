@@ -11,13 +11,16 @@ from tempfile import gettempdir
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from mcp.server.transport_security import TransportSecuritySettings
+import psycopg
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 import uvicorn
 
+from .administracion import crear_rutas_administracion
 from .detector import Detector
 from .mcp import crear_servidor, proteger
 from .modelo_oficial import preparar_modelo
+from .tokens import RegistroTokens
 
 
 class SolicitudRevision(BaseModel):
@@ -27,8 +30,13 @@ class SolicitudRevision(BaseModel):
     ref: str | None = Field(default=None, min_length=1, max_length=250)
 
 
-def crear_app(detector: Detector, *, dominio: str | None = None, token: str | None = None) -> FastAPI:
-    if dominio and not token:
+def crear_app(
+    detector: Detector, *, dominio: str | None = None, token: str | None = None,
+    registro: RegistroTokens | None = None, token_admin: str | None = None,
+) -> FastAPI:
+    if bool(registro) != bool(token_admin) or (registro and token):
+        raise ValueError("Configura el registro con una clave de administración separada.")
+    if dominio and not (token or registro):
         raise ValueError("El servicio remoto requiere un token.")
 
     temporales = Path(gettempdir())
@@ -45,18 +53,44 @@ def crear_app(detector: Detector, *, dominio: str | None = None, token: str | No
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        if registro:
+            try:
+                await registro.preparar()
+            except psycopg.Error:
+                raise RuntimeError("No se pudo preparar el registro de tokens en PostgreSQL.") from None
         async with servidor_mcp.session_manager.run():
             yield
 
     app = FastAPI(title="Preclone", version="1.0.0", lifespan=lifespan)
-    if token:
-        esperado = token.encode("utf-8")
+    if registro and token_admin:
+        app.include_router(crear_rutas_administracion(registro, token_admin))
+
+    @app.exception_handler(psycopg.Error)
+    async def registro_no_disponible(_peticion: Request, _error: psycopg.Error) -> JSONResponse:
+        return JSONResponse({"detail": "El registro de tokens no está disponible."}, status_code=503)
+
+    if token or registro:
+        esperado = token.encode("utf-8") if token else None
 
         @app.middleware("http")
         async def verificar_token(peticion: Request, continuar):
+            ruta = peticion.url.path
+            if registro and (ruta == "/admin" or ruta.startswith("/admin/")):
+                respuesta = await continuar(peticion)
+                respuesta.headers["Cache-Control"] = "no-store"
+                return respuesta
+
             esquema, _, credencial = peticion.headers.get("authorization", "").partition(" ")
-            if esquema.lower() == "bearer" and compare_digest(credencial.encode("utf-8"), esperado):
-                return await continuar(peticion)
+            if esquema.lower() == "bearer":
+                if esperado and compare_digest(credencial.encode("utf-8"), esperado):
+                    return await continuar(peticion)
+                if registro and re.fullmatch(r"[A-Za-z0-9_-]{43}", credencial):
+                    try:
+                        vigente = await registro.vigente(credencial)
+                    except psycopg.Error as error:
+                        return await registro_no_disponible(peticion, error)
+                    if vigente:
+                        return await continuar(peticion)
             return JSONResponse(
                 {"detail": "Se requiere un token válido."}, status_code=401,
                 headers={"WWW-Authenticate": "Bearer"},
@@ -82,17 +116,27 @@ def main() -> None:
         parser.error("El puerto debe estar entre 1 y 65535.")
 
     dominio = None
-    token = os.getenv("PRECLONE_API_TOKEN")
+    base_datos = os.getenv("PRECLONE_DATABASE_URL")
+    token_admin = os.getenv("PRECLONE_API_ADMIN_TOKEN")
+    if base_datos and not base_datos.startswith(("postgresql://", "postgres://")):
+        parser.error("PRECLONE_DATABASE_URL debe contener la URL de conexión a PostgreSQL.")
+    if token_admin and not re.fullmatch(r"[A-Za-z0-9_-]{32,}", token_admin):
+        parser.error("PRECLONE_API_ADMIN_TOKEN debe contener un token URL-safe de al menos 32 caracteres.")
+    if bool(base_datos) != bool(token_admin):
+        parser.error("Configura PRECLONE_DATABASE_URL y PRECLONE_API_ADMIN_TOKEN juntos.")
+
+    token = os.getenv("PRECLONE_API_TOKEN") if not base_datos else None
     if args.publicar:
         dominio = os.getenv("PRECLONE_API_DOMINIO", "").lower()
         if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", dominio):
             parser.error("PRECLONE_API_DOMINIO debe contener el dominio público, sin esquema ni ruta.")
-        if not token or not re.fullmatch(r"[A-Za-z0-9_-]{32,}", token):
+        if not base_datos and (not token or not re.fullmatch(r"[A-Za-z0-9_-]{32,}", token)):
             parser.error("PRECLONE_API_TOKEN debe contener un token URL-safe de al menos 32 caracteres.")
 
     detector = Detector.cargar(preparar_modelo(Path("artefactos/oficial")))
     uvicorn.run(
-        crear_app(detector, dominio=dominio, token=token),
+        crear_app(detector, dominio=dominio, token=token, token_admin=token_admin,
+                  registro=RegistroTokens(base_datos) if base_datos else None),
         host="0.0.0.0" if args.publicar else "127.0.0.1", port=args.puerto,
         workers=1, limit_concurrency=4 if args.publicar else None,
     )
