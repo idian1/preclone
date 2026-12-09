@@ -36,18 +36,11 @@ La exactitud balanceada promedia la proporción de positivos que generan una ale
 
 ## Entrenamiento del corpus global
 
-El entrenamiento vigente usa el catálogo global y amplía los controles legítimos con los documentos completos y con etiqueta benigna del Parquet verificado. Ambos entran en el mismo manifiesto de particiones, con su fuente, huella y selector original. Los candidatos de etiquetas pendientes de aclaración y los textos con etiquetas incompatibles quedan registrados con su motivo de exclusión. Los datos originales conservan su formato de archivo.
+El entrenamiento de v4 usa el catálogo global y amplía los controles legítimos con los documentos completos y con etiqueta benigna del Parquet verificado. Ambos entran en el mismo manifiesto de particiones, con su fuente, huella y selector original. Los candidatos de etiquetas pendientes de aclaración y los textos con etiquetas incompatibles quedan registrados con su motivo de exclusión. Los datos originales conservan su formato de archivo.
 
 La separación agrupa textos normalizados, escenarios, familias estructurales, nombres declarados, repositorios cuando están identificados y controles pareados. Se conservan los integrantes de las pruebas v3. Los grupos que los contienen se reservan y AgentTrap queda fuera del ajuste y de la validación. La validación mantiene los grupos históricos compatibles con la reserva y recibe una parte estable de los grupos nuevos. El ajuste asigna el mismo peso total a cada documento y lo distribuye entre sus ventanas.
 
-Instala el extra `evaluacion`, recupera los archivos de origen y ejecuta desde la raíz del proyecto.
-
-```sh
-python -m pip install -e ".[evaluacion]"
-python -m preclone.entrenar_global
-```
-
-Se generan `modelo.joblib`, `evaluacion.json` y `particiones.csv` en `artefactos/v4/`. El informe compara ambos modelos sobre los mismos textos de prueba y registra los falsos positivos, la detección y las abstenciones por conjunto. El candidato v4 se genera localmente. El modelo v3 sirve como referencia histórica de la comparación.
+La ejecución histórica de `preclone.entrenar_global` generaba `modelo.joblib`, `evaluacion.json` y `particiones.csv` en `artefactos/v4/`. El informe compara ambos modelos sobre los mismos textos de prueba y registra los falsos positivos, la detección y las abstenciones por conjunto. El modelo v3 sirve como referencia histórica de la comparación.
 
 ## Experimento de ampliación a 13.000 muestras
 
@@ -59,13 +52,7 @@ Las pruebas históricas conservan su composición. La ampliación reserva reposi
 
 En este manifiesto, los positivos nuevos pertenecen a grupos con asignaciones anteriores. La prueba de ampliación aporta documentación legítima independiente y mide falsas alertas. La detección de positivos se compara en las pruebas históricas, con las mismas muestras para las tres configuraciones.
 
-```sh
-python -m pip install -e ".[evaluacion]"
-python datos/incorporar_documentacion.py
-python -m preclone.entrenar_ampliado
-```
-
-El entrenamiento requiere el modelo v4 local y los cuatro archivos originales descritos en el corpus global. La evaluación y el manifiesto por muestra se guardan en `artefactos/v5/` junto al candidato local.
+La ejecución histórica de `preclone.entrenar_ampliado` usaba el modelo v4 local y los cuatro archivos originales descritos en el corpus global. La evaluación y el manifiesto por muestra se guardan en `artefactos/v5/` junto al candidato local.
 
 ## Entrenamiento con reserva del 10 % real
 
@@ -76,7 +63,7 @@ La única reserva permanente es una prueba de hasta el 10 % de cada clase real s
 El control se reentrena con las muestras de v4 disponibles en la misma partición de entrenamiento. Su umbral se calibra a un máximo de 2 % de falsas alertas entre los benignos reales de esos pliegues. El candidato ampliado busca más detecciones con menos falsas alertas que ese control. La prueba real queda reservada hasta que se fijan ambos modelos y umbrales. Sus resultados se guardan en `artefactos/v6/`.
 
 ```sh
-python -m preclone.entrenar_corpus_completo
+python -m preclone.entrenar --no-breachlab
 ```
 
 ## Corpus experimental con BreachLab
@@ -86,10 +73,16 @@ El [manifiesto de BreachLab](../datos/ampliacion/breachlab_codificaciones.csv) s
 Guarda el Parquet de la URL registrada en `datos/adicionales/descargas/breachlab-train.parquet`. El cargador comprueba la huella y las filas seleccionadas. El entrenamiento experimental incorpora las variantes después de fijar la misma prueba real de v6 y conserva cada familia junta durante la calibración.
 
 ```sh
-python -m preclone.entrenar_corpus_completo --breachlab
+python -m pip install -e ".[evaluacion]"
+python datos/incorporar_documentacion.py
+python -m preclone.entrenar
 ```
 
-El comando experimental escribe en `artefactos/v6-breachlab/` por defecto. El comando habitual conserva el corpus base.
+`preclone.entrenar` es el punto de entrada del entrenamiento. Por defecto incorpora BreachLab y escribe el candidato, las métricas y las particiones en `artefactos/v6-breachlab/`. Con `--no-breachlab` escribe la comparación sin ese lote en `artefactos/v6/`.
+
+El comando usa las particiones de v4 para la comparación. Si `artefactos/v4/modelo.joblib` está disponible, toma su configuración como referencia. En una instalación nueva, reconstruye el artefacto oficial de BreachLab y reutiliza su configuración equivalente. En ambos casos ajusta pesos nuevos desde el corpus. Usa `--referencia` para leer un directorio de referencia alternativo que contenga el modelo y sus particiones.
+
+Los comandos y el código para reproducir los experimentos de v1 a v5 están en el [commit previo a la consolidación](https://github.com/idian1/preclone/tree/5e8f9498a8cd44051a7687881c7a50ce459bd392).
 
 ## Modelo para la instalación de esta rama
 
