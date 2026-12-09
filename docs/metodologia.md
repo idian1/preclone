@@ -78,3 +78,15 @@ El control se reentrena con las muestras de v4 disponibles en la misma partició
 ```sh
 python -m preclone.entrenar_corpus_completo
 ```
+
+## Corpus experimental con BreachLab
+
+El [manifiesto de BreachLab](../datos/ampliacion/breachlab_codificaciones.csv) selecciona 1.203 variantes sintéticas verificadas de la partición de entrenamiento de la fuente. Son 683 Base64 y 520 hexadecimales, agrupadas por los 908 textos originales. El manifiesto conserva la categoría, la codificación, el identificador original y la huella de cada texto, y el [registro de procedencia](../datos/adicionales/procedencia_breachlab.json) fija la revisión y la licencia de la fuente.
+
+Guarda el Parquet de la URL registrada en `datos/adicionales/descargas/breachlab-train.parquet`. El cargador comprueba la huella y las filas seleccionadas. El entrenamiento experimental incorpora las variantes después de fijar la misma prueba real de v6 y conserva cada familia junta durante la calibración.
+
+```sh
+python -m preclone.entrenar_corpus_completo --breachlab
+```
+
+El comando experimental escribe en `artefactos/v6-breachlab/` por defecto. El comando habitual conserva el corpus base.

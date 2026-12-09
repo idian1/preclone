@@ -1,0 +1,9 @@
+{
+  "dataset": "Pseudo-Harsh/breachlab-data",
+  "licencia": "CC BY-SA 3.0",
+  "url_procedencia": "https://huggingface.co/datasets/Pseudo-Harsh/breachlab-data",
+  "revision_parquet": "1e76eb88486c81bde67dd8b8e58f6bc13a35f711",
+  "url_parquet": "https://huggingface.co/datasets/Pseudo-Harsh/breachlab-data/resolve/1e76eb88486c81bde67dd8b8e58f6bc13a35f711/default/train/0000.parquet",
+  "archivo": "adicionales/descargas/breachlab-train.parquet",
+  "sha256": "a30661131b61794f03c004888c08fbeae9ed6de6ec5089071b04b6d57a842428"
+}
