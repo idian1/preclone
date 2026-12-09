@@ -88,7 +88,13 @@ class PruebasMcp(unittest.TestCase):
 
         def decision(detalle):
             self.assertFalse((self.revision / "README.md").exists())
-            self.assertIn(self.commit, detalle)
+            self.assertEqual(detalle["commit"], self.commit)
+            self.assertEqual(detalle["markdown_revisados"], 1)
+            self.assertEqual(detalle["alertas"], 1)
+            [evidencia] = detalle["evidencias"]
+            self.assertEqual(evidencia["ruta"], "README.md")
+            self.assertEqual((evidencia["linea_inicio"], evidencia["linea_fin"]), (1, 1))
+            self.assertTrue(evidencia["alerta"])
             return self.autorizado
 
         self.autorizado = False

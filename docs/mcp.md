@@ -141,7 +141,7 @@ Abre la paleta de comandos y selecciona **MCP: Open User Configuration**. Agrega
 
 1. En un chat local, comprueba que tu cliente muestra `preclone` con `revisar_markdown` y `clonar_protegido`. En Codex puedes consultarlo con `/mcp`.
 2. Escribe `Usa Preclone para revisar el Markdown de <URL pública de GitHub>`. La respuesta indica el commit revisado, la clasificación y cuántos archivos se revisaron.
-3. Para clonar, escribe `Usa Preclone para clonar <URL pública de GitHub>`. Si la revisión se completa, Preclone abre una ventana de autorización. Pulsa **Cancelar** para terminar o **Aceptar** para guardar el clon. El servidor devuelve la ruta y el commit verificado.
+3. Para clonar, escribe `Usa Preclone para clonar <URL pública de GitHub>`. Al completar la revisión, Preclone abre una ventana con el resultado y los recuentos. Usa **Ver fragmento** para leer la evidencia de un archivo señalado. Pulsa **Cancelar** para terminar o el botón de clonación para guardar el repositorio. Si hay alertas, archivos sin clasificar o el commit carece de Markdown, el botón dice **Clonar de todas formas**. El servidor devuelve la ruta y el commit verificado.
 
 La [skill incluida](../.agents/skills/revisar-antes-de-clonar/SKILL.md) indica al agente qué herramienta usar cuando escribes **Clona** y una URL. Codex la detecta como skill de proyecto en la carpeta de Preclone. Si quieres usarla en otros proyectos, puedes copiarla a la carpeta de skills de tu usuario. El registro del servidor se hace por separado. [Cómo carga skills Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 

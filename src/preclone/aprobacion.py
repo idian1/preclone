@@ -1,16 +1,17 @@
 """Recoge una decisión en el escritorio local sin usar el stdio del MCP."""
 
+import json
 import subprocess
 import sys
 
 from .repositorio import ProblemaRepositorio
 
 
-def confirmar(detalle: str) -> bool:
+def confirmar(detalle: dict) -> bool:
     try:
         respuesta = subprocess.run(
             [sys.executable, "-B", "-m", "preclone.aprobacion"],
-            input=detalle.encode("utf-8"), capture_output=True, timeout=90,
+            input=json.dumps(detalle, ensure_ascii=True).encode("utf-8"), capture_output=True, timeout=90,
         )
     except subprocess.TimeoutExpired:
         return False
@@ -23,21 +24,14 @@ def confirmar(detalle: str) -> bool:
 
 def main() -> int:
     import tkinter as tk
-    from tkinter import messagebox
 
-    detalle = sys.stdin.buffer.read().decode("utf-8")
+    from .ventana import mostrar_dialogo
+
+    detalle = json.load(sys.stdin.buffer)
     raiz = tk.Tk()
     raiz.withdraw()
-    raiz.attributes("-topmost", True)
     try:
-        aprobado = messagebox.askokcancel(
-            title="Preclone — Autorizar clonación",
-            message=detalle,
-            icon=messagebox.WARNING,
-            default=messagebox.CANCEL,
-            parent=raiz,
-        )
-        return 0 if aprobado else 1
+        return 0 if mostrar_dialogo(raiz, detalle) else 1
     finally:
         raiz.destroy()
 

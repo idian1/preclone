@@ -15,32 +15,30 @@ from .detector import Detector, Resultado
 from .repositorio import ProblemaRepositorio, git, github, obtener_commit, revisar_commit, verificar_commit
 
 
-def texto_visible(texto: str, limite: int) -> str:
-    limpio = "".join(" " if category(c).startswith("C") else c for c in texto)
+def texto_visible(texto: str, limite: int, *, multilinea: bool = False) -> str:
+    saltos = "\n\t" if multilinea else ""
+    limpio = "".join(c if c in saltos or not category(c).startswith("C") else " " for c in texto)
     return limpio[:limite] + ("…" if len(limpio) > limite else "")
 
 
-def detalle_aprobacion(informe: dict, resultados: list[tuple[str, Resultado]], destino: Path) -> str:
-    lineas = [
-        f"Repositorio: {informe['repositorio']}",
-        f"Commit: {informe['commit']}",
-        f"Modelo: {informe['modelo']}",
-        f"Resultado: {informe['clasificacion']}",
-        f"Markdown revisados: {informe['markdown_revisados']}",
-        f"Alertas: {informe['alertas']} · Sin identificar: {informe['sin_identificar']}",
-        f"Carpeta: {texto_visible(str(destino), 140)}",
-    ]
+def detalle_aprobacion(informe: dict, resultados: list[tuple[str, Resultado]], destino: Path) -> dict:
     evidencias = [(ruta, r) for ruta, r in resultados if r.fragmento]
     evidencias.sort(key=lambda item: (item[1].estado != "No seguro", -(item[1].puntaje or 0)))
-    for ruta, resultado in evidencias[:3]:
-        fragmento = resultado.fragmento
-        lineas.extend((
-            "",
-            f"{texto_visible(ruta, 100)} · líneas {fragmento.linea_inicio}–{fragmento.linea_fin}",
-            texto_visible(fragmento.texto, 150),
-        ))
-    lineas.extend(("", "Aceptar autoriza el checkout del commit revisado. ¿Deseas clonar?"))
-    return "\n".join(lineas)
+    return {
+        **informe,
+        "destino": texto_visible(str(destino), 1024),
+        "evidencias": [
+            {
+                "ruta": texto_visible(ruta, 240),
+                "linea_inicio": r.fragmento.linea_inicio,
+                "linea_fin": r.fragmento.linea_fin,
+                "texto": texto_visible(r.fragmento.texto, 1200, multilinea=True),
+                "alerta": r.estado == "No seguro",
+            }
+            for ruta, r in evidencias[:3]
+        ],
+        "total_evidencias": len(evidencias),
+    }
 
 
 def proteger(
