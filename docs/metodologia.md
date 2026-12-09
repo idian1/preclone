@@ -27,10 +27,10 @@ La calibración usa tres pliegues por grupo dentro del conjunto de entrenamiento
 
 La tabla compara dos configuraciones de los mismos pesos sobre los **22 positivos y 938 benignos** reservados. El artefacto instalado se verificó por SHA-256 y se volvió a medir sobre esos mismos identificadores de prueba. [Umbrales y huellas del modelo](../artefactos/oficial/procedencia.json)
 
-| Configuración | Umbral de alerta | Positivos detectados | Detección (recall) | Falsas alertas | Tasa de falsas alertas | Precisión |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Modelo instalado | 56,11 % | 20 de 22 | 90,91 % | 10 de 938 | 1,07 % | 66,67 % |
-| Modelo con el umbral de calibración | 73,83 % | 18 de 22 | 81,82 % | 0 de 938 | 0,00 % | 100,00 % |
+| Configuración | Umbral de alerta | Detección (recall) | Falsas alertas | Tasa de falsas alertas |
+| --- | ---: | ---: | ---: | ---: |
+| Modelo instalado | 56,11 % | 90,91 % | 10 de 938 | 1,07 % |
+| Modelo con el umbral de calibración | 73,83 % | 81,82 % | 0 de 938 | 0,00 % |
 
 La detección mide la proporción de positivos que generaron alerta. La tasa de falsas alertas mide la proporción de benignos que generaron alerta. La precisión mide qué proporción de las alertas correspondió a positivos.
 
