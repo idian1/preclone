@@ -8,6 +8,7 @@ from unicodedata import category
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 
 from .aprobacion import confirmar
@@ -82,7 +83,10 @@ def proteger(
         return {**informe, "estado": "detenido", "motivo": "No se pudo completar el análisis o guardar el clon local."}
 
 
-def crear_servidor(detector: Detector, destinos: Path, *, solo_revision: bool = False) -> FastMCP:
+def crear_servidor(
+    detector: Detector, destinos: Path, *, solo_revision: bool = False,
+    seguridad_http: TransportSecuritySettings | None = None,
+) -> FastMCP:
     instrucciones_revision = "Si la persona pide revisar un repositorio público de GitHub, usa revisar_markdown."
     instrucciones_clonacion = (
         "Si la persona pide clonar un repositorio público de GitHub, usa clonar_protegido. "
@@ -93,6 +97,7 @@ def crear_servidor(detector: Detector, destinos: Path, *, solo_revision: bool = 
         instructions=instrucciones_revision if solo_revision else f"{instrucciones_revision} {instrucciones_clonacion}",
         stateless_http=solo_revision,
         json_response=solo_revision,
+        transport_security=seguridad_http,
     )
 
     @servidor.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))

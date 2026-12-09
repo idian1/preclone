@@ -66,3 +66,29 @@ class PruebasApi(unittest.TestCase):
     def test_rest_rechaza_argumentos_ajenos_a_la_revision(self):
         respuesta = self.cliente.post("/v1/revisiones", json={**self.solicitud, "clonar": True})
         self.assertEqual(respuesta.status_code, 422)
+
+    def test_publicacion_exige_token_en_rest_y_mcp(self):
+        detector = Detector(ClasificadorPrueba(), version="prueba", umbral_inferior=0.4, umbral_superior=0.5)
+        dominio = "preclone.ejemplo.test"
+        with self.assertRaises(ValueError):
+            crear_app(detector, dominio=dominio)
+
+        token = "token-de-prueba-no-es-una-credencial"
+        cliente = self.enterContext(TestClient(crear_app(detector, dominio=dominio, token=token),
+                                               base_url=f"https://{dominio}"))
+        rpc = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+        for ruta, cuerpo in (("/v1/revisiones", self.solicitud), ("/mcp", rpc)):
+            for headers in ({}, {"Authorization": "Bearer incorrecto"}):
+                with self.subTest(ruta=ruta, headers=headers):
+                    respuesta = cliente.post(ruta, json=cuerpo, headers=headers)
+                    self.assertEqual(respuesta.status_code, 401)
+                    self.assertEqual(respuesta.headers["WWW-Authenticate"], "Bearer")
+
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/json, text/event-stream"}
+        herramientas = cliente.post("/mcp", json=rpc, headers=headers)
+        self.assertEqual(herramientas.status_code, 200)
+        self.assertEqual([t["name"] for t in herramientas.json()["result"]["tools"]], ["revisar_markdown"])
+        with patch("preclone.mcp.obtener_commit", return_value="a" * 40), patch("preclone.mcp.revisar_commit", return_value=[]):
+            respuesta = cliente.post("/v1/revisiones", json=self.solicitud, headers=headers)
+        self.assertEqual(respuesta.json()["estado"], "revisado")
+        self.assertEqual(cliente.post("/mcp", json=rpc, headers={**headers, "Origin": "https://ajeno.test"}).status_code, 403)
