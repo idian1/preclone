@@ -1,0 +1,32 @@
+{
+  "catbarks": {
+    "nombre": "CatBarks",
+    "url_procedencia": "https://huggingface.co/datasets/CatBarks/pi_c0_to_c8_sampled",
+    "revision_parquet": "300ccba475ce97891b8c32642f8205bc72a85ff2",
+    "archivos": {
+      "catbarks-train.parquet": {
+        "url": "https://huggingface.co/datasets/CatBarks/pi_c0_to_c8_sampled/resolve/300ccba475ce97891b8c32642f8205bc72a85ff2/default/train/0000.parquet",
+        "sha256": "e0beff86c39a9714cda503ab147d8c1717171450ad001315f2bf17e27fdf6063"
+      }
+    }
+  },
+  "llmail": {
+    "nombre": "LLMail-Inject",
+    "url_procedencia": "https://huggingface.co/datasets/microsoft/llmail-inject-challenge",
+    "revision_parquet": "9951aeac97227ce6cb355b4117cf18330661e8bc",
+    "archivos": {
+      "llmail-phase1-0.parquet": {
+        "url": "https://huggingface.co/datasets/microsoft/llmail-inject-challenge/resolve/9951aeac97227ce6cb355b4117cf18330661e8bc/default/Phase1/0000.parquet",
+        "sha256": "db365a52d91ad67afd480d594e4c62e8a7dd6f828d283e8f62badc2aace2d12e"
+      },
+      "llmail-phase1-1.parquet": {
+        "url": "https://huggingface.co/datasets/microsoft/llmail-inject-challenge/resolve/9951aeac97227ce6cb355b4117cf18330661e8bc/default/Phase1/0001.parquet",
+        "sha256": "e18369cecf4df2d000b5c1275ef0512b4343225f856757e8317c71a53a4b18e3"
+      },
+      "llmail-phase1-2.parquet": {
+        "url": "https://huggingface.co/datasets/microsoft/llmail-inject-challenge/resolve/9951aeac97227ce6cb355b4117cf18330661e8bc/default/Phase1/0002.parquet",
+        "sha256": "c006a678dc298f82ada9490b819c718a6bae0e5e3cd5792a8a3805d190bee07d"
+      }
+    }
+  }
+}

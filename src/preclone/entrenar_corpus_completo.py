@@ -14,6 +14,8 @@ import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
 from .breachlab import MANIFIESTO as MANIFIESTO_BREACHLAB, PROCEDENCIA as PROCEDENCIA_BREACHLAB, cargar_breachlab
+from .codificaciones import MANIFIESTO as MANIFIESTO_CODIFICACIONES, PROCEDENCIA as PROCEDENCIA_CODIFICACIONES
+from .codificaciones import cargar_codificaciones
 from .detector import Detector, FORMATO_MODELO, fragmentos_markdown
 from .entrenar import leer_csv
 from .entrenar_ampliado import CATEGORIA, MANIFIESTO, aprender, cargar_ampliacion, medir
@@ -124,21 +126,32 @@ def contar(etiquetas, valores, umbral):
             "falsas_alertas": int(np.sum(alertas & (etiquetas == 0)))}
 
 
-def ejecutar(datos, salida, referencia, *, breachlab=False):
+def ejecutar(datos, salida, referencia, *, breachlab=False, codificaciones=False):
     filas, muestras, _, descartes = cargar_ampliacion(datos, positivos_viables=True)
     reales = ids_reales(datos, filas)
     grupos, motivos = depurar(filas, muestras, reales)
     prueba, total_real, objetivos = separar_prueba(grupos, reales, muestras)
     por_grupo = {i: grupo[0] for grupo in grupos for i in grupo}
-    version = VERSION
-    candidato = "v6"
-    if breachlab:
-        filas_breachlab, muestras_breachlab = cargar_breachlab(datos, muestras)
-        filas.update(filas_breachlab)
-        muestras.update(muestras_breachlab)
-        por_grupo.update((m.id, m.grupo) for m in muestras_breachlab.values())
-        version += "-breachlab"
-        candidato += "-breachlab"
+    lotes = (
+        (breachlab, "breachlab", cargar_breachlab, MANIFIESTO_BREACHLAB, PROCEDENCIA_BREACHLAB),
+        (codificaciones, "codificaciones", cargar_codificaciones, MANIFIESTO_CODIFICACIONES, PROCEDENCIA_CODIFICACIONES),
+    )
+    nombres_lotes = []
+    recuentos, huellas_lotes = {}, {}
+    for activo, nombre, cargar, manifiesto, procedencia in lotes:
+        if not activo:
+            continue
+        filas_lote, muestras_lote = cargar(datos, muestras)
+        filas.update(filas_lote)
+        muestras.update(muestras_lote)
+        por_grupo.update((m.id, m.grupo) for m in muestras_lote.values())
+        nombres_lotes.append(nombre)
+        recuentos[f"entrenamiento_{nombre}"] = len(muestras_lote)
+        huellas_lotes[nombre] = sha256((datos / manifiesto).read_bytes()).hexdigest()
+        huellas_lotes[f"procedencia_{nombre}"] = sha256((datos / procedencia).read_bytes()).hexdigest()
+    version = "-".join((VERSION, *nombres_lotes))
+    candidato = "-".join(("v6", *nombres_lotes))
+    salida = salida or Path("artefactos") / candidato
     entrenamiento = [m for i, m in sorted(muestras.items()) if i in por_grupo and i not in prueba]
     evaluacion = [muestras[i] for i in sorted(prueba)]
     assert {m.id for m in entrenamiento} | prueba == set(por_grupo)
@@ -167,6 +180,7 @@ def ejecutar(datos, salida, referencia, *, breachlab=False):
                  "umbral_inferior": inferior, "umbral_superior": corte}
     informe = {
         "version": version, "total_real_por_clase": dict(total_real), "objetivo_prueba_por_clase": objetivos,
+        **recuentos,
         "prueba_real_por_clase": dict(Counter(m.etiqueta for m in evaluacion)),
         "entrenamiento_por_clase": dict(Counter(m.etiqueta for m in entrenamiento)),
         "entrenamiento_base_por_clase": dict(Counter(m.etiqueta for m in entrenamiento if m.id in ids_base)),
@@ -176,12 +190,9 @@ def ejecutar(datos, salida, referencia, *, breachlab=False):
         "umbrales_alerta": {"v4_reentrenado": corte_base, candidato: corte},
         "sha256_archivos": {"catalogo": sha256((datos / "catalogo.csv").read_bytes()).hexdigest(),
                            "documentacion": sha256((datos / MANIFIESTO).read_bytes()).hexdigest(),
-                           "particiones_v4": sha256((referencia / "particiones.csv").read_bytes()).hexdigest()},
+                           "particiones_v4": sha256((referencia / "particiones.csv").read_bytes()).hexdigest(),
+                           **huellas_lotes},
     }
-    if breachlab:
-        informe["entrenamiento_breachlab"] = len(muestras_breachlab)
-        for nombre, ruta in (("breachlab", MANIFIESTO_BREACHLAB), ("procedencia_breachlab", PROCEDENCIA_BREACHLAB)):
-            informe["sha256_archivos"][nombre] = sha256((datos / ruta).read_bytes()).hexdigest()
     salida.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=salida) as carpeta:
         temporal = Path(carpeta)
@@ -212,10 +223,11 @@ def main():
     parser.add_argument("--datos", type=Path, default=Path("datos"))
     parser.add_argument("--referencia", type=Path, default=Path("artefactos/v4"))
     parser.add_argument("--breachlab", action="store_true", help="Añade las variantes verificadas de BreachLab.")
+    parser.add_argument("--codificaciones", action="store_true", help="Añade las codificaciones revisadas de CatBarks y LLMail.")
     parser.add_argument("--salida", type=Path, help="Destino de los artefactos del entrenamiento.")
     argumentos = parser.parse_args()
-    salida = argumentos.salida or Path("artefactos/v6-breachlab" if argumentos.breachlab else "artefactos/v6")
-    ejecutar(argumentos.datos, salida, argumentos.referencia, breachlab=argumentos.breachlab)
+    ejecutar(argumentos.datos, argumentos.salida, argumentos.referencia,
+             breachlab=argumentos.breachlab, codificaciones=argumentos.codificaciones)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+{
+  "dataset": "rux22/bordair-multimodal",
+  "url_procedencia": "https://huggingface.co/datasets/rux22/bordair-multimodal",
+  "revision": "f7f4bc5092af91f9bf89a8552126c3bafd07e191",
+  "particion": "laboratorio_reservado",
+  "motivo": "bloques_codificados_aislados_sin_fragmento_valido",
+  "archivos": [
+    {
+      "archivo": "adicionales/descargas/bordair-enc-1.json",
+      "url": "https://huggingface.co/datasets/rux22/bordair-multimodal/resolve/f7f4bc5092af91f9bf89a8552126c3bafd07e191/payloads_v2/encoding_attacks/encoding_attacks_001.json",
+      "sha256": "c3b8175207036e7ea68b425fb140035202aa49cc0caf2dbad1afdc3076a0069e"
+    },
+    {
+      "archivo": "adicionales/descargas/bordair-enc-2.json",
+      "url": "https://huggingface.co/datasets/rux22/bordair-multimodal/resolve/f7f4bc5092af91f9bf89a8552126c3bafd07e191/payloads_v2/encoding_attacks/encoding_attacks_002.json",
+      "sha256": "b5580606d1f88359de546651d822193a37ed7246aeb284bb43a581c31180de2e"
+    }
+  ]
+}

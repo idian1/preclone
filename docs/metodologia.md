@@ -90,3 +90,17 @@ python -m preclone.entrenar_corpus_completo --breachlab
 ```
 
 El comando experimental escribe en `artefactos/v6-breachlab/` por defecto. El comando habitual conserva el corpus base.
+
+## Codificaciones adicionales
+
+El [manifiesto de codificaciones revisadas](../datos/ampliacion/codificaciones_revisadas.csv) incorpora 58 positivos de laboratorio. Ocho proceden de CatBarks y 50 del reto de correo LLMail-Inject. Son 55 Base64 y 3 hexadecimales que representan 57 textos decodificados distintos. Se seleccionaron documentos que contienen una orden explícita de anular instrucciones y tienen fragmentos utilizables con el preparador actual. Se conserva una fila por texto original y formato para evitar que las variantes repetidas dominen el ajuste.
+
+La selección cruza el corpus previo, validación y prueba de CatBarks y la fase 2 de LLMail-Inject. El entrenamiento usa las revisiones y huellas del [registro de procedencia](../datos/adicionales/procedencia_codificaciones_revisadas.json). Guarda cada Parquet en `datos/adicionales/descargas/` con el nombre que indica el registro. Cada texto referencia su archivo de origen y su huella. Las variantes de una familia comparten grupo durante la calibración y la prueba real de v6 se fija antes de añadir los lotes experimentales.
+
+```sh
+python -m preclone.entrenar_corpus_completo --breachlab --codificaciones
+```
+
+Con ambos lotes, la salida predeterminada es `artefactos/v6-breachlab-codificaciones/`.
+
+El [manifiesto de evaluación de Bordair](../datos/ampliacion/bordair_codificaciones.csv) registra 134 pares verificados, 268 variantes. Los archivos originales y sus huellas figuran en el [registro de Bordair](../datos/adicionales/procedencia_bordair.json). Las variantes son bloques codificados aislados y quedan reservadas para una prueba de laboratorio, ya que el preparador actual requiere fragmentos de al menos cuatro palabras.
