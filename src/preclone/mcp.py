@@ -82,14 +82,17 @@ def proteger(
         return {**informe, "estado": "detenido", "motivo": "No se pudo completar el análisis o guardar el clon local."}
 
 
-def crear_servidor(detector: Detector, destinos: Path) -> FastMCP:
+def crear_servidor(detector: Detector, destinos: Path, *, solo_revision: bool = False) -> FastMCP:
+    instrucciones_revision = "Si la persona pide revisar un repositorio público de GitHub, usa revisar_markdown."
+    instrucciones_clonacion = (
+        "Si la persona pide clonar un repositorio público de GitHub, usa clonar_protegido. "
+        "La decisión se recoge en la ventana local. Si la respuesta es detenido o rechazado, termina la operación."
+    )
     servidor = FastMCP(
         "Preclone",
-        instructions=(
-            "Si la persona pide clonar un repositorio público de GitHub, usa clonar_protegido. "
-            "La decisión se recoge en la ventana local. Si la respuesta es detenido o rechazado, "
-            "termina la operación. Si solo pide revisar, usa revisar_markdown."
-        ),
+        instructions=instrucciones_revision if solo_revision else f"{instrucciones_revision} {instrucciones_clonacion}",
+        stateless_http=solo_revision,
+        json_response=solo_revision,
     )
 
     @servidor.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -97,10 +100,12 @@ def crear_servidor(detector: Detector, destinos: Path) -> FastMCP:
         """Revisa el Markdown de un commit público de GitHub, sin hacer checkout."""
         return proteger(detector, destinos, repositorio, ref, clonar=False)
 
-    @servidor.tool(annotations=ToolAnnotations(destructiveHint=False, openWorldHint=True))
     def clonar_protegido(repositorio: str, ref: str | None = None) -> dict[str, str | int]:
         """Revisa GitHub y pide autorización en el escritorio antes de clonar el commit."""
         return proteger(detector, destinos, repositorio, ref, clonar=True)
+
+    if not solo_revision:
+        servidor.add_tool(clonar_protegido, annotations=ToolAnnotations(destructiveHint=False, openWorldHint=True))
 
     return servidor
 

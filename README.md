@@ -17,3 +17,5 @@ Necesitas Windows x64, Git, un cliente MCP local y conexión a internet para la 
 En cualquier chat local, escribe **Usa Preclone para revisar el Markdown de** seguido de la URL pública de GitHub. Si quieres guardar el repositorio, escribe **Usa Preclone para clonar** seguido de la URL. Después de la revisión, la ventana de autorización te permite aceptar o cancelar.
 
 Para instalar en Linux, registrar el servidor por CLI o resolver problemas, consulta la [guía del MCP](docs/mcp.md). La preparación del corpus, el entrenamiento y los resultados de evaluación se explican en la [metodología del detector](docs/metodologia.md).
+
+La [guía de la API local](docs/api.md) explica cómo revisar por REST o conectar Codex por MCP sobre HTTP.

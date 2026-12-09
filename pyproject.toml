@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["scikit-learn==1.6.1", "joblib==1.4.2"]
 
 [project.optional-dependencies]
+api = ["fastapi==0.141.1", "mcp==1.26.0", "uvicorn==0.52.1"]
 evaluacion = ["duckdb==1.5.6"]
 mcp = ["mcp==1.26.0"]
 
