@@ -57,7 +57,7 @@ internal static class InstalarPreclone
             throw new IOException("Abre el instalador junto a AGENTS.md en la carpeta completa de Preclone.");
         }
         if (!File.Exists(Path.Combine(carpetaModelo, "procedencia.json")))
-            throw new IOException("Faltan los archivos del modelo oficial. Descarga el ZIP completo de la rama corpus-13000-breachlab.");
+            throw new IOException("Faltan los archivos del modelo oficial. Descarga el ZIP completo de la rama main.");
 
         var git = BuscarGit();
         var local = Directory.CreateDirectory(Path.Combine(raiz, ".preclone")).FullName;
@@ -91,11 +91,11 @@ internal static class InstalarPreclone
             "Argumento: " + servidor,
             "",
             "Usa estos valores para registrar preclone en tu cliente MCP local.",
-            "En Codex de escritorio, abre Ajustes > Complementos > MCP.",
+            "En Codex de escritorio, abre Ajustes > Servidores MCP.",
             "Agrega un servidor local o edita preclone si ya existe.",
             "Copia cada valor en su campo. La ruta de iniciar_mcp.py va como un solo argumento.",
             "Para Claude Code, Cursor o VS Code, consulta docs/mcp.md.",
-            "Guarda y abre un chat local en tu cliente.",
+            "Guarda, reinicia la conexión y abre un chat local en tu cliente.",
             "Para probar, escribe Usa Preclone para revisar el Markdown de <URL pública de GitHub>.",
             ""
         });

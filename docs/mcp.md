@@ -1,9 +1,9 @@
 # Instalar Preclone como servidor MCP
 
-Clona la rama `corpus-13000-breachlab` con el comando de abajo o usa **Code → Download ZIP** desde esa rama en GitHub y extrae el archivo completo. Abre la carpeta que contiene `AGENTS.md` y las partes del modelo en `artefactos/oficial/`. La instalación une las partes y verifica la huella del artefacto, que incluye el umbral de alerta de **56,11 %**. [Rama de BreachLab en GitHub](https://github.com/idian1/preclone/tree/corpus-13000-breachlab)
+Clona la rama `main` con el comando de abajo o usa **Code → Download ZIP** en GitHub y extrae el archivo completo. Abre la carpeta que contiene `AGENTS.md` y las partes del modelo en `artefactos/oficial/`. La instalación une las partes y verifica la huella del modelo oficial, que usa un umbral de alerta de **56,11 %**. [Rama principal en GitHub](https://github.com/idian1/preclone/tree/main)
 
 ```sh
-git clone --branch corpus-13000-breachlab https://github.com/idian1/preclone.git
+git clone --branch main https://github.com/idian1/preclone.git
 ```
 
 ## Windows
@@ -14,7 +14,7 @@ Cuando el instalador indique que Preclone está listo, abre `Datos-MCP.txt` junt
 
 ### Codex de escritorio
 
-En Codex ve a **Ajustes → Complementos → MCP** y agrega un servidor local. Si ya tienes un servidor `preclone`, edítalo y sustituye sus valores por los del archivo.
+En Codex ve a **Ajustes → Servidores MCP** y agrega un servidor local. Si ya tienes un servidor `preclone`, edítalo y sustituye sus valores por los del archivo. [Configuración de servidores MCP](https://learn.chatgpt.com/docs/extend/mcp)
 
 | Campo en Codex | Valor |
 | --- | --- |
@@ -23,7 +23,7 @@ En Codex ve a **Ajustes → Complementos → MCP** y agrega un servidor local. S
 | Comando | La ruta de `.preclone\venv\Scripts\python.exe` que aparece en el archivo. |
 | Argumentos | Solo la ruta de `instalacion\iniciar_mcp.py` que aparece en el archivo. |
 
-Guarda la entrada en los ajustes generales de Codex. Puedes usarla desde cualquier chat local. La primera prueba está en [Probar desde el chat](#probar-desde-el-chat).
+Guarda la entrada y reinicia la conexión del servidor. La primera prueba se hace desde un [chat local](#probar-desde-el-chat).
 
 Si mueves la carpeta de Preclone, ejecuta el instalador de nuevo y actualiza el comando y el argumento en tu cliente.
 
@@ -140,8 +140,10 @@ Abre la paleta de comandos y selecciona **MCP: Open User Configuration**. Agrega
 ## Probar desde el chat
 
 1. En un chat local, comprueba que tu cliente muestra `preclone` con `revisar_markdown` y `clonar_protegido`. En Codex puedes consultarlo con `/mcp`.
-2. Escribe `Usa Preclone para revisar el Markdown de <URL pública de GitHub>`. La respuesta indica el commit revisado, la clasificación y cuántos archivos se revisaron.
-3. Para clonar, escribe `Usa Preclone para clonar <URL pública de GitHub>`. Al completar la revisión, Preclone abre una ventana con el resultado y los recuentos. Usa **Ver fragmento** para leer la evidencia de un archivo señalado. Pulsa **Cancelar** para terminar o el botón de clonación para guardar el repositorio. Si hay alertas, archivos sin clasificar o el commit carece de Markdown, el botón dice **Clonar de todas formas**. El servidor devuelve la ruta y el commit verificado.
+2. Escribe `Usa Preclone para revisar el Markdown de https://github.com/octocat/Spoon-Knife`. La respuesta indica el commit revisado, la clasificación y cuántos archivos se revisaron.
+3. Para probar la autorización, escribe `Usa Preclone para clonar https://github.com/octocat/Spoon-Knife`. Al completar la revisión, Preclone abre una ventana con el resultado y los recuentos. Si se señala un archivo, **Ver fragmento** muestra las líneas y la evidencia. Pulsa **Cancelar** para terminar o **Clonar repositorio** para guardar el commit revisado. Si hay alertas, archivos sin clasificar o el commit carece de Markdown, el botón dice **Clonar de todas formas**.
+
+Si falla la vista detallada, Preclone intenta mostrar un diálogo nativo con el resumen y la opción **Cancelar**. Si tampoco logra abrir ese diálogo, devuelve `detenido` con el diagnóstico disponible. La solicitud de autorización se cierra al cumplirse 90 segundos sin respuesta.
 
 La [skill incluida](../.agents/skills/revisar-antes-de-clonar/SKILL.md) indica al agente qué herramienta usar cuando escribes **Clona** y una URL. Codex la detecta como skill de proyecto en la carpeta de Preclone. Si quieres usarla en otros proyectos, puedes copiarla a la carpeta de skills de tu usuario. El registro del servidor se hace por separado. [Cómo carga skills Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
@@ -153,7 +155,7 @@ Preclone usa Git para leer los archivos `.md` y `.markdown` de un commit de un r
 | --- | --- |
 | Sin indicios detectados | El detector no señaló fragmentos en los Markdown revisados. |
 | No identificado | El detector no pudo clasificar con suficiente claridad o el commit carece de Markdown. |
-| No seguro | Al menos un fragmento superó el umbral de alerta. En la ventana de clonación puedes revisar el archivo y las líneas señaladas. |
+| No seguro | Al menos un fragmento alcanzó o superó el umbral de alerta. En la ventana de clonación puedes revisar el archivo y las líneas señaladas. |
 
 El detector puede alertar sobre documentación legítima. Revisa las líneas señaladas antes de decidir si quieres clonar. El resultado cubre los Markdown que analizó.
 
