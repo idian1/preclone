@@ -47,7 +47,7 @@ python -m pip install -e ".[evaluacion]"
 python -m preclone.entrenar_global
 ```
 
-Se generan `modelo.joblib`, `evaluacion.json` y `particiones.csv` en `artefactos/v4/`. El informe compara ambos modelos sobre los mismos textos de prueba y registra los falsos positivos, la detección y las abstenciones por conjunto. El candidato v4 se genera localmente. El modelo v3 es la referencia histórica y sigue siendo el que carga la instalación de Preclone.
+Se generan `modelo.joblib`, `evaluacion.json` y `particiones.csv` en `artefactos/v4/`. El informe compara ambos modelos sobre los mismos textos de prueba y registra los falsos positivos, la detección y las abstenciones por conjunto. El candidato v4 se genera localmente. El modelo v3 sirve como referencia histórica de la comparación.
 
 ## Experimento de ampliación a 13.000 muestras
 
@@ -90,3 +90,7 @@ python -m preclone.entrenar_corpus_completo --breachlab
 ```
 
 El comando experimental escribe en `artefactos/v6-breachlab/` por defecto. El comando habitual conserva el corpus base.
+
+## Modelo para la instalación de esta rama
+
+La instalación usa `artefactos/oficial/modelo.joblib`, que conserva los pesos entrenados de `markdown-global-v6-breachlab`. El ajuste incluyó 4.397 positivos y 9.318 benignos. Se fijó el umbral de alerta en 0,56106 y el de abstención en 0,55106 para reproducir el corte acordado en las revisiones de repositorios. Los resultados de la prueba reservada reportados con el umbral original del modelo corresponden a su configuración de calibración. El [registro de procedencia](../artefactos/oficial/procedencia.json) identifica ambos artefactos por SHA-256.

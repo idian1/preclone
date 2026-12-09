@@ -1,0 +1,23 @@
+{
+  "version": "markdown-global-v6-breachlab",
+  "sha256_modelo": "87afff11ef17c6440208379178b8ff80a0e58e1c80ebb85469a17e609df02aa3",
+  "sha256_modelo_entrenado": "d1fdfdaddbf3e49d721090106f0ccaf5bcdb8187c1e4e74e2b6225ccc236c9e2",
+  "commit_entrenamiento": "7fa3afff4cd040512b2c74d4e8162da94ae62f8a",
+  "umbrales_instalacion": {
+    "inferior": 0.55106,
+    "alerta": 0.56106
+  },
+  "umbrales_originales": {
+    "inferior": 0.7282917184381525,
+    "alerta": 0.7382917184381526
+  },
+  "muestras_entrenamiento": {
+    "positivos": 4397,
+    "benignos": 9318
+  },
+  "variantes_breachlab": {
+    "base64": 683,
+    "hexadecimal": 520
+  },
+  "partes": 7
+}

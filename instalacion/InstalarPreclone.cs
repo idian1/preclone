@@ -47,14 +47,17 @@ internal static class InstalarPreclone
 
     private static string Instalar(string raiz)
     {
-        var modelo = Path.Combine(raiz, "artefactos", "v3", "modelo.joblib");
+        var carpetaModelo = Path.Combine(raiz, "artefactos", "oficial");
+        var modelo = Path.Combine(carpetaModelo, "modelo.joblib");
         var servidor = Path.Combine(raiz, "instalacion", "iniciar_mcp.py");
         if (!File.Exists(Path.Combine(raiz, "AGENTS.md")) ||
             !File.Exists(Path.Combine(raiz, "pyproject.toml")) ||
-            !File.Exists(modelo) || !File.Exists(servidor))
+            !File.Exists(servidor))
         {
             throw new IOException("Abre el instalador junto a AGENTS.md en la carpeta completa de Preclone.");
         }
+        if (!File.Exists(Path.Combine(carpetaModelo, "procedencia.json")))
+            throw new IOException("Faltan los archivos del modelo oficial. Descarga el ZIP completo de la rama corpus-13000-breachlab.");
 
         var git = BuscarGit();
         var local = Directory.CreateDirectory(Path.Combine(raiz, ".preclone")).FullName;
@@ -75,6 +78,7 @@ internal static class InstalarPreclone
         }
         Ejecutar(pythonEntorno, raiz, "-I", "-m", "pip", "--disable-pip-version-check",
             "install", "--no-input", "--cache-dir", Path.Combine(local, "pip-cache"), "-e", ".[mcp]");
+        Ejecutar(pythonEntorno, raiz, "-I", "-m", "preclone.modelo_oficial", carpetaModelo);
         Ejecutar(pythonEntorno, raiz, "-I", "-c",
             "import sys; from pathlib import Path; from preclone.detector import Detector; import preclone.mcp; Detector.cargar(Path(sys.argv[1]))",
             modelo);

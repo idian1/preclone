@@ -1,2 +1,3 @@
 datos/escenarios_iniciales/escenarios.csv -text
 Instalar-Preclone.exe binary
+artefactos/oficial/modelo.joblib.* binary

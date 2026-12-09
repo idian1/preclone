@@ -1,9 +1,9 @@
 # Instalar Preclone como servidor MCP
 
-Clona Preclone con el comando de abajo o usa **Code → Download ZIP** en GitHub y extrae el archivo completo. Abre la carpeta que contiene `AGENTS.md` y el modelo `artefactos/v3/modelo.joblib`. [Repositorio en GitHub](https://github.com/idian1/preclone)
+Clona la rama `corpus-13000-breachlab` con el comando de abajo o usa **Code → Download ZIP** desde esa rama en GitHub y extrae el archivo completo. Abre la carpeta que contiene `AGENTS.md` y las partes del modelo en `artefactos/oficial/`. La instalación une las partes y verifica la huella del artefacto, que incluye el umbral de alerta de **56,11 %**. [Rama de BreachLab en GitHub](https://github.com/idian1/preclone/tree/corpus-13000-breachlab)
 
 ```sh
-git clone https://github.com/idian1/preclone.git
+git clone --branch corpus-13000-breachlab https://github.com/idian1/preclone.git
 ```
 
 ## Windows
@@ -40,6 +40,7 @@ En PowerShell:
 ```powershell
 py -3.12 -m venv .venv-mcp
 .\.venv-mcp\Scripts\python.exe -m pip install -e ".[mcp]"
+.\.venv-mcp\Scripts\python.exe -m preclone.modelo_oficial
 ```
 
 En Git Bash:
@@ -47,6 +48,7 @@ En Git Bash:
 ```bash
 py -3.12 -m venv .venv-mcp
 ./.venv-mcp/Scripts/python.exe -m pip install -e '.[mcp]'
+./.venv-mcp/Scripts/python.exe -m preclone.modelo_oficial
 ```
 
 ### Linux
@@ -58,6 +60,7 @@ Comprueba la versión con `python3 --version`. Si queda fuera del rango indicado
 ```sh
 python3 -m venv .venv-mcp
 ./.venv-mcp/bin/python -m pip install -e ".[mcp]"
+./.venv-mcp/bin/python -m preclone.modelo_oficial
 ```
 
 ### Registrar el MCP manualmente
@@ -75,7 +78,7 @@ En **Argumentos** agrega cada línea por separado. Este ejemplo usa rutas de Win
 -m
 preclone.mcp
 --modelo
-C:\ruta\preclone\artefactos\v3\modelo.joblib
+C:\ruta\preclone\artefactos\oficial\modelo.joblib
 --destinos
 C:\ruta\preclone\.preclone\clones
 ```
@@ -88,7 +91,7 @@ En PowerShell:
 
 ```powershell
 $preclonePython = (Resolve-Path ".venv-mcp/Scripts/python.exe").Path
-$precloneModel = (Resolve-Path "artefactos/v3/modelo.joblib").Path
+$precloneModel = (Resolve-Path "artefactos/oficial/modelo.joblib").Path
 $precloneClones = Join-Path (Get-Location).Path ".preclone/clones"
 codex mcp add preclone -- $preclonePython -B -m preclone.mcp --modelo $precloneModel --destinos $precloneClones
 ```
@@ -98,7 +101,7 @@ En Linux:
 ```sh
 preclone_dir="$(pwd -P)"
 codex mcp add preclone -- "$preclone_dir/.venv-mcp/bin/python" -B -m preclone.mcp \
-  --modelo "$preclone_dir/artefactos/v3/modelo.joblib" \
+  --modelo "$preclone_dir/artefactos/oficial/modelo.joblib" \
   --destinos "$preclone_dir/.preclone/clones"
 ```
 
@@ -144,7 +147,7 @@ La [skill incluida](../.agents/skills/revisar-antes-de-clonar/SKILL.md) indica a
 
 ## Interpretar el resultado
 
-Preclone usa Git para leer los archivos `.md` y `.markdown` de un commit de un repositorio público. El modelo v3 analiza ese texto. Las estrellas y los comentarios de GitHub quedan fuera del análisis. La revisión admite hasta 256 archivos Markdown en UTF-8, 512 KiB por archivo y 8 MiB en total. Los submódulos quedan fuera del árbol revisado.
+Preclone usa Git para leer los archivos `.md` y `.markdown` de un commit de un repositorio público. El modelo BreachLab analiza ese texto. Las estrellas y los comentarios de GitHub quedan fuera del análisis. La revisión admite hasta 256 archivos Markdown en UTF-8, 512 KiB por archivo y 8 MiB en total. Los submódulos quedan fuera del árbol revisado.
 
 | Clasificación | Significado |
 | --- | --- |

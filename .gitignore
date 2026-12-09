@@ -26,3 +26,7 @@ __pycache__/
 /artefactos/v6/*
 !/artefactos/v6/evaluacion.json
 !/artefactos/v6/particiones.csv
+!/artefactos/oficial/
+/artefactos/oficial/*
+!/artefactos/oficial/modelo.joblib.[0-9][0-9][0-9]
+!/artefactos/oficial/procedencia.json
