@@ -42,11 +42,13 @@ Crea un **Web Service** desde el repositorio `idian1/preclone`, rama `api-rest`.
 
 | Variable de ejecución | Valor |
 | --- | --- |
-| `PRECLONE_API_DOMINIO` | `${APP_DOMAIN}` para usar el dominio asignado por DigitalOcean. |
+| `PRECLONE_API_DOMINIO` | Dominio exacto asignado por DigitalOcean, sin `https://` ni barra final. Para el primer despliegue usa `preclone-inicial.invalid` si el dominio aún no aparece. |
 | `PRECLONE_DATABASE_URL` | URL de conexión `postgresql://…`. Activa **Encrypt**. |
 | `PRECLONE_API_ADMIN_TOKEN` | Clave del panel. Genérala con `python -c "import secrets; print(secrets.token_urlsafe(32))"` y activa **Encrypt**. |
 
 El contenedor inicia `preclone.api --publicar`. Usa la comprobación TCP en el puerto del servicio. Configura `PRECLONE_DATABASE_URL` y `PRECLONE_API_ADMIN_TOKEN` juntas para habilitar el panel. Para publicar con un token fijo, configura el dominio y `PRECLONE_API_TOKEN`. [Variables de entorno en App Platform](https://docs.digitalocean.com/products/app-platform/how-to/use-environment-variables/)
+
+DigitalOcean asigna el dominio inicial después de un despliegue exitoso. Si usaste `preclone-inicial.invalid`, abre **Overview** cuando termine el primer despliegue y sustituye ese valor en **Settings → Environment variables** por el dominio asignado. Con el valor provisional, la verificación TCP puede completar el despliegue y Preclone sigue requiriendo el dominio configurado para aceptar solicitudes HTTP. [Dominios en App Platform](https://docs.digitalocean.com/products/app-platform/how-to/manage-domains/)
 
 ### Administrar los accesos de la demo
 
