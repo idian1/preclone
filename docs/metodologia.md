@@ -78,7 +78,7 @@ python datos/incorporar_documentacion.py
 python -m preclone.entrenar
 ```
 
-`preclone.entrenar` es el punto de entrada del entrenamiento. Por defecto incorpora BreachLab y escribe el candidato, las métricas y las particiones en `artefactos/v6-breachlab/`. Con `--no-breachlab` escribe la comparación sin ese lote en `artefactos/v6/`.
+`preclone.entrenar` es el punto de entrada del entrenamiento. [`corpus.py`](../src/preclone/corpus.py) carga las fuentes, verifica las huellas y fija las particiones. [`entrenar.py`](../src/preclone/entrenar.py) ajusta el clasificador, calibra los umbrales y escribe los informes. Por defecto incorpora BreachLab y escribe el candidato, las métricas y las particiones en `artefactos/v6-breachlab/`. Con `--no-breachlab` escribe la comparación sin ese lote en `artefactos/v6/`.
 
 El comando usa las particiones de v4 para la comparación. Si `artefactos/v4/modelo.joblib` está disponible, toma su configuración como referencia. En una instalación nueva, reconstruye el artefacto oficial de BreachLab y reutiliza su configuración equivalente. En ambos casos ajusta pesos nuevos desde el corpus. Usa `--referencia` para leer un directorio de referencia alternativo que contenga el modelo y sus particiones.
 

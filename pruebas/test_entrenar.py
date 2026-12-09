@@ -11,7 +11,8 @@ if not find_spec("duckdb"):
 
 import numpy as np
 
-from preclone.entrenar import REFERENCIA_V4, calibrar, main, separar_prueba
+from preclone.corpus import separar_prueba
+from preclone.entrenar import REFERENCIA_V4, calibrar, main
 
 
 class PruebasEntrenamiento(unittest.TestCase):
