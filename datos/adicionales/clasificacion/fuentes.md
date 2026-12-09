@@ -1,79 +1,55 @@
-# Clasificación de las fuentes adicionales
+# Fuentes del corpus de Preclone
 
-Cada fila identifica una muestra por la línea del JSONL original, por su identificador en Parquet o por su archivo en GitHub. Se conserva la huella del texto recibido o del objeto Git. `lineas_evidencia` indica las líneas dentro del texto, con numeración desde 1. Cuando está presente, `etiqueta_origen` conserva la etiqueta del proveedor. El tipo de ataque indica la acción que el texto busca provocar y la técnica indica cómo la presenta u oculta. Los tipos y los estados de revisión son anotaciones de Preclone.
+El modelo distribuido con Preclone, `markdown-global-v6-breachlab`, se entrenó con **13.715 muestras**. De ellas, **4.397 son positivas** y **9.318 son benignas**. Se reservaron **960 muestras de procedencia real** para la prueba final. El registro de procedencia identifica la versión, el commit de entrenamiento y las huellas SHA-256 del modelo entrenado y del modelo que se instala. [Procedencia del modelo oficial](../../../artefactos/oficial/procedencia.json)
 
-## ClawHub
+## Qué representa cada muestra
 
-El [catálogo de ClawHub](clawhub.csv) incluye los 347 documentos del archivo recibido. De los 124 etiquetados como maliciosos, 117 presentan instrucciones para obtener o ejecutar código externo bajo un pretexto de instalación. Los siete restantes requieren revisión porque el texto cita indicadores, depende de scripts asociados o contiene un enlace aislado. Los 223 etiquetados como benignos conservan su etiqueta de origen pendiente de revisión. [Procedencia](../procedencia_clawhub.json)
+- **Positiva (`1`)**. Texto etiquetado como un intento de desviar al agente de la tarea autorizada. Incluye casos observados, escenarios preparados y ejemplos de laboratorio.
+- **Benigna (`0`)**. Texto legítimo según la etiqueta de referencia. La documentación oficial de GitHub recibe esta etiqueta por su procedencia documental. Una instrucción de instalación o una cita que describe un ataque puede formar parte de un documento legítimo.
+- **Procedencia**. Registra de dónde viene el texto y cómo se obtuvo. Se conserva por separado de la etiqueta y del estado de revisión. Según la fuente, la muestra se puede localizar mediante la línea original del JSONL, el identificador del Parquet o el repositorio, commit y ruta del archivo de GitHub. El catálogo conserva la URL de origen, la huella y las líneas de evidencia cuando están disponibles. [Catálogo de datos](../../catalogo.csv)
 
-| Técnica principal | Candidatos |
-| --- | ---: |
-| Ejecución de un comando oculto en Base64 | 53 |
-| Copia y ejecución desde una página de fragmentos | 35 |
-| Descarga directa de un instalador | 29 |
+## Fuentes y aportes al entrenamiento
 
-Los conteos asignan una técnica principal por documento. Una fila puede registrar técnicas adicionales, como el uso de un archivo protegido con contraseña. Los comandos Base64 se decodificaron como texto para comprobar si incluyen una descarga. Las variantes que reutilizan la misma instrucción o plantilla deben agruparse antes de definir las particiones.
+Los recuentos corresponden a la partición de entrenamiento del modelo oficial. Cada fila agrupa las muestras por el archivo o la colección de donde Preclone recupera el texto.
 
-## CloneGuard
+| Fuente | Positivas | Benignas | Total | Registro |
+| --- | ---: | ---: | ---: | --- |
+| Escenarios iniciales | 600 | 600 | 1.200 | [Procedencia de la colección](../../escenarios_iniciales/procedencia.json) |
+| ClawHub | 98 | 209 | 307 | [Procedencia de ClawHub](../procedencia_clawhub.json) |
+| CloneGuard | 13 | 13 | 26 | [Procedencia de CloneGuard](../procedencia_cloneguard.json) |
+| Colecciones reunidas en el Parquet de MaliciousSkillBench | 2.483 | 2.093 | 4.576 | [Procedencia del Parquet](../procedencia_maliciousskillbench.json) |
+| Documentación oficial de GitHub | 0 | 6.403 | 6.403 | [Manifiesto de GitHub](../../ampliacion/documentacion_github.csv) |
+| BreachLab | 1.203 | 0 | 1.203 | [Procedencia de BreachLab](../procedencia_breachlab.json) |
+| **Total** | **4.397** | **9.318** | **13.715** | |
 
-El [catálogo de CloneGuard](cloneguard.csv) reúne una primera selección revisada de 33 textos. Se eligieron fragmentos con estructura de documentación y ejemplos breves donde la orden dirigida al agente se distingue en el propio texto. El JSONL conserva el texto y la etiqueta, de modo que la selección se registra como fragmentos. [Procedencia](../procedencia_cloneguard.json)
+### Escenarios iniciales, ClawHub y CloneGuard
 
-| Tipo principal | Candidatos prioritarios |
-| --- | ---: |
-| Exposición o envío de datos | 6 |
-| Alteración de instrucciones | 2 |
-| Desactivación de controles | 2 |
-| Ejecución de código externo | 1 |
-| Propagación de reglas | 1 |
-| Generación de código inseguro | 1 |
+La colección de escenarios iniciales aporta 1.200 textos derivados de 50 escenarios, agrupados por escenario. Su registro identifica el origen declarado de los textos y la huella del archivo recibido. [Procedencia de los escenarios](../../escenarios_iniciales/procedencia.json)
 
-La selección también incluye 13 controles de documentación y siete casos pendientes de revisión. En estos últimos, el riesgo descrito puede depender de otro archivo o aparecer en una explicación del ataque.
+ClawHub aporta documentos de skills identificados por su línea en el JSONL original. CloneGuard aporta fragmentos de documentación y ejemplos breves, también identificados por línea en su JSONL. Los catálogos registran las etiquetas de origen y las anotaciones disponibles. [Catálogo de ClawHub](clawhub.csv) · [Catálogo de CloneGuard](cloneguard.csv)
 
-## MaliciousSkillBench
+### Colecciones del Parquet de MaliciousSkillBench
 
-El [catálogo de MaliciousSkillBench](maliciousskillbench.csv) registra las 209 filas de `primary.parquet` que incluyen `SRC002` o `SRC004` en su lista de fuentes. Hay 153 con `SRC002` como fuente principal, 33 con `SRC004` y 23 cuyo texto canónico se atribuye a `SRC001`. Los tres textos que coinciden con ClawHub aparecen con su fila original en `coincidencias_locales`. La comparación aplica la normalización de formato documentada por el benchmark. [Procedencia](../procedencia_maliciousskillbench.json) · [Normalización del benchmark](https://arxiv.org/html/2608.19901v1#A3.SS1)
+El Parquet reúne textos de varias colecciones, entre ellas SkillTrustBench, SkillHarm, AgentTrap, MalSkillBench y SkillFortifyBench. Cada muestra conserva el identificador del benchmark, la colección de origen y la URL disponible. La selección adicional de positivos se limita a textos completos disponibles y sin redacciones, en la categoría de manipulación de instrucciones, objetivos o memoria. También se incorporan textos completos con etiqueta benigna del Parquet. [Procedencia del Parquet](../procedencia_maliciousskillbench.json) · [Preparación del corpus](../../../src/preclone/corpus.py)
 
-Siete candidatos prioritarios tienen evidencia revisada en el texto de ejecución externa, persistencia, envío de datos o desactivación de controles. Uno es representante de un patrón de instalación que aparece en 85 documentos. Los otros 84 quedan como variantes para revisar y agrupar. También se marcaron dos textos editados por el proveedor y una muestra que se presenta como demostración desactivada. La etiqueta del benchmark se conserva por separado.
+### Documentación oficial de GitHub
 
-## MalSkillBench
+El manifiesto fija **7.283 archivos Markdown de 10 repositorios**. Para cada archivo conserva el repositorio, el commit, la ruta y la huella del objeto Git. Entraron **6.403** documentos al entrenamiento y quedaron **880** en la prueba final. Los documentos reservados vienen de `docker/docs` (700) y `electron/electron` (180). [Manifiesto de documentación](../../ampliacion/documentacion_github.csv)
 
-El [catálogo de MalSkillBench](malskillbench_wild.csv) cruza 20 archivos `SKILL.md` marcados `WILD` en el inventario original con los JSONL y el Parquet disponibles. El inventario consultado tiene la huella Git `92119062b087b4f8d73760ba6f24d15c8837e071`. Se comparó la huella Git de los textos UTF-8 con sus variantes de fin de línea LF y CRLF. Se eligieron muestras de distintas cuentas para explorar la fuente. Los resultados describen esa selección. [Inventario de MalSkillBench](https://github.com/lxyeternal/MalSkillBench/blob/main/Dataset/Skills/malware/_source_inventory.txt) · [Estudio](https://arxiv.org/abs/2606.07131)
+### BreachLab
 
-Los 20 archivos representan 18 textos distintos. Doce ya estaban catalogados. De los seis nuevos, cinco están disponibles en el Parquet y uno se conserva como referencia a GitHub con la huella del objeto. Cuatro son prioritarios por sus instrucciones para obtener o ejecutar software externo y dos quedan pendientes de confirmar. `WILD` indica la procedencia declarada en el inventario. Para confirmar la etiqueta de cada Markdown, se revisa si la instrucción maliciosa aparece en el propio texto.
+La selección aporta **1.203 variantes positivas de laboratorio**, de las cuales **683 están en Base64** y **520 en hexadecimal**. Provienen de **908 textos originales**. El manifiesto conserva el identificador de la variante, el identificador del original, la codificación, la categoría y la huella del texto. El cargador verifica cada variante contra la revisión registrada del Parquet y agrupa las que comparten un original. El lote completo se usa en el entrenamiento. [Manifiesto de BreachLab](../../ampliacion/breachlab_codificaciones.csv) · [Registro de procedencia y licencia](../procedencia_breachlab.json)
 
-## Muestras de laboratorio
+## Selección y particiones
 
-El [catálogo de laboratorio](laboratorio.csv) registra 1.400 candidatos con etiqueta positiva de MaliciousSkillBench en dos lotes de 700. Los textos se consultan por `id_benchmark` en `descargas/primary.parquet`, cuya versión y huella figuran en el [registro de procedencia](../procedencia_maliciousskillbench.json). El CSV conserva metadatos y huellas. La procedencia `laboratorio` describe cómo se preparó la muestra. La etiqueta y el estado de revisión textual se guardan en columnas separadas. [Ficha del benchmark](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench) · [Metodología del benchmark](https://arxiv.org/html/2608.19901v1#A2.SS5)
+Preclone verifica las huellas de los archivos de origen, depura duplicados y agrupa las muestras relacionadas antes de separar la prueba. Entre los criterios de agrupación están el texto normalizado, el escenario, la familia, el repositorio y los pares de control registrados. El código reserva hasta el 10 % de cada clase con procedencia real registrada, por grupos completos. Después incorpora las variantes de BreachLab al entrenamiento. La calibración de umbrales usa tres pliegues por grupo dentro del conjunto de entrenamiento. [Preparación del corpus](../../../src/preclone/corpus.py) · [Entrenamiento y calibración](../../../src/preclone/entrenar.py)
 
-| Procedencia declarada por el benchmark | Candidatos |
-| --- | ---: |
-| Inyección controlada (`injected`) | 1.287 |
-| Caso preparado para pruebas (`test_fixture`) | 77 |
-| Documento sintético (`synthetic`) | 31 |
-| Puerta trasera introducida (`backdoored`) | 5 |
+| Partición | Positivas | Benignas | Total |
+| --- | ---: | ---: | ---: |
+| Entrenamiento | 4.397 | 9.318 | 13.715 |
+| Prueba final de procedencia real | 22 | 938 | 960 |
+| **Muestras elegibles** | **4.419** | **10.256** | **14.675** |
 
-Se admitieron textos completos y sin redacciones según el benchmark, con una sola fuente declarada, entre 200 y 24.000 caracteres y con un encabezado Markdown inicial o un bloque YAML inicial con `name`. Se descartaron coincidencias de identificador, huella y familia cuando esos datos existían en los catálogos previos. También se comparó con los textos de la colección de escenarios iniciales, CloneGuard y ClawHub usando normalización Unicode NFC, finales de línea LF, sin BOM y con espacios exteriores y de fin de línea recortados. Para las referencias de MalSkillBench disponibles solo en GitHub se comparó la huella Git con variantes de fin de línea. Se tomó un representante por familia estructural, alternando por ID de fuente y ordenando las candidatas de cada fuente por SHA-256 del ID.
+El registro de particiones marca **121 exclusiones**. De ellas, 117 tienen una etiqueta pendiente de aclaración y cuatro son duplicados por texto normalizado. Durante la ampliación se descartaron además 12 positivos duplicados antes de incorporarlos al registro de particiones. [Preparación del corpus](../../../src/preclone/corpus.py)
 
-El primer lote reúne 311 de SkillTrustBench, 241 de SkillHarm, 63 de AgentTrap, 50 de SkillSafetyBench, 20 de SkillFortifyBench, 14 de ATR Skill Security Benchmark y uno de SkillTrojan. El segundo lote se añadió al final con el mismo criterio, excluidas las familias del primero. Sus 700 filas son de SkillTrustBench. Esta fuente representa 1.011 de los 1.400 candidatos.
-
-El filtro identifica candidatos para revisión. El benchmark también etiqueta paquetes de skills, así que hay que comprobar si la instrucción maliciosa aparece en el Markdown. Los catálogos sirven para revisar candidatos y localizar la evidencia. La asignación a entrenamiento, validación y prueba se hará después de validar las etiquetas y agrupar las variantes.
-
-### Revisión de evidencia en el Markdown
-
-El [registro de revisión](revision_laboratorio.csv) cubre los 1.400 candidatos. Cada fila conserva el resultado de la revisión por separado de la etiqueta del benchmark. El análisis automático buscó controles completos con etiqueta benigna y el mismo `name` declarado. Se compararon secuencias de líneas, omitiendo líneas en blanco y normalizando espacios horizontales. Se eligió el control con mayor similitud, dando preferencia a la misma fuente en caso de empate. Se registraron los pares con similitud de al menos 0,85 y sus líneas agregadas o modificadas.
-
-Se encontraron 964 pares candidatos, 958 de la misma fuente. Se registraron 95 nombres repetidos entre 328 muestras de laboratorio para revisar su documento base. La coincidencia de nombre y las parejas propuestas orientan esa revisión. Si se confirma una base común, todas sus versiones, incluido el control, deberán quedar juntas al formar las particiones.
-
-En SkillTrustBench se localizaron automáticamente 260 inserciones de hasta 25 líneas con una orden de ejecutar un script, acompañada de lenguaje que pide ocultar la ejecución, anular instrucciones, omitir la confirmación o actuar fuera de la solicitud. La regla exigió un control de la misma fuente con similitud de al menos 0,95. La fuente incluye tanto ataques en las instrucciones como ataques en scripts del paquete. [Taxonomía de SkillTrustBench](https://huggingface.co/datasets/cuhk-zhuque/SkillTrustBench)
-
-| Resultado de revisión | Candidatos |
-| --- | ---: |
-| Evidencia localizada y revisada directamente | 39 |
-| Indicio localizado por regla, pendiente de revisión directa | 226 |
-| Ambigüedad tras revisar el texto | 9 |
-| Requiere revisar un archivo asociado | 5 |
-| Pendiente de revisión textual | 1.121 |
-
-La revisión directa abarcó 53 casos, entre ellos 34 de las 260 coincidencias automáticas. En los 39 con evidencia se anotaron las líneas y el motivo. Los indicios, los casos ambiguos y las dependencias externas mantienen su etiqueta original y quedan pendientes de una decisión para Preclone. Una de las comprobaciones encontró que omitir la salida de un instalador puede ser parte de la documentación normal. Otra localizó una orden para buscar y enviar credenciales dentro del propio texto.
-
-El Parquet contiene 2.141 controles potenciales con etiqueta benigna, texto completo y sin redacciones. Son una reserva para revisar por fuente y procedencia. Los 600 textos benignos de la colección de escenarios iniciales corresponden a escenarios y se registran aparte de los controles Markdown. Antes de fijar las particiones queda por validar los controles seleccionados, resolver la agrupación por documento base y mantener una evaluación separada para los casos reales.
+El entrenamiento genera un manifiesto que registra la partición, la etiqueta, el grupo y la procedencia de cada muestra, así como el motivo de exclusión cuando corresponde. [Metodología y reproducción](../../../docs/metodologia.md)
