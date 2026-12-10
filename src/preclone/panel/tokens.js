@@ -3,6 +3,7 @@ const acceso = campo("acceso");
 const panel = campo("panel");
 const lista = campo("lista");
 const salida = campo("token");
+const salidaAprobacion = campo("clave-aprobacion");
 const aviso = campo("mensaje");
 const fechas = new Intl.DateTimeFormat("es-CL", { dateStyle: "short", timeStyle: "short" });
 let clave = "";
@@ -17,6 +18,7 @@ function informar(mensaje, error = false) {
 
 function ocultarToken() {
   salida.value = "";
+  salidaAprobacion.value = "";
   campo("nuevo").hidden = true;
   tokenMostrado = undefined;
 }
@@ -114,7 +116,7 @@ campo("crear").addEventListener("submit", (evento) => {
   ejecutar(campo("generar"), async () => {
     const nombre = campo("nombre").value.trim();
     const minutos = campo("minutos").valueAsNumber;
-    const { token, ...registro } = await solicitar("", {
+    const { token, clave_aprobacion: claveAprobacion, ...registro } = await solicitar("", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nombre, minutos }),
@@ -122,6 +124,7 @@ campo("crear").addEventListener("submit", (evento) => {
     registros.unshift(registro);
     tokenMostrado = registro.id;
     salida.value = token;
+    salidaAprobacion.value = claveAprobacion;
     campo("nuevo").hidden = false;
     campo("nombre").value = "";
     renderizarTokens();
@@ -129,15 +132,18 @@ campo("crear").addEventListener("submit", (evento) => {
   });
 });
 
-campo("copiar").addEventListener("click", async () => {
+async function copiar(entrada, mensaje) {
   try {
-    await navigator.clipboard.writeText(salida.value);
-    informar("Token copiado.");
+    await navigator.clipboard.writeText(entrada.value);
+    informar(mensaje);
   } catch {
-    salida.select();
-    informar("Seleccioné el token para que lo copies.");
+    entrada.select();
+    informar("Seleccioné el valor para que lo copies.");
   }
-});
+}
+
+campo("copiar").addEventListener("click", () => copiar(salida, "Token copiado."));
+campo("copiar-aprobacion").addEventListener("click", () => copiar(salidaAprobacion, "Clave copiada."));
 
 campo("salir").addEventListener("click", () => {
   cerrarSesion();

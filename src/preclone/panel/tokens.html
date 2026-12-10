@@ -57,12 +57,19 @@
           <button id="generar">Generar token</button>
         </form>
         <div id="nuevo" hidden>
-          <p>Copia el token ahora. El panel lo muestra una sola vez.</p>
+          <p>Copia el token y la clave de aprobación ahora. El panel los muestra una sola vez.</p>
           <div class="fila">
             <label class="expandir">Token generado
               <input id="token" readonly spellcheck="false">
             </label>
             <button id="copiar" type="button" class="secundario">Copiar token</button>
+          </div>
+          <p>Introduce la clave de aprobación en el formulario web al autorizar un clon.</p>
+          <div class="fila">
+            <label class="expandir">Clave de aprobación
+              <input id="clave-aprobacion" readonly spellcheck="false">
+            </label>
+            <button id="copiar-aprobacion" type="button" class="secundario">Copiar clave</button>
           </div>
         </div>
       </section>

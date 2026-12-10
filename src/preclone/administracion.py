@@ -32,6 +32,7 @@ class TokenRegistrado(BaseModel):
 
 class TokenCreado(TokenRegistrado):
     token: str
+    clave_aprobacion: str
 
 
 def crear_rutas_administracion(registro: RegistroTokens, token_admin: str) -> APIRouter:

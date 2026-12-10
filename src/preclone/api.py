@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import asynccontextmanager
+from hashlib import sha256
 import os
 from pathlib import Path
 import re
@@ -12,22 +13,15 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from mcp.server.transport_security import TransportSecuritySettings
 import psycopg
-from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 import uvicorn
 
 from .administracion import crear_rutas_administracion
+from .clon_remoto import Clonaciones, SolicitudRevision, crear_rutas_clonacion, propietario_mcp, ruta_de_accion
 from .detector import Detector
 from .mcp import crear_servidor, proteger
 from .modelo_oficial import preparar_modelo
 from .tokens import RegistroTokens
-
-
-class SolicitudRevision(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    repositorio: str = Field(min_length=1, max_length=250, examples=["octocat/Spoon-Knife"])
-    ref: str | None = Field(default=None, min_length=1, max_length=250)
 
 
 def crear_app(
@@ -48,7 +42,10 @@ def crear_app(
     seguridad = TransportSecuritySettings(
         allowed_hosts=hosts + [f"{host}:*" for host in hosts], allowed_origins=origenes,
     )
-    servidor_mcp = crear_servidor(detector, temporales, solo_revision=True, seguridad_http=seguridad)
+    clones = Clonaciones(detector, temporales, f"https://{dominio}" if dominio else "") if registro else None
+    herramientas = (clones.clonar_protegido, clones.obtener_clon) if clones else ()
+    servidor_mcp = crear_servidor(detector, temporales, solo_revision=True, seguridad_http=seguridad,
+                                 herramientas_remotas=herramientas)
     aplicacion_mcp = servidor_mcp.streamable_http_app()
 
     @asynccontextmanager
@@ -64,6 +61,7 @@ def crear_app(
     app = FastAPI(title="Preclone", version="1.0.0", lifespan=lifespan)
     if registro and token_admin:
         app.include_router(crear_rutas_administracion(registro, token_admin))
+        app.include_router(crear_rutas_clonacion(clones, registro, token_admin))
 
     @app.exception_handler(psycopg.Error)
     async def registro_no_disponible(_peticion: Request, _error: psycopg.Error) -> JSONResponse:
@@ -79,18 +77,25 @@ def crear_app(
                 respuesta = await continuar(peticion)
                 respuesta.headers["Cache-Control"] = "no-store"
                 return respuesta
+            if clones and ruta_de_accion(ruta):
+                return await continuar(peticion)
 
             esquema, _, credencial = peticion.headers.get("authorization", "").partition(" ")
             if esquema.lower() == "bearer":
                 if esperado and compare_digest(credencial.encode("utf-8"), esperado):
                     return await continuar(peticion)
                 if registro and re.fullmatch(r"[A-Za-z0-9_-]{43}", credencial):
+                    huella = sha256(credencial.encode("ascii")).digest()
                     try:
-                        vigente = await registro.vigente(credencial)
+                        vigente = await registro.vigente_por_huella(huella)
                     except psycopg.Error as error:
                         return await registro_no_disponible(peticion, error)
                     if vigente:
-                        return await continuar(peticion)
+                        anterior = propietario_mcp.set(huella)
+                        try:
+                            return await continuar(peticion)
+                        finally:
+                            propietario_mcp.reset(anterior)
             return JSONResponse(
                 {"detail": "Se requiere un token válido."}, status_code=401,
                 headers={"WWW-Authenticate": "Bearer"},

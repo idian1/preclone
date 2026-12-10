@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unicodedata import category
@@ -44,7 +45,8 @@ def detalle_aprobacion(informe: dict, resultados: list[tuple[str, Resultado]], d
 
 def proteger(
     detector: Detector, destinos: Path, repositorio: str, ref: str | None, *, clonar: bool,
-) -> dict[str, str | int]:
+    informe_web: bool = False,
+) -> dict:
     informe = {"modelo": detector.version}
     try:
         nombre = github(repositorio)
@@ -67,6 +69,8 @@ def proteger(
                 alertas=estados["No seguro"], sin_identificar=estados["No identificado"],
             )
             if not clonar:
+                if informe_web:
+                    return {**detalle_aprobacion(informe, resultados, destinos), "estado": "revisado"}
                 return {**informe, "estado": "revisado"}
             destino = destinos / f"{nombre.split('/')[1]}-{uuid4().hex[:12]}"
             if not confirmar(detalle_aprobacion(informe, resultados, destino)):
@@ -86,15 +90,24 @@ def proteger(
 def crear_servidor(
     detector: Detector, destinos: Path, *, solo_revision: bool = False,
     seguridad_http: TransportSecuritySettings | None = None,
+    herramientas_remotas: tuple[Callable, ...] = (),
 ) -> FastMCP:
     instrucciones_revision = "Si la persona pide revisar un repositorio público de GitHub, usa revisar_markdown."
     instrucciones_clonacion = (
         "Si la persona pide clonar un repositorio público de GitHub, usa clonar_protegido. "
         "La decisión se recoge en la ventana local. Si la respuesta es detenido o rechazado, termina la operación."
     )
+    if herramientas_remotas:
+        instrucciones_clonacion = (
+            "Para clonar un repositorio público de GitHub usa clonar_protegido y muestra el enlace de aprobación. "
+            "Espera una decisión de la persona y luego llama a obtener_clon. Materializa únicamente el paquete "
+            "aprobado y verifica su HEAD. Si la solicitud está pendiente, detenida, cancelada o vencida, "
+            "no uses Git ni otra herramienta para clonar. "
+        )
     servidor = FastMCP(
         "Preclone",
-        instructions=instrucciones_revision if solo_revision else f"{instrucciones_revision} {instrucciones_clonacion}",
+        instructions=(f"{instrucciones_revision} {instrucciones_clonacion}"
+                      if herramientas_remotas or not solo_revision else instrucciones_revision),
         stateless_http=solo_revision,
         json_response=solo_revision,
         transport_security=seguridad_http,
@@ -111,6 +124,8 @@ def crear_servidor(
 
     if not solo_revision:
         servidor.add_tool(clonar_protegido, annotations=ToolAnnotations(destructiveHint=False, openWorldHint=True))
+    for herramienta in herramientas_remotas:
+        servidor.add_tool(herramienta, annotations=ToolAnnotations(destructiveHint=False, openWorldHint=True))
 
     return servidor
 

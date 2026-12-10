@@ -28,17 +28,20 @@ class RegistroTokens:
                     revocado_en TIMESTAMPTZ
                 )
             """)
+            await conexion.execute("ALTER TABLE preclone_tokens ADD COLUMN IF NOT EXISTS huella_aprobacion BYTEA")
 
     async def crear(self, nombre: str, minutos: int) -> dict:
         token = token_urlsafe(32)
+        clave_aprobacion = token_urlsafe(32)
         async with await self._conectar() as conexion:
             resultado = await conexion.execute("""
-                INSERT INTO preclone_tokens (nombre, huella, vence_en)
-                VALUES (%s, %s, CURRENT_TIMESTAMP + %s * INTERVAL '1 minute')
+                INSERT INTO preclone_tokens (nombre, huella, huella_aprobacion, vence_en)
+                VALUES (%s, %s, %s, CURRENT_TIMESTAMP + %s * INTERVAL '1 minute')
                 RETURNING id, nombre, creado_en, vence_en, revocado_en
-            """, (nombre, sha256(token.encode("ascii")).digest(), minutos))
+            """, (nombre, sha256(token.encode("ascii")).digest(),
+                  sha256(clave_aprobacion.encode("ascii")).digest(), minutos))
             fila = await resultado.fetchone()
-        return {**fila, "token": token}
+        return {**fila, "token": token, "clave_aprobacion": clave_aprobacion}
 
     async def listar(self) -> list[dict]:
         async with await self._conectar() as conexion:
@@ -58,9 +61,14 @@ class RegistroTokens:
             return resultado.rowcount == 1
 
     async def vigente(self, token: str) -> bool:
+        return await self.vigente_por_huella(sha256(token.encode("ascii")).digest())
+
+    async def vigente_por_huella(self, huella: bytes, clave_aprobacion: str | None = None) -> bool:
+        huella_aprobacion = sha256(clave_aprobacion.encode("utf-8")).digest() if clave_aprobacion is not None else None
         async with await self._conectar() as conexion:
             resultado = await conexion.execute("""
                 SELECT 1 FROM preclone_tokens
                 WHERE huella = %s AND revocado_en IS NULL AND vence_en > CURRENT_TIMESTAMP
-            """, (sha256(token.encode("ascii")).digest(),))
+                  AND (%s::bytea IS NULL OR huella_aprobacion = %s)
+            """, (huella, huella_aprobacion, huella_aprobacion))
             return await resultado.fetchone() is not None
