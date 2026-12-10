@@ -66,6 +66,12 @@ DigitalOcean asigna el dominio inicial después de un despliegue exitoso. Si usa
 
 Abre `https://TU-DOMINIO/admin` e introduce la clave de administración. Crea un acceso con un nombre como `Profesor`. La validez inicial es de 60 minutos. En Codex, añade el servidor Streamable HTTP con la URL `https://TU-DOMINIO/mcp` y el encabezado `Authorization`. El botón **Copiar para Codex** deja el valor completo, incluido `Bearer`, listo para pegar. **Revocar** invalida el acceso desde la siguiente solicitud.
 
+### Conectar desde el complemento con OAuth
+
+Con un dominio público y el registro de tokens activos, Preclone publica los metadatos de OAuth para `/mcp`. El complemento usa el cliente público `preclone-codex` con PKCE `S256` y el retorno estable de OpenAI. La invitación del panel se introduce una vez en la página de Preclone, sin el prefijo `Bearer`. La credencial que recibe Codex funciona únicamente en `/mcp` y conserva la fecha de vencimiento de la invitación. Si revocas el acceso en el panel, la credencial de Codex también deja de funcionar.
+
+### Enviar solicitudes directamente
+
 En Postman, elige **Bearer Token**, pega el token de revisión y envía la solicitud a `https://TU-DOMINIO/v1/revisiones`.
 
 Para conectar Codex, guarda el token en la variable de entorno `PRECLONE_API_TOKEN` del equipo cliente y referencia su nombre en la configuración. Sustituye `TU-DOMINIO` por el dominio asignado. [Configuración de MCP en Codex](https://learn.chatgpt.com/docs/extend/mcp)

@@ -5,6 +5,7 @@ from secrets import token_urlsafe
 
 import psycopg
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 
 
 class RegistroTokens:
@@ -29,6 +30,43 @@ class RegistroTokens:
                 )
             """)
             await conexion.execute("ALTER TABLE preclone_tokens ADD COLUMN IF NOT EXISTS huella_aprobacion BYTEA")
+            await conexion.execute("""
+                CREATE TABLE IF NOT EXISTS preclone_codigos_oauth (
+                    codigo BYTEA PRIMARY KEY,
+                    acceso BYTEA NOT NULL REFERENCES preclone_tokens (huella) ON DELETE CASCADE,
+                    datos JSONB NOT NULL,
+                    vence_en TIMESTAMPTZ NOT NULL
+                )
+            """)
+
+    async def crear_codigo_oauth(self, codigo: bytes, acceso: bytes, datos: dict) -> bool:
+        async with await self._conectar() as conexion:
+            await conexion.execute("DELETE FROM preclone_codigos_oauth WHERE vence_en <= CURRENT_TIMESTAMP")
+            resultado = await conexion.execute("""
+                INSERT INTO preclone_codigos_oauth (codigo, acceso, datos, vence_en)
+                SELECT %s, huella, %s, LEAST(vence_en, CURRENT_TIMESTAMP + INTERVAL '90 seconds')
+                FROM preclone_tokens
+                WHERE huella = %s AND revocado_en IS NULL AND vence_en > CURRENT_TIMESTAMP
+            """, (codigo, Jsonb(datos), acceso))
+            return resultado.rowcount == 1
+
+    async def leer_codigo_oauth(self, codigo: bytes) -> dict | None:
+        async with await self._conectar() as conexion:
+            resultado = await conexion.execute("""
+                SELECT datos, EXTRACT(EPOCH FROM vence_en) AS vencimiento
+                FROM preclone_codigos_oauth WHERE codigo = %s AND vence_en > CURRENT_TIMESTAMP
+            """, (codigo,))
+            return await resultado.fetchone()
+
+    async def consumir_codigo_oauth(self, codigo: bytes) -> dict | None:
+        async with await self._conectar() as conexion:
+            resultado = await conexion.execute("""
+                DELETE FROM preclone_codigos_oauth AS c USING preclone_tokens AS t
+                WHERE c.codigo = %s AND c.acceso = t.huella AND c.vence_en > CURRENT_TIMESTAMP
+                  AND t.revocado_en IS NULL AND t.vence_en > CURRENT_TIMESTAMP
+                RETURNING t.huella, EXTRACT(EPOCH FROM t.vence_en) AS vencimiento
+            """, (codigo,))
+            return await resultado.fetchone()
 
     async def crear(self, nombre: str, minutos: int) -> dict:
         token = token_urlsafe(32)

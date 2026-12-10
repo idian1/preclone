@@ -21,6 +21,7 @@ from .clon_remoto import Clonaciones, SolicitudRevision, crear_rutas_clonacion, 
 from .detector import Detector
 from .mcp import InformeRevision, crear_servidor, proteger
 from .modelo_oficial import preparar_modelo
+from .oauth import INVITACION, OAuthPreclone, RUTAS_OAUTH
 from .tokens import RegistroTokens
 
 
@@ -60,9 +61,12 @@ def crear_app(
             yield
 
     app = FastAPI(title="Preclone", version="1.0.0", lifespan=lifespan)
+    oauth = OAuthPreclone(dominio, token_admin, registro) if dominio and registro and token_admin else None
     if registro and token_admin:
         app.include_router(crear_rutas_administracion(registro, token_admin))
         app.include_router(crear_rutas_clonacion(clones, registro, token_admin))
+    if oauth:
+        app.include_router(oauth.rutas())
 
     @app.exception_handler(psycopg.Error)
     async def registro_no_disponible(_peticion: Request, _error: psycopg.Error) -> JSONResponse:
@@ -80,19 +84,25 @@ def crear_app(
                 return respuesta
             if clones and ruta_de_accion(ruta):
                 return await continuar(peticion)
+            if oauth and ruta in RUTAS_OAUTH:
+                return await continuar(peticion)
 
+            es_mcp = clones is not None and ruta == "/mcp"
             esquema, _, credencial = peticion.headers.get("authorization", "").partition(" ")
             if esquema.lower() == "bearer":
                 if esperado and compare_digest(credencial.encode("utf-8"), esperado):
                     return await continuar(peticion)
-                if registro and re.fullmatch(r"[A-Za-z0-9_-]{43}", credencial):
+                huella = None
+                if registro and INVITACION.fullmatch(credencial):
                     huella = sha256(credencial.encode("ascii")).digest()
+                elif es_mcp and oauth:
+                    huella = oauth.huella_acceso(credencial)
+                if registro and huella:
                     try:
                         vigente = await registro.vigente_por_huella(huella)
                     except psycopg.Error as error:
                         return await registro_no_disponible(peticion, error)
                     if vigente:
-                        es_mcp = clones is not None and ruta == "/mcp"
                         sesion = peticion.headers.get("mcp-session-id") if es_mcp else None
                         if sesion is not None and sesiones_mcp.get(sesion) != huella:
                             return JSONResponse({"detail": "La sesión MCP no está disponible."}, status_code=404)
@@ -110,7 +120,7 @@ def crear_app(
                         return respuesta
             return JSONResponse(
                 {"detail": "Se requiere un token válido."}, status_code=401,
-                headers={"WWW-Authenticate": "Bearer"},
+                headers={"WWW-Authenticate": oauth.desafio if oauth and es_mcp else "Bearer"},
             )
 
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
