@@ -23,7 +23,7 @@ from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
 from .detector import Detector
-from .mcp import proteger
+from .mcp import InformeRevision, proteger, texto_visible
 from .repositorio import ProblemaRepositorio, git, obtener_commit, verificar_commit
 from .tokens import RegistroTokens
 
@@ -104,7 +104,7 @@ class Clonaciones:
         self.cerrojo = Lock()
         self.preparando = Lock()
 
-    def solicitar_clon(self, repositorio: str, ref: str | None = None) -> dict[str, str | int]:
+    def solicitar_clon(self, repositorio: str, ref: str | None = None) -> InformeRevision:
         """Revisa un commit y devuelve la página donde la persona autoriza o cancela el clon."""
         propietario = propietario_mcp.get()
         if propietario is None:
@@ -122,7 +122,7 @@ class Clonaciones:
             self.solicitudes[identificador] = solicitud
         return self._estado(solicitud)
 
-    async def clonar_protegido(self, repositorio: str, ctx: Context, ref: str | None = None) -> dict[str, str | int]:
+    async def clonar_protegido(self, repositorio: str, ctx: Context, ref: str | None = None) -> InformeRevision:
         """Revisa el repositorio y pide una decisión en el cliente antes de entregar el clon del commit."""
         parametros = ctx.session.client_params
         capacidad = parametros.capabilities.elicitation if parametros else None
@@ -140,6 +140,19 @@ class Clonaciones:
             f"{informe['clasificacion']} · {informe['markdown_revisados']} Markdown revisados · "
             f"{informe['alertas']} alertas · {informe['sin_identificar']} sin identificar."
         )
+        hallazgos = informe["hallazgos"]
+        if hallazgos:
+            ubicaciones = []
+            for hallazgo in hallazgos[:8]:
+                ruta = texto_visible(hallazgo["ruta"], 150)
+                inicio, fin = hallazgo["linea_inicio"], hallazgo["linea_fin"]
+                lugar = hallazgo["motivo"]
+                if inicio is not None:
+                    lugar = f"línea {inicio}" if inicio == fin else f"líneas {inicio}–{fin}"
+                ubicaciones.append(f"• {hallazgo['estado']} · {ruta} · {lugar}")
+            mensaje += "\n\n" + "\n".join(ubicaciones)
+            if len(hallazgos) > len(ubicaciones):
+                mensaje += f"\nOtros {len(hallazgos) - len(ubicaciones)} hallazgos en el informe de Codex."
         esquema = {
             "type": "object",
             "properties": {"decision": {"type": "string", "title": "Clonación protegida",
@@ -164,7 +177,7 @@ class Clonaciones:
         self.decidir(solicitud, True, "aprobar")
         return self._estado(solicitud)
 
-    def _estado(self, solicitud: SolicitudClon) -> dict[str, str | int]:
+    def _estado(self, solicitud: SolicitudClon) -> InformeRevision:
         informe = {k: v for k, v in solicitud.informe.items() if k not in {"evidencias", "destino"}}
         informe.update(estado=solicitud.estado, solicitud=solicitud.identificador)
         if solicitud.estado == "pendiente":
@@ -182,7 +195,7 @@ class Clonaciones:
             )
         return informe
 
-    def obtener_clon(self, solicitud: str) -> dict[str, str | int]:
+    def obtener_clon(self, solicitud: str) -> InformeRevision:
         """Consulta la decisión y devuelve la descarga si la persona autorizó el commit revisado."""
         with self.cerrojo:
             registro = self.solicitudes.get(solicitud)
@@ -227,6 +240,10 @@ def pagina_aprobacion(solicitud: SolicitudClon, mensaje: str = "", codigo: int =
         f"<details><summary>{escape(e['ruta'])} · líneas {e['linea_inicio']}–{e['linea_fin']}</summary>"
         f"<pre>{escape(e['texto'])}</pre></details>" for e in informe.get("evidencias", [])
     )
+    lista_hallazgos = "".join(
+        f"<li><a href=\"{escape(h['url'], quote=True)}\">{escape(h['ruta'])}</a> · "
+        f"{escape(h['estado'])} · {escape(h['motivo'])}</li>" for h in informe["hallazgos"]
+    )
     form = ""
     if estado == "pendiente":
         form = """<form method="post">
@@ -249,7 +266,8 @@ def pagina_aprobacion(solicitud: SolicitudClon, mensaje: str = "", codigo: int =
       <p><strong>{escape(informe['clasificacion'])}</strong></p>
       <p>{informe['markdown_revisados']} Markdown revisados · {informe['alertas']} alertas ·
          {informe['sin_identificar']} sin identificar</p>
-      {evidencias}<p>Estado <strong>{estado}</strong></p><p role="status">{escape(mensaje)}</p>{form}</main></html>"""
+      <ul>{lista_hallazgos}</ul>{evidencias}
+      <p>Estado <strong>{estado}</strong></p><p role="status">{escape(mensaje)}</p>{form}</main></html>"""
     return HTMLResponse(html, status_code=codigo, headers=_CABECERAS_WEB)
 
 

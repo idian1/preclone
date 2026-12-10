@@ -32,6 +32,8 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/v1/revisiones' -Conte
 
 `repositorio` acepta una URL HTTPS de GitHub o un identificador `dueño/repositorio`. El campo opcional `ref` permite elegir una rama, etiqueta o SHA. Una revisión completa devuelve `estado: revisado` junto con `modelo`, `repositorio`, `commit`, `clasificacion`, `markdown_revisados`, `alertas` y `sin_identificar`. Si Preclone no logra completar la revisión, devuelve `estado: detenido` con el motivo. Un cuerpo que incumple el esquema recibe HTTP `422`.
 
+`hallazgos` registra cada alerta y cada archivo sin identificar. Devuelve la ruta, el motivo y el enlace al archivo en el commit revisado. Cuando el modelo evaluó un fragmento, `linea_inicio` y `linea_fin` delimitan la ventana que obtuvo el puntaje más alto. Si el texto fue insuficiente, ambas líneas tienen valor `null` y el enlace apunta al archivo.
+
 ## Conectar Codex
 
 Con el servidor activo en el mismo equipo, abre **Ajustes → Servidores MCP**, agrega `preclone-http` con transporte **Streamable HTTP** y usa `http://127.0.0.1:8000/mcp`. Reinicia la conexión y pídele a Codex que use la herramienta `revisar_markdown` de `preclone-http` para revisar un repositorio. [Configuración de MCP en Codex](https://learn.chatgpt.com/docs/extend/mcp)
@@ -41,7 +43,7 @@ El [servidor MCP local por `stdio`](mcp.md) conserva la clonación con confirmac
 ### Clonar desde el MCP publicado
 
 1. Pide «Usa Preclone para clonar este repositorio». `clonar_protegido` revisa el Markdown del commit.
-2. Revisa el informe en el diálogo del cliente MCP y elige **Aprobar** o **Cancelar**. El cliente tiene que admitir la confirmación por formulario MCP.
+2. Revisa el informe en el diálogo del cliente MCP y elige **Aprobar** o **Cancelar**. El cliente tiene que admitir la confirmación por formulario MCP. El resultado de la herramienta incluye todos los hallazgos con sus ubicaciones.
 3. Si apruebas, la misma llamada entrega el enlace al paquete. El agente materializa los archivos de Git en una carpeta nueva y comprueba que `HEAD` coincide con el commit aprobado.
 
 Las integraciones REST conservan la página de aprobación web y su clave independiente. Las solicitudes caducan en 20 minutos o si la app se reinicia. Los paquetes admiten hasta 48 MiB y contienen una copia Git superficial del commit aprobado. Revocar el token invalida sus descargas.

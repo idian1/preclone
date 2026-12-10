@@ -8,7 +8,7 @@ if not all(find_spec(paquete) for paquete in ("fastapi", "mcp", "uvicorn")):
 from fastapi.testclient import TestClient
 
 from preclone.api import crear_app
-from preclone.detector import Detector, Resultado
+from preclone.detector import Detector, Fragmento, Resultado
 from preclone.repositorio import ProblemaRepositorio
 
 
@@ -62,6 +62,30 @@ class PruebasApi(unittest.TestCase):
         self.assertEqual(respuesta.json()["estado"], "detenido")
         self.assertEqual(respuesta.json()["motivo"], "Referencia inaccesible.")
         self.assertNotIn("clasificacion", respuesta.json())
+
+    def test_rest_y_mcp_localizan_todos_los_hallazgos_sin_inventar_lineas(self):
+        commit = "a" * 40
+        resultados = [
+            ("docs/guía rápida.md", Resultado("No seguro", "prueba", 0.8, Fragmento("Fragmento de prueba", 7, 11))),
+            ("breve.md", Resultado("No identificado", "prueba", None, None, "Texto insuficiente.")),
+            ("dudoso.md", Resultado("No identificado", "prueba", 0.45, Fragmento("Fragmento de prueba", 3, 3))),
+            ("seguro.md", Resultado("Sin indicios detectados", "prueba", 0.1, None)),
+        ]
+        with (patch("preclone.mcp.obtener_commit", return_value=commit),
+              patch("preclone.mcp.revisar_commit", return_value=resultados)):
+            informe = self.cliente.post("/v1/revisiones", json=self.solicitud).json()
+            mcp = self.rpc("tools/call", {"name": "revisar_markdown", "arguments": self.solicitud})
+
+        self.assertEqual(informe, mcp["structuredContent"])
+        self.assertEqual(informe["alertas"], 1)
+        self.assertEqual(informe["sin_identificar"], 2)
+        alerta, breve, dudoso = informe["hallazgos"]
+        self.assertEqual((alerta["linea_inicio"], alerta["linea_fin"]), (7, 11))
+        self.assertEqual(alerta["url"], f"https://github.com/ejemplo/proyecto/blob/{commit}/docs/gu%C3%ADa%20r%C3%A1pida.md#L7-L11")
+        self.assertNotIn("texto", alerta)
+        self.assertEqual((breve["linea_inicio"], breve["linea_fin"], breve["motivo"]), (None, None, "Texto insuficiente."))
+        self.assertNotIn("#", breve["url"])
+        self.assertTrue(dudoso["url"].endswith("#L3"))
 
     def test_rest_rechaza_argumentos_ajenos_a_la_revision(self):
         respuesta = self.cliente.post("/v1/revisiones", json={**self.solicitud, "clonar": True})

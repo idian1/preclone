@@ -19,7 +19,7 @@ import uvicorn
 from .administracion import crear_rutas_administracion
 from .clon_remoto import Clonaciones, SolicitudRevision, crear_rutas_clonacion, propietario_mcp, ruta_de_accion
 from .detector import Detector
-from .mcp import crear_servidor, proteger
+from .mcp import InformeRevision, crear_servidor, proteger
 from .modelo_oficial import preparar_modelo
 from .tokens import RegistroTokens
 
@@ -116,7 +116,7 @@ def crear_app(
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
     @app.post("/v1/revisiones")
-    def revisar(solicitud: SolicitudRevision) -> dict[str, str | int]:
+    def revisar(solicitud: SolicitudRevision) -> InformeRevision:
         """Revisa el Markdown de un repositorio público de GitHub."""
         return proteger(detector, temporales, solicitud.repositorio, solicitud.ref, clonar=False)
 

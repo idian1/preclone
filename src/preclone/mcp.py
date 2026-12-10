@@ -6,21 +6,55 @@ from collections.abc import Callable
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unicodedata import category
+from urllib.parse import quote
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
+from pydantic import BaseModel
 
 from .aprobacion import confirmar
 from .detector import Detector, Resultado
 from .repositorio import ProblemaRepositorio, git, github, obtener_commit, revisar_commit, verificar_commit
 
 
+class Hallazgo(BaseModel):
+    ruta: str
+    estado: str
+    linea_inicio: int | None
+    linea_fin: int | None
+    motivo: str
+    url: str
+
+
+InformeRevision = dict[str, str | int | list[Hallazgo]]
+
+
 def texto_visible(texto: str, limite: int, *, multilinea: bool = False) -> str:
     saltos = "\n\t" if multilinea else ""
     limpio = "".join(c if c in saltos or not category(c).startswith("C") else " " for c in texto)
     return limpio[:limite] + ("…" if len(limpio) > limite else "")
+
+
+def localizar_hallazgos(resultados: list[tuple[str, Resultado]], repositorio: str, commit: str) -> list[dict]:
+    hallazgos = []
+    for ruta, resultado in resultados:
+        if resultado.estado not in {"No seguro", "No identificado"}:
+            continue
+        url = f"https://github.com/{repositorio}/blob/{commit}/{quote(ruta)}"
+        inicio = fin = None
+        if resultado.fragmento:
+            inicio = resultado.fragmento.linea_inicio
+            fin = resultado.fragmento.linea_fin
+            url += f"#L{inicio}" if inicio == fin else f"#L{inicio}-L{fin}"
+        motivo = resultado.motivo or (
+            "El fragmento alcanzó el umbral de alerta." if resultado.estado == "No seguro"
+            else "El puntaje del fragmento quedó en la zona sin identificar."
+        )
+        hallazgos.append({"ruta": texto_visible(ruta, 400), "estado": resultado.estado,
+                          "linea_inicio": inicio, "linea_fin": fin, "motivo": motivo, "url": url})
+    return sorted(hallazgos, key=lambda item: (item["estado"] != "No seguro", item["ruta"]))
 
 
 def detalle_aprobacion(informe: dict, resultados: list[tuple[str, Resultado]], destino: Path) -> dict:
@@ -69,6 +103,7 @@ def proteger(
                 alertas=estados["No seguro"], sin_identificar=estados["No identificado"],
             )
             if not clonar:
+                informe["hallazgos"] = localizar_hallazgos(resultados, nombre, commit)
                 if informe_web:
                     return {**detalle_aprobacion(informe, resultados, destinos), "estado": "revisado"}
                 return {**informe, "estado": "revisado"}
@@ -92,7 +127,10 @@ def crear_servidor(
     seguridad_http: TransportSecuritySettings | None = None,
     herramientas_remotas: tuple[Callable, ...] = (),
 ) -> FastMCP:
-    instrucciones_revision = "Si la persona pide revisar un repositorio público de GitHub, usa revisar_markdown."
+    instrucciones_revision = (
+        "Si la persona pide revisar un repositorio público de GitHub, usa revisar_markdown. "
+        "En el informe muestra cada hallazgo con su archivo, el rango de líneas si está disponible y su enlace."
+    )
     instrucciones_clonacion = (
         "Si la persona pide clonar un repositorio público de GitHub, usa clonar_protegido. "
         "La decisión se recoge en la ventana local. Si la respuesta es detenido o rechazado, termina la operación."
@@ -114,7 +152,7 @@ def crear_servidor(
     )
 
     @servidor.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
-    def revisar_markdown(repositorio: str, ref: str | None = None) -> dict[str, str | int]:
+    def revisar_markdown(repositorio: str, ref: str | None = None) -> InformeRevision:
         """Revisa el Markdown de un commit público de GitHub, sin hacer checkout."""
         return proteger(detector, destinos, repositorio, ref, clonar=False)
 
