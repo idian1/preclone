@@ -7,7 +7,7 @@ El servidor revisa el Markdown de un commit público de GitHub con el modelo ofi
 | `POST /v1/revisiones` | API REST con petición y respuesta JSON. |
 | `POST /v1/clonaciones` | Crea una solicitud de clonación y devuelve el enlace para aprobarla. |
 | `GET /v1/clonaciones/{solicitud}` | Consulta el resultado y obtiene el enlace de descarga si se aprobó. |
-| `/mcp` | MCP por Streamable HTTP. El servidor publicado con PostgreSQL ofrece `revisar_markdown`, `clonar_protegido` y `obtener_clon`. |
+| `/mcp` | MCP por Streamable HTTP. Ofrece `revisar_markdown` y, con PostgreSQL, `clonar_protegido` con confirmación en el cliente. |
 | `GET /admin` | Panel para crear y revocar tokens de revisión cuando se configura PostgreSQL. |
 
 ## Iniciar el servidor
@@ -40,11 +40,11 @@ El [servidor MCP local por `stdio`](mcp.md) conserva la clonación con confirmac
 
 ### Clonar desde el MCP publicado
 
-1. Pide a Codex que ejecute `clonar_protegido` con el repositorio. La herramienta revisa el Markdown y entrega la URL de aprobación.
-2. Abre esa URL en tu navegador, revisa el resultado y autoriza o cancela usando la clave de aprobación que acompaña a tu token. Los tokens anteriores a esta función admiten la clave de administrador como aprobación.
-3. Cuando hayas aprobado, dile a Codex que continúe. `obtener_clon` devuelve el ZIP con los objetos Git del commit aprobado. Codex lo extrae en una carpeta nueva, materializa los archivos con Git y comprueba que `HEAD` coincide con lo aprobado.
+1. Pide «Usa Preclone para clonar este repositorio». `clonar_protegido` revisa el Markdown del commit.
+2. Revisa el informe en el diálogo del cliente MCP y elige **Aprobar** o **Cancelar**. El cliente tiene que admitir la confirmación por formulario MCP.
+3. Si apruebas, la misma llamada entrega el enlace al paquete. El agente materializa los archivos de Git en una carpeta nueva y comprueba que `HEAD` coincide con el commit aprobado.
 
-Las solicitudes caducan en 20 minutos o si la app se reinicia. Los paquetes admiten hasta 48 MiB y contienen una copia Git superficial del commit aprobado. La revocación del token invalida sus descargas.
+Las integraciones REST conservan la página de aprobación web y su clave independiente. Las solicitudes caducan en 20 minutos o si la app se reinicia. Los paquetes admiten hasta 48 MiB y contienen una copia Git superficial del commit aprobado. Revocar el token invalida sus descargas.
 
 ## DigitalOcean App Platform
 
@@ -62,7 +62,7 @@ DigitalOcean asigna el dominio inicial después de un despliegue exitoso. Si usa
 
 ### Administrar los accesos de la demo
 
-Abre `https://TU-DOMINIO/admin` e introduce la clave de administración. Crea un acceso con un nombre como `Profesor`. La validez inicial es de 60 minutos. El token se configura en el cliente y la clave de aprobación se introduce en el navegador para autorizar clones. Copia ambos al crearlos. **Revocar** invalida el acceso desde la siguiente solicitud. El registro de PostgreSQL conserva las huellas y las fechas de vencimiento y revocación.
+Abre `https://TU-DOMINIO/admin` e introduce la clave de administración. Crea un acceso con un nombre como `Profesor`. La validez inicial es de 60 minutos. En Codex, añade el servidor Streamable HTTP con la URL `https://TU-DOMINIO/mcp` y el encabezado `Authorization`. El botón **Copiar para Codex** deja el valor completo, incluido `Bearer`, listo para pegar. **Revocar** invalida el acceso desde la siguiente solicitud.
 
 En Postman, elige **Bearer Token**, pega el token de revisión y envía la solicitud a `https://TU-DOMINIO/v1/revisiones`.
 

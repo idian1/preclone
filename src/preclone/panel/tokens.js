@@ -20,6 +20,7 @@ function ocultarToken() {
   salida.value = "";
   salidaAprobacion.value = "";
   campo("nuevo").hidden = true;
+  campo("opciones-rest").open = false;
   tokenMostrado = undefined;
 }
 
@@ -132,17 +133,19 @@ campo("crear").addEventListener("submit", (evento) => {
   });
 });
 
-async function copiar(entrada, mensaje) {
+async function copiar(entrada, mensaje, prefijo = "") {
   try {
-    await navigator.clipboard.writeText(entrada.value);
+    await navigator.clipboard.writeText(prefijo + entrada.value);
     informar(mensaje);
   } catch {
     entrada.select();
-    informar("Seleccioné el valor para que lo copies.");
+    informar(prefijo ? "Copia el token seleccionado y añade Bearer delante en el campo Valor."
+                    : "Seleccioné el valor para que lo copies.");
   }
 }
 
 campo("copiar").addEventListener("click", () => copiar(salida, "Token copiado."));
+campo("copiar-codex").addEventListener("click", () => copiar(salida, "Valor de Authorization copiado.", "Bearer "));
 campo("copiar-aprobacion").addEventListener("click", () => copiar(salidaAprobacion, "Clave copiada."));
 
 campo("salir").addEventListener("click", () => {

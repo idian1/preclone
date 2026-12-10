@@ -42,11 +42,12 @@ def crear_app(
     seguridad = TransportSecuritySettings(
         allowed_hosts=hosts + [f"{host}:*" for host in hosts], allowed_origins=origenes,
     )
-    clones = Clonaciones(detector, temporales, f"https://{dominio}" if dominio else "") if registro else None
-    herramientas = (clones.clonar_protegido, clones.obtener_clon) if clones else ()
+    clones = Clonaciones(detector, temporales, f"https://{dominio}" if dominio else "", registro) if registro else None
+    herramientas = (clones.clonar_protegido,) if clones else ()
     servidor_mcp = crear_servidor(detector, temporales, solo_revision=True, seguridad_http=seguridad,
                                  herramientas_remotas=herramientas)
     aplicacion_mcp = servidor_mcp.streamable_http_app()
+    sesiones_mcp: dict[str, bytes] = {}
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -91,11 +92,22 @@ def crear_app(
                     except psycopg.Error as error:
                         return await registro_no_disponible(peticion, error)
                     if vigente:
+                        es_mcp = clones is not None and ruta == "/mcp"
+                        sesion = peticion.headers.get("mcp-session-id") if es_mcp else None
+                        if sesion is not None and sesiones_mcp.get(sesion) != huella:
+                            return JSONResponse({"detail": "La sesión MCP no está disponible."}, status_code=404)
                         anterior = propietario_mcp.set(huella)
                         try:
-                            return await continuar(peticion)
+                            respuesta = await continuar(peticion)
                         finally:
                             propietario_mcp.reset(anterior)
+                        if es_mcp and respuesta.status_code < 300:
+                            nueva = respuesta.headers.get("mcp-session-id")
+                            if sesion is None and nueva:
+                                sesiones_mcp[nueva] = huella
+                            if sesion and peticion.method == "DELETE":
+                                sesiones_mcp.pop(sesion, None)
+                        return respuesta
             return JSONResponse(
                 {"detail": "Se requiere un token válido."}, status_code=401,
                 headers={"WWW-Authenticate": "Bearer"},
@@ -143,7 +155,7 @@ def main() -> None:
         crear_app(detector, dominio=dominio, token=token, token_admin=token_admin,
                   registro=RegistroTokens(base_datos) if base_datos else None),
         host="0.0.0.0" if args.publicar else "127.0.0.1", port=args.puerto,
-        workers=1, limit_concurrency=4 if args.publicar else None,
+        workers=1, limit_concurrency=16 if args.publicar else None,
     )
 
 

@@ -13,8 +13,11 @@ from time import monotonic
 from urllib.parse import parse_qs
 from zipfile import ZIP_STORED, ZipFile
 
+from anyio import move_on_after
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse
+from mcp.server.fastmcp import Context
+from mcp.shared.exceptions import McpError
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
@@ -92,15 +95,16 @@ def preparar_paquete(solicitud: SolicitudClon, temporales: Path) -> tuple[Path, 
 
 
 class Clonaciones:
-    def __init__(self, detector: Detector, temporales: Path, base_url: str):
+    def __init__(self, detector: Detector, temporales: Path, base_url: str, registro: RegistroTokens):
         self.detector = detector
         self.temporales = temporales
         self.base_url = base_url
+        self.registro = registro
         self.solicitudes: dict[str, SolicitudClon] = {}
         self.cerrojo = Lock()
         self.preparando = Lock()
 
-    def clonar_protegido(self, repositorio: str, ref: str | None = None) -> dict[str, str | int]:
+    def solicitar_clon(self, repositorio: str, ref: str | None = None) -> dict[str, str | int]:
         """Revisa un commit y devuelve la página donde la persona autoriza o cancela el clon."""
         propietario = propietario_mcp.get()
         if propietario is None:
@@ -118,6 +122,48 @@ class Clonaciones:
             self.solicitudes[identificador] = solicitud
         return self._estado(solicitud)
 
+    async def clonar_protegido(self, repositorio: str, ctx: Context, ref: str | None = None) -> dict[str, str | int]:
+        """Revisa el repositorio y pide una decisión en el cliente antes de entregar el clon del commit."""
+        parametros = ctx.session.client_params
+        capacidad = parametros.capabilities.elicitation if parametros else None
+        if capacidad is None or (capacidad.form is None and capacidad.url is not None):
+            return {"estado": "detenido", "motivo": "Este cliente MCP no admite la confirmación de clonación."}
+
+        revision = await run_in_threadpool(self.solicitar_clon, repositorio, ref)
+        if revision["estado"] != "pendiente":
+            return revision
+        solicitud = self.por_identificador(str(revision["solicitud"]))
+        informe = solicitud.informe
+        mensaje = (
+            f"¿Autorizas clonar {informe['repositorio']}?\n"
+            f"Commit revisado: {informe['commit']}\n"
+            f"{informe['clasificacion']} · {informe['markdown_revisados']} Markdown revisados · "
+            f"{informe['alertas']} alertas · {informe['sin_identificar']} sin identificar."
+        )
+        esquema = {
+            "type": "object",
+            "properties": {"decision": {"type": "string", "title": "Clonación protegida",
+                                         "enum": ["Aprobar", "Cancelar"]}},
+            "required": ["decision"],
+        }
+        respuesta = None
+        try:
+            with move_on_after(90):
+                respuesta = await ctx.session.elicit_form(mensaje, esquema, related_request_id=ctx.request_context.request_id)
+        except McpError:
+            pass
+
+        aprobada = (respuesta is not None and respuesta.action == "accept"
+                    and (respuesta.content or {}).get("decision") == "Aprobar")
+        if not aprobada:
+            self.decidir(solicitud, True, "cancelar")
+            return self._estado(solicitud)
+        if not await self.registro.vigente_por_huella(solicitud.propietario):
+            self.decidir(solicitud, True, "cancelar")
+            return {"estado": "detenido", "motivo": "El token venció o fue revocado."}
+        self.decidir(solicitud, True, "aprobar")
+        return self._estado(solicitud)
+
     def _estado(self, solicitud: SolicitudClon) -> dict[str, str | int]:
         informe = {k: v for k, v in solicitud.informe.items() if k not in {"evidencias", "destino"}}
         informe.update(estado=solicitud.estado, solicitud=solicitud.identificador)
@@ -130,7 +176,9 @@ class Clonaciones:
                 "Descarga el ZIP, extráelo en una carpeta nueva y vacía conservando .git. "
                 "Ejecuta git -C <carpeta> reset --hard HEAD para materializar el árbol Git y "
                 "comprueba con git -C <carpeta> rev-parse HEAD que coincide con el commit aprobado. "
-                "No ejecutes archivos del repositorio durante la clonación."
+                "Para el checkout, desactiva la configuración global y del sistema de Git "
+                "(GIT_CONFIG_GLOBAL y core.hooksPath al dispositivo nulo del sistema, GIT_CONFIG_NOSYSTEM=1), "
+                "y fija submodule.recurse=false. No ejecutes archivos del repositorio durante la clonación."
             )
         return informe
 
@@ -210,7 +258,7 @@ def crear_rutas_clonacion(clones: Clonaciones, registro: RegistroTokens, token_a
 
     @rutas.post("/v1/clonaciones")
     def solicitar(solicitud: SolicitudRevision):
-        return clones.clonar_protegido(solicitud.repositorio, solicitud.ref)
+        return clones.solicitar_clon(solicitud.repositorio, solicitud.ref)
 
     @rutas.get("/v1/clonaciones/{identificador}")
     def consulta_clon(identificador: str):

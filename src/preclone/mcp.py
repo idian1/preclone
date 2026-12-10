@@ -99,17 +99,17 @@ def crear_servidor(
     )
     if herramientas_remotas:
         instrucciones_clonacion = (
-            "Para clonar un repositorio público de GitHub usa clonar_protegido y muestra el enlace de aprobación. "
-            "Espera una decisión de la persona y luego llama a obtener_clon. Materializa únicamente el paquete "
-            "aprobado y verifica su HEAD. Si la solicitud está pendiente, detenida, cancelada o vencida, "
-            "no uses Git ni otra herramienta para clonar. "
+            "Para clonar un repositorio público de GitHub usa clonar_protegido. "
+            "La herramienta solicita la aprobación en el cliente y devuelve la descarga al aprobarse. "
+            "Materializa únicamente el paquete aprobado, verifica su HEAD y reporta la carpeta local. "
+            "Si la solicitud se detiene o cancela, termina sin intentar clonar con otra herramienta."
         )
     servidor = FastMCP(
         "Preclone",
         instructions=(f"{instrucciones_revision} {instrucciones_clonacion}"
                       if herramientas_remotas or not solo_revision else instrucciones_revision),
-        stateless_http=solo_revision,
-        json_response=solo_revision,
+        stateless_http=solo_revision and not herramientas_remotas,
+        json_response=solo_revision and not herramientas_remotas,
         transport_security=seguridad_http,
     )
 
