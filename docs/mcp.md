@@ -8,6 +8,16 @@ git clone --branch main https://github.com/idian1/preclone.git
 
 ## Windows
 
+### Instalador independiente para Codex
+
+El paquete de distribución se llama `Preclone-Setup.exe`. Ejecútalo para instalar el modelo oficial, el servidor MCP y MinGit en tu perfil de Windows. El instalador registra la conexión local en Codex. Si ya tienes una conexión llamada `preclone`, la nueva aparece como `preclone-local`.
+
+Reinicia Codex si estaba abierto y, en un chat local, escribe «Usa Preclone local para clonar https://github.com/octocat/Spoon-Knife». La ventana de Preclone muestra el resultado antes de pedir autorización. Los clones aprobados se guardan en `%LOCALAPPDATA%\Preclone\clones`. Puedes desinstalar el servidor desde **Aplicaciones instaladas** de Windows. Los repositorios que hayas clonado se conservan.
+
+Para compilar el instalador desde el repositorio, ejecuta `instalacion/empaquetar-windows.ps1` en PowerShell 7 con Python 3.12 x64 y NSIS instalados. GitHub Actions también compila el `.exe`, prueba el registro y la revisión por MCP y guarda el ejecutable como artefacto. La compilación de prueba carece de firma digital.
+
+### Instalador desde la carpeta del repositorio
+
 En Windows x64 con Git instalado, abre **`Instalar-Preclone.exe`** con doble clic. La instalación descarga Python 3.12.10 con Tk y prepara el entorno en `.preclone/`. Necesita conexión a internet.
 
 Cuando el instalador indique que Preclone está listo, abre `Datos-MCP.txt` junto al ejecutable. Usa sus valores para registrar el servidor en el cliente que prefieras.

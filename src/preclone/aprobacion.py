@@ -8,9 +8,10 @@ from .repositorio import ProblemaRepositorio
 
 
 def confirmar(detalle: dict) -> bool:
+    argumentos = ["--autorizar-clon"] if getattr(sys, "frozen", False) else ["-B", "-m", "preclone.aprobacion"]
     try:
         respuesta = subprocess.run(
-            [sys.executable, "-B", "-m", "preclone.aprobacion"],
+            [sys.executable, *argumentos],
             input=json.dumps(detalle, ensure_ascii=True).encode("utf-8"), capture_output=True, timeout=90,
         )
     except subprocess.TimeoutExpired:
@@ -76,11 +77,14 @@ def main() -> int:
     return 0 if confirmar_nativo(detalle, motivo) else 1
 
 
-if __name__ == "__main__":
+def ejecutar_dialogo() -> int:
     try:
-        codigo = main()
+        return main()
     except Exception as exc:
         # Se reserva 1 para una decisión humana negativa.
         print(json.dumps(f"{type(exc).__name__}: {exc}", ensure_ascii=True), file=sys.stderr)
-        codigo = 2
-    raise SystemExit(codigo)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(ejecutar_dialogo())

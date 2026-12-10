@@ -1,0 +1,49 @@
+name: Instalador Windows x64
+
+on:
+  push:
+    branches: [instalador-mcp-windows]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Instalar NSIS
+        shell: pwsh
+        run: choco install nsis --version 3.11 --yes --no-progress
+      - name: Compilar instalador
+        shell: pwsh
+        run: ./instalacion/empaquetar-windows.ps1
+      - name: Probar instalación y registro en Codex
+        shell: pwsh
+        run: |
+          $instalacion = Join-Path $env:LOCALAPPDATA 'Programs\Preclone'
+          $env:CODEX_HOME = Join-Path $env:RUNNER_TEMP 'codex-prueba'
+          New-Item -Type Directory -Path $env:CODEX_HOME | Out-Null
+          Set-Content (Join-Path $env:CODEX_HOME 'config.toml') '# Configuración de prueba'
+          $setup = Start-Process './dist-windows/Preclone-Setup.exe' -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Falló el instalador ($($setup.ExitCode))." }
+          python ./pruebas/verificar_instalador_mcp.py
+          $uninstall = Join-Path $instalacion 'Desinstalar-Preclone.exe'
+          $proceso = Start-Process $uninstall -ArgumentList '/S' -Wait -PassThru
+          if ($proceso.ExitCode -ne 0) { throw "Falló la desinstalación ($($proceso.ExitCode))." }
+          if (Test-Path (Join-Path $instalacion 'servidor\preclone.exe')) { throw 'El ejecutable sigue instalado.' }
+          $configuracion = Get-Content (Join-Path $env:CODEX_HOME 'config.toml') -Raw
+          if ($configuracion -notmatch '# Configuración de prueba' -or $configuracion -match '\[mcp_servers\.preclone\]') {
+            throw 'La configuración de Codex no se restauró correctamente.'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Preclone-Setup-Windows-x64
+          path: dist-windows/Preclone-Setup.exe
+          if-no-files-found: error
